@@ -45,7 +45,7 @@ Open technical publications available at https://lastelle.ai/research/ (separate
 - **LST-N-001** — *Hard-Contact Multibody Solver Conditioning Under Extreme Mass Ratios (10,000:1)* (https://lastelle.ai/research/multibody-contact-conditioning/)
 - **LST-N-002** — *Per-Layer Embedding (PLE) Memory Accounting on 8 GiB-Class Unified-Memory Edge Silicon* (https://lastelle.ai/research/ple-edge-memory-accounting/)
 - **LST-N-003** — *Clean-Room Copyleft Isolation and Permissive Post-Quantum Cryptographic Hygiene for Hardware–Software Systems* (https://lastelle.ai/research/clean-room-copyleft-pqc-hygiene/)
-- **LST-N-004** — *Optical Scale Laws and IEEE 754 Reverse-Z Depth Precision in Real-Time Projective 3D Environments* (https://lastelle.ai/research/optical-scale-laws-webgpu/)
+- **LST-N-004** — *Octa-Vertex Gimballed-Rotor Wrench Allocation, Coaxial Momentum Bounds, and Singularity-Avoidant Kinematics on Cubic Omnidirectional Airframes* (https://lastelle.ai/research/cubic-octa-vertex-wrench-allocation/)
 
 ## Mission
 
