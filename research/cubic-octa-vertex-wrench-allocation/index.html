@@ -94,7 +94,7 @@
             <div class="paper-abstract-box">
               <span class="tag">Abstract</span>
               <p>
-                Omnidirectional aerial platforms that position eight 2-DOF gimballed thrusters at the vertices of a cube (<strong>r</strong><sub><em>k</em></sub> = <em>L</em>(&plusmn;1, &plusmn;1, &plusmn;1)<sup>T</sup>) possess full octahedral (<em>O<sub>h</sub></em>) symmetry, enabling decoupled 6-DOF wrench generation and attitude-independent flight across all six cardinal orientations. This note establishes exact, scale-invariant analytical bounds for this actuation class across four coupled domains: (1) cubic body-diagonal projection geometry, keep-out bounds, and fuselage clearance (<em>L</em><sub>ext</sub>/<em>R<sub>o</sub></em> &ge; &radic;(3/2)); (2) exact 6 &times; 24 control-effectiveness Gramians, a Tetrahedral Chirality Theorem (<em>s<sub>k</sub></em> = sign(<em>x<sub>k</sub>y<sub>k</sub>z<sub>k</sub></em>)) guaranteeing simultaneous dipole cancellation and tri-axial coaxial contra-rotation, and closed-form single- and dual-rotor fault-tolerant allocation; (3) open-rotor versus shrouded/ducted-fan coaxial momentum theory (exposing both a classical torque-balance normalization trap and the &radic;2 relative interference ceiling of fixed-exit shrouded coaxial pairs) alongside upper-only asymmetric cant trade-offs; and (4) 2-DOF spherical gimbal Jacobian conditioning, an exact 45&deg;-diagonal singularity counterexample requiring nullspace avoidance, and cross-axis gyroscopic servo coupling. All results are strictly parameterized by dimensionless geometry (<em>L</em>, <em>L</em><sub>0</sub>, <em>R</em>, <em>h</em>, <em>c<sub>q</sub></em>, &sigma;<sub><em>d</em></sub>, <em>I<sub>r</sub></em>) with explicit analytical boundaries.
+                Omnidirectional aerial platforms that position eight 2-DOF gimballed thrusters at the vertices of a cube (<strong>r</strong><sub><em>k</em></sub> = <em>L</em>(&plusmn;1, &plusmn;1, &plusmn;1)<sup>T</sup>) possess full octahedral (<em>O<sub>h</sub></em>) symmetry, enabling decoupled 6-DOF wrench generation and attitude-independent flight across all six cardinal orientations [1, 6, 7]. This note establishes exact, scale-invariant analytical bounds for this actuation class across four coupled domains: (1) cubic body-diagonal projection geometry, keep-out bounds, and fuselage clearance (<em>L</em><sub>ext</sub>/<em>R<sub>o</sub></em> &ge; &radic;(3/2)); (2) exact 6 &times; 24 control-effectiveness Gramians, a Tetrahedral Chirality Theorem (<em>s<sub>k</sub></em> = sign(<em>x<sub>k</sub>y<sub>k</sub>z<sub>k</sub></em>)) guaranteeing simultaneous dipole cancellation and tri-axial coaxial contra-rotation, and closed-form single- and dual-rotor fault-tolerant allocation (including coaxial-coupled redistribution); (3) open-rotor versus shrouded/ducted-fan coaxial momentum theory (exposing both a classical torque-balance normalization trap and the &radic;2 relative interference ceiling of fixed-exit shrouded coaxial pairs) alongside exact upper-only asymmetric cant optimization; and (4) 2-DOF spherical gimbal Jacobian conditioning, an exact 45&deg;-diagonal singularity counterexample requiring nullspace avoidance, and cross-axis gyroscopic and axial-drag servo coupling. All results are strictly parameterized by dimensionless geometry (<em>L</em>, <em>L</em><sub>0</sub>, <em>R</em>, <em>h</em>, <em>c<sub>q</sub></em>, &sigma;<sub><em>d</em></sub>, <em>I<sub>r</sub></em>) with explicit analytical boundaries.
               </p>
             </div>
 
@@ -155,7 +155,7 @@
               <span class="eq-num">(4)</span>
             </div>
             <p>
-              At <em>L</em><sub>ext</sub> = 0 (rotor centered on the bounding vertex), the fuselage quadrant <em>x</em> &le; <em>L</em><sub>0</sub>, <em>y</em> &le; <em>L</em><sub>0</sub> directly obstructs <strong>25.00%</strong> of the disc area (dropping to 9.53% at <em>L</em><sub>ext</sub>/<em>R<sub>o</sub></em> = 0.50, 1.01% at 1.00, and 0% at &radic;(3/2)). Because turbulent exhaust jets spread at half-angles &theta;<sub><em>j</em></sub> &approx; 8&deg;&ndash;10&deg; and jets passing within &lesssim; 0.2&ndash;0.4&thinsp;<em>R<sub>o</sub></em> of a vertical wall undergo Coand&#x103; attachment (inducing download drag and lateral suction moments), practical low-impingement standoffs require <em>L</em><sub>ext</sub>/<em>R<sub>o</sub></em> &gtrsim; 1.5&ndash;1.8 or deliberate outward wake deflection (Section 3.3).
+              At <em>L</em><sub>ext</sub> = 0 (rotor centered on the bounding vertex), the fuselage quadrant <em>x</em> &le; <em>L</em><sub>0</sub>, <em>y</em> &le; <em>L</em><sub>0</sub> directly obstructs <strong>25.00%</strong> of the disc area (dropping to 9.53% at <em>L</em><sub>ext</sub>/<em>R<sub>o</sub></em> = 0.50, 1.01% at 1.00, and 0% at &radic;(3/2)). Furthermore, avoiding mechanical shroud collision across arbitrary gimbal tilt angles for a cylindrical shroud of outer radius <em>R<sub>o</sub></em> and height <em>h<sub>s</sub></em> requires the spherical envelope clearance <em>L</em><sub>ext</sub> &gt; &radic;(<em>R<sub>o</sub></em><sup>2</sup> + (<em>h<sub>s</sub></em>/2)<sup>2</sup>) (with vertical-face clearance tightening further to <em>d</em><sub>edge</sub> &gt; &radic;(<em>R<sub>o</sub></em><sup>2</sup> + (<em>h<sub>s</sub></em>/2)<sup>2</sup>), i.e., <em>L</em><sub>ext</sub> &gt; &radic;(3/2)&thinsp;&radic;(<em>R<sub>o</sub></em><sup>2</sup> + (<em>h<sub>s</sub></em>/2)<sup>2</sup>)). Because turbulent exhaust jets spread at half-angles &theta;<sub><em>j</em></sub> &approx; 8&deg;&ndash;10&deg; and jets passing within &lesssim; 0.2&ndash;0.4&thinsp;<em>R<sub>o</sub></em> of a vertical wall undergo Coand&#x103; attachment (inducing download drag and lateral suction moments), practical low-impingement standoffs require <em>L</em><sub>ext</sub>/<em>R<sub>o</sub></em> &gtrsim; 1.5&ndash;1.8 or deliberate outward wake deflection (Section 3.3).
             </p>
 
             <h2 id="sec-2">2. 6-DOF Wrench Allocation, Tetrahedral Chirality, and Fault Tolerance</h2>
@@ -197,7 +197,7 @@
 
             <h3>2.3 Single-Rotor (<em>N</em> = 7) and Dual-Rotor (<em>N</em> = 6) Fault Tolerance</h3>
             <p>
-              <strong>Single-rotor loss (<em>N</em> = 7):</strong> Removing any vertex <strong>r</strong><sub><em>m</em></sub> leaves <em>G</em><sub>7</sub> = <em>G</em><sub>8</sub> &minus; <em>B</em><sub>{<em>m</em>}</sub><em>B</em><sub>{<em>m</em>}</sub><sup>T</sup>. Decomposing &#x211D;<sup>3</sup> = span{<strong>&ucirc;</strong><sub><em>m</em></sub>} &oplus; <strong>&ucirc;</strong><sub><em>m</em></sub><sup>&perp;</sup> yields one invariant pair (&lambda; = 7, 16<em>L</em><sup>2</sup>) along <strong>&ucirc;</strong><sub><em>m</em></sub> and two identical 2 &times; 2 blocks with determinant 88<em>L</em><sup>2</sup> on <strong>&ucirc;</strong><sub><em>m</em></sub><sup>&perp;</sup>. In <em>L</em>-normalized coordinates (<strong>w&#771;</strong> = (<strong>F</strong><sup>T</sup>, <strong>&tau;</strong><sup>T</sup>/<em>L</em>)<sup>T</sup>):
+              <strong>Single-rotor loss (<em>N</em> = 7):</strong> Evaluating the swirl-recovered baseline (<em>c<sub>q</sub></em> = 0; any <em>c<sub>q</sub></em> &gt; 0 strictly increases Gramian eigenvalues via +<em>c<sub>q</sub></em><sup>2</sup>), removing any vertex <strong>r</strong><sub><em>m</em></sub> leaves <em>G</em><sub>7</sub> = <em>G</em><sub>8</sub> &minus; <em>B</em><sub>{<em>m</em>}</sub><em>B</em><sub>{<em>m</em>}</sub><sup>T</sup>. Decomposing &#x211D;<sup>3</sup> = span{<strong>&ucirc;</strong><sub><em>m</em></sub>} &oplus; <strong>&ucirc;</strong><sub><em>m</em></sub><sup>&perp;</sup> yields one invariant pair (&lambda; = 7, 16<em>L</em><sup>2</sup>) along <strong>&ucirc;</strong><sub><em>m</em></sub> and two identical 2 &times; 2 blocks with determinant 88<em>L</em><sup>2</sup> on <strong>&ucirc;</strong><sub><em>m</em></sub><sup>&perp;</sup>. In <em>L</em>-normalized coordinates (<strong>w&#771;</strong> = (<strong>F</strong><sup>T</sup>, <strong>&tau;</strong><sup>T</sup>/<em>L</em>)<sup>T</sup>):
             </p>
             <ul>
               <li><strong>Exact rank:</strong> rank(<em>B</em><sub>7</sub>) = 6, det(<em>G</em><sub>7</sub>) = 7 &middot; 16 &middot; 88<sup>2</sup>&thinsp;<em>L</em><sup>6</sup> = 867,328&thinsp;<em>L</em><sup>6</sup> &gt; 0.</li>
@@ -255,14 +255,26 @@
                     <td>1.5160&times;</td>
                     <td>1.1078 (+10.78%)</td>
                   </tr>
+                  <tr>
+                    <td><strong>Coaxial-coupled optimum (open coaxial, &kappa;<sub>0</sub> = 1.2808)</strong></td>
+                    <td>0.2373</td>
+                    <td>1.8985&times;</td>
+                    <td><strong>1.0251 (+2.51%)</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Coaxial-coupled optimum (ideal shrouded, &kappa;<sub>0</sub> = &radic;2)</strong></td>
+                    <td>1/4 = 0.2500</td>
+                    <td>2.0000&times;</td>
+                    <td><strong>1.0000 (+0.00%)</strong></td>
+                  </tr>
                 </tbody>
               </table>
             </div>
             <p>
-              With <em>c<sub>q</sub></em> &gt; 0, purely vertical yaw equilibrium (&Sigma;<sub><em>k</em>=2..8</sub> <em>s<sub>k</sub>T<sub>k</sub></em> = 0) remains strictly feasible for all <em>t</em> &isin; [0, <em>W</em>/2] via upper/lower thrust biasing inside the three intact contra-rotating columns (or at lower power cost via small tangential gimbal cant).
+              <strong>Coaxial-coupled redistribution insight:</strong> When coaxial interference across the three surviving upper/lower pairs is included alongside the now-<em>isolated</em> lone survivor in column (+, +) (whose upper wake vanished), minimizing <em>P</em><sub>coax,7</sub>(<em>t</em>) = <em>t</em><sup>3/2</sup> + &kappa;<sub>0</sub>[2(<em>t</em>/2)<sup>3/2</sup> + 4((<em>W</em>/2 &minus; <em>t</em>)/2)<sup>3/2</sup>] gives the exact closed-form optimum <em>t</em><sup>*</sup>/<em>W</em> = 1 / [2 + 2(&frac12; + 1/(&radic;2&thinsp;&kappa;<sub>0</sub>))<sup>2</sup>] (recovering 2/(7 + 2&radic;2) at &kappa;<sub>0</sub> = 1): at &kappa;<sub>0</sub> = 1.2808, <em>t</em><sup>*</sup> = 0.2373&thinsp;<em>W</em> (1.8985&times; peak, +2.51% power vs. healthy coaxial hover); at the ideal shrouded ceiling &kappa;<sub>0</sub> = &radic;2, the lone survivor carries <em>t</em><sup>*</sup> = <em>W</em>/4 = 2.0000&times;(<em>W</em>/8) with <strong>0.00% ideal induced-power penalty</strong> because shedding upper-wake interference exactly offsets the missing disc area (subject to single-motor thrust saturation). With <em>c<sub>q</sub></em> &gt; 0, purely vertical yaw equilibrium (&Sigma;<sub><em>k</em>=2..8</sub> <em>s<sub>k</sub>T<sub>k</sub></em> = 0) remains strictly feasible for all <em>t</em> &isin; [0, <em>W</em>/2] via upper/lower thrust biasing inside the three intact contra-rotating columns (or at lower power cost via small tangential gimbal cant).
             </p>
             <p>
-              <strong>Dual-rotor loss (<em>N</em> = 6) and column-loss controllability:</strong> All three vertex-pair failure symmetry classes preserve full unconstrained rank 6:
+              <strong>Dual-rotor loss (<em>N</em> = 6, <em>c<sub>q</sub></em> = 0 baseline) and column-loss controllability:</strong> All three vertex-pair failure symmetry classes preserve full unconstrained rank 6:
             </p>
             <div class="data-table-wrap">
               <table class="data-table">
@@ -331,7 +343,7 @@
                 <em>Normalization subtlety:</em> Normalizing against two isolated rotors at the <em>same unequal thrust split</em> <em>P</em><sub>iso</sub>(<em>T<sub>u</sub></em>, <em>T<sub>l</sub></em>) (Leishman&rsquo;s textbook convention [2]) yields &kappa;<sub>int</sub><sup>split</sup> = 2/(1 + <em>r</em><sup>3/2</sup>) &approx; <strong>1.2657</strong>; normalizing against optimal equal-thrust isolated rotors <em>P</em><sub>iso,eq</sub> gives &kappa;<sub>int</sub><sup>eq</sup> = 2&radic;2/(1 + <em>r</em>)<sup>3/2</sup> &approx; <strong>1.2810</strong>. In absolute hover power, torque balance is not lower than equal thrust (the Single-CV minimum occurs at <em>r</em><sup>*</sup> &approx; 0.843, &kappa;<sub>int</sub><sup>eq</sup> = 1.2800).
               </li>
               <li><strong>Exact mass-conserving uniform lower-disc loading (<em>dT<sub>l</sub></em>/<em>dA</em> = <em>T<sub>l</sub></em>/<em>A</em>):</strong> Enforcing fixed upper mass flow <em>m&#775;<sub>u</sub></em> = &rho;<em>Av<sub>u</sub></em> across contracted inner area <em>A</em><sub>1</sub> = [2<em>v<sub>u</sub></em>/(<em>w<sub>u</sub></em> + <em>w</em><sub>1</sub>)]<em>A</em> gives <em>w</em><sub>1</sub> = &radic;(2<em>T</em>/(&rho;<em>A</em>)), while outer annulus <em>A</em><sub>2</sub> = <em>A</em> &minus; <em>A</em><sub>1</sub> draws ambient air. At <em>T<sub>u</sub></em> = <em>T<sub>l</sub></em>, <em>A</em><sub>1</sub>/<em>A</em> = &radic;2 &minus; 1 &approx; 0.4142 and &kappa;<sub>int</sub><sup>eq</sup> = 2 &minus; 1/&radic;2 &approx; <strong>1.2929</strong>.</li>
-              <li><strong>Inviscid mass-conserving two-streamtube uniform exit velocity (<em>w</em><sub>1</sub> = <em>w</em><sub>2</sub> = <em>w</em>):</strong> Eliminating implicit constant-pressure stream mixing gives the inviscid lower bound &kappa;<sub>int</sub><sup>eq</sup> &approx; <strong>1.2056</strong> (<em>T<sub>u</sub></em> = <em>T<sub>l</sub></em>) and <strong>1.1865</strong> (torque-balanced, 56.04%/43.96%), closely bracketing experimental open coaxial measurements (~1.16&ndash;1.22 [3]).</li>
+              <li><strong>Inviscid mass-conserving two-streamtube uniform exit velocity (<em>w</em><sub>1</sub> = <em>w</em><sub>2</sub> = <em>w</em>):</strong> Eliminating implicit constant-pressure stream mixing gives the inviscid lower bound &kappa;<sub>int</sub><sup>eq</sup> &approx; <strong>1.2056</strong> (<em>T<sub>u</sub></em> = <em>T<sub>l</sub></em>) and <strong>1.1865</strong> (torque-balanced, 56.04%/43.96%), closely bracketing classical rotorcraft aeromechanics and experimental open coaxial measurements (~1.16&ndash;1.22 [3, 4]).</li>
             </ol>
 
             <h3>3.2 Shrouded / Ducted-Fan Coaxial Contraction Limit (&sigma;<sub><em>d</em></sub> = <em>A<sub>e</sub></em>/<em>A</em>)</h3>
@@ -355,10 +367,10 @@
               To deflect the upper wake away from both the fuselage and the lower rotor, the upper rotor&rsquo;s <strong>exhaust jet must tilt outward</strong>&mdash;meaning its <strong>thrust vector tilts inward</strong> toward the vertical symmetry axis by angle &delta;<sub><em>u</em></sub> (tilting thrust outward directs exhaust inward into the hull).
             </p>
             <p>
-              Critically, <strong>only the four upper rotors need to cant</strong> while the four lower rotors remain purely vertical (&delta;<sub><em>l</em></sub> = 0). By four-fold symmetry on the upper plane, &Sigma;<sub>upper</sub> <strong>e&#770;</strong><sub>&rho;,<em>k</em></sub> = <strong>0</strong>, &Sigma;<sub>upper</sub> <strong>r</strong><sub><em>k</em></sub> &times; <strong>e&#770;</strong><sub>&rho;,<em>k</em></sub> = <strong>0</strong>, and &Sigma;<sub>upper</sub> <em>s<sub>k</sub></em><strong>e&#770;</strong><sub>&rho;,<em>k</em></sub> = <strong>0</strong>, preserving exact 6-DOF force, torque, and reaction-torque trim while <strong>halving</strong> the induced-power cosine penalty (and improving upper gimbal conditioning toward &beta;<sub><em>u</em></sub> = 54.74&deg; + &delta;<sub><em>u</em></sub> &rarr; 90&deg;):
+              Critically, <strong>only the four upper rotors need to cant</strong> while the four lower rotors remain purely vertical (&delta;<sub><em>l</em></sub> = 0). By four-fold symmetry on the upper plane, &Sigma;<sub>upper</sub> <strong>e&#770;</strong><sub>&rho;,<em>k</em></sub> = <strong>0</strong>, &Sigma;<sub>upper</sub> <strong>r</strong><sub><em>k</em></sub> &times; <strong>e&#770;</strong><sub>&rho;,<em>k</em></sub> = <strong>0</strong>, and &Sigma;<sub>upper</sub> <em>s<sub>k</sub></em><strong>e&#770;</strong><sub>&rho;,<em>k</em></sub> = <strong>0</strong>, preserving exact 6-DOF force, torque, and reaction-torque trim while <strong>halving</strong> the equal-split cosine penalty (and improving upper gimbal conditioning toward &beta;<sub><em>u</em></sub> = 54.74&deg; + &delta;<sub><em>u</em></sub> &rarr; 90&deg;). Furthermore, once the upper wake clears the lower disc, vertical lift need not be split 50/50: minimizing <em>P</em>(<em>T<sub>z,u</sub></em>) &prop; (<em>T<sub>z,u</sub></em>/cos&delta;<sub><em>u</em></sub>)<sup>3/2</sup> + (<em>T</em> &minus; <em>T<sub>z,u</sub></em>)<sup>3/2</sup> over <em>T<sub>z,u</sub></em> yields the exact closed-form optimal thrust share <em>T<sub>z,u</sub></em><sup>*</sup>/<em>T</em> = cos<sup>3</sup>&delta;<sub><em>u</em></sub> / (1 + cos<sup>3</sup>&delta;<sub><em>u</em></sub>) and strictly lower wake-clear induced power:
             </p>
             <div class="eq-block">
-              <span class="eq-math"><var>P</var><sub>cant,upper-only</sub> / <var>P</var><sub>iso,eq</sub> = &frac12;&thinsp;cos<sup>&minus;3/2</sup>(&delta;<sub><var>u</var></sub>) + &frac12; &nbsp;&nbsp; vs. &nbsp;&nbsp; cos<sup>&minus;3/2</sup>(&delta;) &nbsp; (all 8 canted)</span>
+              <span class="eq-math"><var>P</var><sub>cant,eq</sub> / <var>P</var><sub>iso,eq</sub> = &frac12;&thinsp;cos<sup>&minus;3/2</sup>(&delta;<sub><var>u</var></sub>) + &frac12;, &nbsp;&nbsp; <var>P</var><sub>cant,opt</sub> / <var>P</var><sub>iso,eq</sub> = &radic;[2 / (1 + cos<sup>3</sup>&delta;<sub><var>u</var></sub>)]</span>
               <span class="eq-num">(9)</span>
             </div>
             <p>
@@ -370,8 +382,9 @@
                   <tr>
                     <th>Reference Coaxial Penalty &kappa;<sub>0</sub></th>
                     <th>Break-Even &delta; (All 8 Canted)</th>
-                    <th>Break-Even &delta;<sub><em>u</em></sub> (Upper 4 Only)</th>
-                    <th>Min <em>h</em>/<em>R</em> for Zero Overlap (Upper 4, <em>R<sub>j</sub></em> = <em>R</em>, &theta;<sub><em>j</em></sub> = 0)</th>
+                    <th>Break-Even &delta;<sub><em>u</em></sub> (Upper 4, 50/50)</th>
+                    <th>Break-Even &delta;<sub><em>u</em></sub> (Upper 4, Optimal Split)</th>
+                    <th>Min <em>h</em>/<em>R</em> (Upper 4, 50/50, &theta;<sub><em>j</em></sub> = 0)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -379,25 +392,28 @@
                     <td>Open coaxial (empirical, 1.200)</td>
                     <td>27.7&deg;</td>
                     <td>37.0&deg;</td>
+                    <td><strong>43.1&deg;</strong></td>
                     <td>2.66</td>
                   </tr>
                   <tr>
                     <td>Open coaxial (Leishman EQ, 1.281)</td>
                     <td>32.0&deg;</td>
                     <td>42.0&deg;</td>
+                    <td><strong>52.9&deg;</strong></td>
                     <td>2.22</td>
                   </tr>
                   <tr>
                     <td>Shrouded coaxial (ideal, 1.414)</td>
                     <td>37.5&deg;</td>
                     <td>48.0&deg;</td>
+                    <td><strong>90.0&deg;</strong> (bounded by &radic;2)</td>
                     <td>1.80</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p>
-              Under turbulent jet spreading (&theta;<sub><em>j</em></sub> = 8&deg;) on straight-shrouded fans (&kappa;<sub>0</sub> = &radic;2), first-order overlap modeling indicates meaningful net power savings only for <em>h</em>/<em>R</em> &gtrsim; 2.5&ndash;3.0 (e.g., at <em>h</em>/<em>R</em> = 4.0, &delta;<sub><em>u</em></sub> &approx; 31&deg; lowers ideal <em>P</em>/<em>P</em><sub>iso</sub> from 1.414 to ~1.142, while consuming 17% upper thrust margin and applying inward radial compression 0.52&thinsp;<em>T<sub>u</sub></em> to the upper frame).
+              Under turbulent jet spreading (&theta;<sub><em>j</em></sub> = 8&deg;) on straight-shrouded fans (<em>R<sub>e</sub></em> = <em>R</em>, &kappa;<sub>0</sub> = &radic;2), full geometric wake clearance at <em>h</em>/<em>R</em> = 4.0 occurs at &delta;<sub>clear</sub> = arctan(2/(<em>h</em>/<em>R</em>) + tan 8&deg;) = <strong>32.6&deg;</strong> (32.64&deg;). At &delta;<sub><em>u</em></sub> = &delta;<sub>clear</sub>, equal-split wake-clear power drops from 1.414 to <strong>1.147</strong> (&minus;18.9%), and optimal unequal-split allocation lowers it further to <strong>1.119</strong> (&minus;20.9%) at <em>T<sub>z,u</sub></em>/<em>T</em> = <strong>37.4%</strong> and <em>T<sub>z,l</sub></em>/<em>T</em> = <strong>62.6%</strong>&mdash;while imposing an upper-rotor thrust-factor penalty of 1/cos(32.64&deg;) &minus; 1 = <strong>18.8%</strong> (15.8% vertical projection loss) and applying an inward radial compression of sin(32.64&deg;)&thinsp;<em>T<sub>u</sub></em> &approx; <strong>0.54&thinsp;<em>T<sub>u</sub></em></strong> to the upper frame.
             </p>
 
             <h2 id="sec-4">4. 2-DOF Gimbal Kinematics, Singularity Avoidance, and Dynamic Couplings</h2>
@@ -430,12 +446,12 @@
             <h3>4.3 Dynamic Couplings Omitted by Static Wrench Allocation</h3>
             <ol>
               <li>
-                <strong>Gyroscopic precession cross-coupling:</strong> With rotor spin angular momentum <strong>H</strong><sub><em>k</em></sub> = <em>s<sub>k</sub>I<sub>r</sub></em>&omega;<sub><em>k</em></sub><strong>t&#770;</strong><sub><em>k</em></sub>, the reaction torque exerted onto its gimbal and airframe (at <strong>&Omega;</strong><sub>body</sub> = <strong>0</strong>) is <strong>&tau;</strong><sub>gyro,<em>k</em></sub> = &minus;<em>s<sub>k</sub>I<sub>r</sub></em>(&omega;&#775;<sub><em>k</em></sub><strong>t&#770;</strong><sub><em>k</em></sub> + &omega;<sub><em>k</em></sub><strong>t&#770;&#775;</strong><sub><em>k</em></sub>). Projecting the required balancing torque onto the outer roll (<strong>&ucirc;</strong><sub><em>k</em></sub>) and inner tilt (<strong>e&#770;</strong><sub>&perp;,<em>k</em></sub>) servo axes yields an exact skew-symmetric velocity coupling:
+                <strong>Gyroscopic precession and axial-torque servo coupling:</strong> With rotor spin angular momentum <strong>H</strong><sub><em>k</em></sub> = <em>s<sub>k</sub>I<sub>r</sub></em>&omega;<sub><em>k</em></sub><strong>t&#770;</strong><sub><em>k</em></sub> and steady aerodynamic drag torque &minus;<em>s<sub>k</sub>c<sub>q</sub>T<sub>k</sub></em><strong>t&#770;</strong><sub><em>k</em></sub>, the total rotor reaction torque on its gimbal (at <strong>&Omega;</strong><sub>body</sub> = <strong>0</strong>) is <strong>&tau;</strong><sub>react,<em>k</em></sub> = &minus;<em>s<sub>k</sub></em>(<em>I<sub>r</sub></em>&omega;&#775;<sub><em>k</em></sub> + <em>c<sub>q</sub>T<sub>k</sub></em>)<strong>t&#770;</strong><sub><em>k</em></sub> &minus; <em>s<sub>k</sub>I<sub>r</sub></em>&omega;<sub><em>k</em></sub><strong>t&#770;&#775;</strong><sub><em>k</em></sub>. Projecting the required balancing torque (&minus;<strong>&tau;</strong><sub>react,<em>k</em></sub>) onto the outer roll (<strong>&ucirc;</strong><sub><em>k</em></sub>) and inner tilt (<strong>e&#770;</strong><sub>&perp;,<em>k</em></sub>) servo axes yields both the steady/spin-up axial projection on &alpha;<sub><em>k</em></sub> and the skew-symmetric gyroscopic cross-coupling:
                 <div class="eq-block">
-                  <span class="eq-math">&tau;<sub>&alpha;,gyro</sub> = &minus;<var>s<sub>k</sub>I<sub>r</sub></var>&omega;<sub><var>k</var></sub>&thinsp;sin&beta;<sub><var>k</var></sub>&thinsp;&beta;&#775;<sub><var>k</var></sub>, &nbsp;&nbsp; &tau;<sub>&beta;,gyro</sub> = +<var>s<sub>k</sub>I<sub>r</sub></var>&omega;<sub><var>k</var></sub>&thinsp;sin&beta;<sub><var>k</var></sub>&thinsp;&alpha;&#775;<sub><var>k</var></sub></span>
+                  <span class="eq-math">&tau;<sub>&alpha;,<var>k</var></sub> = <var>s<sub>k</sub></var>(<var>I<sub>r</sub></var>&omega;&#775;<sub><var>k</var></sub> + <var>c<sub>q</sub>T<sub>k</sub></var>)&thinsp;cos&beta;<sub><var>k</var></sub> &minus; <var>s<sub>k</sub>I<sub>r</sub></var>&omega;<sub><var>k</var></sub>&thinsp;sin&beta;<sub><var>k</var></sub>&thinsp;&beta;&#775;<sub><var>k</var></sub>, &nbsp;&nbsp; &tau;<sub>&beta;,<var>k</var></sub> = +<var>s<sub>k</sub>I<sub>r</sub></var>&omega;<sub><var>k</var></sub>&thinsp;sin&beta;<sub><var>k</var></sub>&thinsp;&alpha;&#775;<sub><var>k</var></sub></span>
                   <span class="eq-num">(11)</span>
                 </div>
-                Perimeter-weighted or high-inertia shrouded rotor assemblies carry 3&times;&ndash;6&times; larger polar inertia <em>I<sub>r</sub></em> per unit rotating mass than tapered hub-driven blades (<em>I</em> ~ <em>mR</em><sup>2</sup> vs. ~0.15&ndash;0.33&thinsp;<em>mR</em><sup>2</sup>), directly magnifying cross-axis servo disturbance and slowing throttle response (<em>I<sub>r</sub></em>&omega;&#775;<sub><em>k</em></sub>). Under tetrahedral chirality, net airframe gyroscopic torque cancels during uniform slews, upper/lower couples, and pure yaw slews&mdash;but <strong>never cancels on individual gimbal servos</strong> and fails to cancel on the airframe under <em>N</em> = 7 single-rotor failure or quadrant-asymmetric RPM transients. While &tau;<sub>&beta;,gyro</sub> = <em>s<sub>k</sub>I<sub>r</sub></em>&omega;<sub><em>k</em></sub><em>v</em><sub><strong>t&#770;</strong>,&perp;</sub> remains finite as &beta;<sub><em>k</em></sub> &rarr; 0, rigid-body gimbal inertia torque <em>I</em><sub>gimbal,&alpha;</sub>&alpha;&#776;<sub><em>k</em></sub> diverges as 1/sin&beta;<sub><em>k</em></sub>.
+                Note that at cardinal hover (|cos&beta;<sub><em>k</em></sub>| = 1/&radic;3 &approx; 57.7%), the outer &alpha;-servo continuously holds 57.7% of any unrecovered aerodynamic drag torque <em>c<sub>q</sub>T<sub>k</sub></em> plus transient spin-up torque <em>I<sub>r</sub></em>&omega;&#775;<sub><em>k</em></sub> (vanishing only at &beta;<sub><em>k</em></sub> = 90&deg;). Perimeter-weighted or high-inertia shrouded rotor assemblies carry 3&times;&ndash;6&times; larger polar inertia <em>I<sub>r</sub></em> per unit rotating mass than tapered hub-driven blades (<em>I</em> ~ <em>mR</em><sup>2</sup> vs. ~0.15&ndash;0.33&thinsp;<em>mR</em><sup>2</sup>), directly magnifying cross-axis servo disturbance and slowing throttle response (<em>I<sub>r</sub></em>&omega;&#775;<sub><em>k</em></sub>). Under tetrahedral chirality, net airframe gyroscopic torque cancels during uniform slews, upper/lower couples, and pure yaw slews&mdash;but <strong>never cancels on individual gimbal servos</strong> and fails to cancel on the airframe under <em>N</em> = 7 single-rotor failure or quadrant-asymmetric RPM transients. While &tau;<sub>&beta;,<em>k</em></sub> = <em>s<sub>k</sub>I<sub>r</sub></em>&omega;<sub><em>k</em></sub><em>v</em><sub><strong>t&#770;</strong>,&perp;</sub> remains finite as &beta;<sub><em>k</em></sub> &rarr; 0, rigid-body gimbal inertia torque <em>I</em><sub>gimbal,&alpha;</sub>&alpha;&#776;<sub><em>k</em></sub> diverges as 1/sin&beta;<sub><em>k</em></sub>.
               </li>
               <li>
                 <strong>Actuator bandwidth separation:</strong> Direct ESC RPM modulation typically provides higher small-signal bandwidth (15&ndash;40 Hz, reduced as <em>I<sub>r</sub></em> grows) than loaded 2-DOF gimbal servos (3&ndash;10 Hz). Static pseudoinverse allocation mixes fast and slow actuators; closed-loop flight control requires frequency-split or rate-constrained QP allocation routing high-frequency attitude stabilization primarily to differential thrust while reserving gimbals for trim, translation, and fault recovery.
@@ -458,12 +474,12 @@
 
             <h2 id="sec-refs">References &amp; Citation</h2>
             <ol class="ref-list">
-              <li>Brescianini, D., &amp; D&rsquo;Andrea, R. (2018). An omni-directional multirotor vehicle. <em>IEEE/ASME Transactions on Mechatronics</em>, 23(2), 511&ndash;522.</li>
+              <li>Brescianini, D., &amp; D&rsquo;Andrea, R. (2018). An omni-directional multirotor vehicle. <em>Mechatronics</em>, 55, 76&ndash;93. DOI: 10.1016/j.mechatronics.2018.08.005.</li>
               <li>Leishman, J. G. (2006). <em>Principles of Helicopter Aerodynamics</em> (2nd ed., Ch. 2.13: Coaxial Rotor Systems). Cambridge University Press.</li>
               <li>Coleman, C. P. (1997). <em>A Survey of Theoretical and Experimental Coaxial Rotor Aerodynamic Research</em>. NASA Technical Paper 3675.</li>
               <li>Johnson, W. (2013). <em>Rotorcraft Aeromechanics</em> (Ch. 3.3.2: Coaxial Rotors). Cambridge University Press.</li>
               <li>Pereira, J. L. (2008). <em>Hover and Wind-Tunnel Testing of Shrouded Rotors for Improved Micro Air Vehicle Design</em> (Ph.D. dissertation). University of Maryland.</li>
-              <li>Allenspach, M., Bodie, K., Brunner, M., Rinsoz, L., Taylor, Z., Kamel, M., Siegwart, R., &amp; Tognon, M. (2020). Design and optimal control of a tiltrotor micro-aerial vehicle for efficient omnidirectional flight. <em>The International Journal of Robotics Research</em>, 39(10&ndash;11), 1305&ndash;1325.</li>
+              <li>Allenspach, M., Bodie, K., Brunner, M., Rinsoz, L., Taylor, Z., Kamel, M., Siegwart, R., &amp; Nieto, J. (2020). Design and optimal control of a tiltrotor micro-aerial vehicle for efficient omnidirectional flight. <em>The International Journal of Robotics Research</em>, 39(10&ndash;11), 1305&ndash;1325.</li>
               <li>Park, S., Her, J., Kim, J., &amp; Lee, D. (2016). Design, modeling and control of omni-directional aerial robot. <em>IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)</em>, 1570&ndash;1575.</li>
             </ol>
 

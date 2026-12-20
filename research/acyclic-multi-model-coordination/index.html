@@ -121,10 +121,10 @@
             <div class="theorem-box">
               <span class="tag">Invariant 1 &middot; Acyclicity &amp; Topological Completion</span>
               <p>
-                Every graph mutation executes inside an immediate write transaction (<code>BEGIN IMMEDIATE</code>) so concurrent SQLite WAL writers serialize before reading edges rather than hitting deferred-upgrade <code>SQLITE_BUSY</code> deadlocks. Before committing proposed edge additions <em>E&prime;</em>, the server checks reachability in <em>G&prime;</em> = (<em>V</em>, <em>E</em> &cup; <em>E&prime;</em>) (including 0-hop self-reachability <em>v</em> &isin; Reachable(<em>v</em>)):
+                Every graph mutation executes inside an immediate write transaction (<code>BEGIN IMMEDIATE</code>) so concurrent SQLite WAL writers serialize before reading edges rather than hitting deferred-upgrade <code>SQLITE_BUSY</code> deadlocks. Before committing proposed edge additions <em>E&prime;</em>, the server checks reflexive-transitive reachability in <em>G&prime;</em> = (<em>V</em>, <em>E</em> &cup; <em>E&prime;</em>) (including 0-hop self-reachability <em>v</em> &isin; Reachable<sup>*</sup><sub><em>G&prime;</em></sub>(<em>v</em>)):
               </p>
               <div class="eq-block">
-                <span class="eq-math">&forall; (<var>u</var>, <var>v</var>) &isin; <var>E&prime;</var>, &nbsp; <var>u</var> &notin; Reachable<sub><var>G&prime;</var></sub>(<var>v</var>)</span>
+                <span class="eq-math">&forall; (<var>u</var>, <var>v</var>) &isin; <var>E&prime;</var>, &nbsp; <var>u</var> &notin; Reachable<sup>*</sup><sub><var>G&prime;</var></sub>(<var>v</var>)</span>
                 <span class="eq-num">(1)</span>
               </div>
               <p>
@@ -134,7 +134,7 @@
 
             <h3>2.2 Creator-Locked Ownership &amp; Capability Authentication (&Omega;)</h3>
             <p>
-              Every mutating RPC authenticates an actor identity via a bearer capability token verified using <strong>constant-time cryptographic comparison</strong> (mitigating timing side channels) against a token registry loaded via non-following file opens that verify regular non-aliased storage and reject symlinked paths. Each node <em>v</em> &isin; <em>V</em> binds an immutable creator-owner identity &Omega;(<em>v</em>) at creation. Subsequent mutations to <em>v</em> are permitted if and only if:
+              Every mutating RPC authenticates an actor identity via a bearer capability token verified using <strong>constant-time cryptographic comparison</strong> (mitigating timing side channels) against a token registry loaded via component-wise POSIX <code>openat(..., O_NOFOLLOW | O_DIRECTORY)</code> traversal and <code>fstat()</code> regular-file verification (rejecting symlinked parent directories and aliased paths). Each node <em>v</em> &isin; <em>V</em> binds an immutable creator-owner identity &Omega;(<em>v</em>) at creation. Subsequent mutations to <em>v</em> are permitted if and only if:
             </p>
             <div class="eq-block">
               <span class="eq-math">actor = &Omega;(<var>v</var>) &nbsp;&or;&nbsp; actor &isin; <var>A</var><sub>admin</sub></span>
@@ -187,7 +187,7 @@
                 <tbody>
                   <tr>
                     <td><strong>JSON parser ambiguity &amp; ID drift</strong></td>
-                    <td>Strict RFC 8259 parser [3] rejecting duplicate object keys, enforcing bounded recursion depth, exact 64-bit signed integer parsing (preventing IEEE 754 <code>double</code> precision loss on JSON-RPC IDs above 2<sup>53</sup>), and locale-independent numeric round-tripping.</td>
+                    <td>Strict RFC 8259 parser [3] rejecting duplicate object keys, enforcing bounded recursion depth, exact 64-bit signed integer parsing (e.g., <code>std::from_chars</code>, preventing IEEE 754 <code>double</code> precision loss on JSON-RPC IDs above 2<sup>53</sup>), and locale-independent floating-point parsing (<code>strtod_l</code> / <code>std::from_chars</code>).</td>
                   </tr>
                   <tr>
                     <td><strong>Multi-threaded &amp; multi-process write contention</strong></td>

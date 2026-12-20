@@ -187,7 +187,7 @@
                     <td><strong>Constrained Microcontrollers</strong></td>
                     <td><strong>Linux Foundation PQCA <code>mldsa-native</code> / <code>mlkem-native</code></strong> (+ <code>PQClean</code>) [4]</td>
                     <td><code>Apache-2.0 OR ISC OR MIT</code></td>
-                    <td>Portable C90 implementations with CBMC formal verification and constant-time guarantees. Published upstream verify-only low-RAM profiles (e.g., <code>ML-DSA-44</code> or builds with <code>MLD_CONFIG_REDUCE_RAM</code>) target sub-32 KiB Flash and sub-32 KiB SRAM on Cortex-M MCUs; default unreduced <code>ML-DSA-65/87</code> builds require ~32&ndash;48+ KiB peak SRAM and must be measured per compiler and parameter set.</td>
+                    <td>Portable C90 implementations with <code>CBMC</code> formal proofs of memory safety and absence of undefined behavior (complemented by <code>HOL-Light</code> functional correctness proofs on assembly backends) and constant-time guarantees. Because storing the expanded <code>int32</code> NTT matrix <em>&Acirc;</em> (1 KiB per polynomial) unstreamed consumes 16.0 / 30.0 / 56.0 KiB for <code>ML-DSA-44/65/87</code>, achieving sub-32 KiB SRAM on Cortex-M MCUs requires <strong>on-the-fly streaming expansion of <em>&Acirc;</em></strong> (verify-only low-RAM profiles / <code>MLD_CONFIG_REDUCE_RAM</code>); peak stack/SRAM must be measured per compiler and parameter set.</td>
                   </tr>
                   <tr>
                     <td><strong>Hashing &amp; Integrity</strong></td>
@@ -203,7 +203,7 @@
             <ol>
               <li><strong>Silent static <code>LGPL</code> linkage via package managers:</strong> Default static builds in <code>vcpkg</code>, <code>Conan</code>, or Homebrew can fold <code>.a</code> archives into shipped executables. Release CI must run automated <code>otool -L</code>, <code>ldd</code>, and <code>nm</code> linkage audits against a strict Tier 1 allowlist.</li>
               <li><strong>Transitive Python / C++ dependency bleed:</strong> Keep internal geometry scripts that wrap <code>LGPL</code> B-Rep kernels cleanly isolated from customer build trees.</li>
-              <li><strong>Library support vs. CMVP FIPS 140-3 certificate scope:</strong> Regulated deployments using OpenSSL 3.5.x FIPS providers must verify the exact NIST CMVP certificate number, validated patch level, and approved-algorithm list rather than assuming every natively implemented PQC primitive falls automatically inside a specific FIPS 140-3 boundary.</li>
+              <li><strong>Library support vs. CMVP FIPS 140-3 certificate scope:</strong> Although OpenSSL <code>3.5.4</code> has been submitted to NIST CMVP for FIPS 140-3 validation including PQC algorithms [6], regulated deployments using OpenSSL 3.5.x FIPS providers must verify the exact issued CMVP certificate number, validated patch level, and approved-algorithm list rather than assuming every natively implemented PQC primitive falls automatically inside a specific FIPS 140-3 boundary.</li>
               <li><strong>Internal execution vs. customer redistribution:</strong> Invoking an unmodified <code>GPL</code> CLI tool inside an internal engineering pipeline does not extend copyleft to proprietary neutral outputs; however, bundling that binary into a shipped customer device or installer immediately triggers source-distribution obligations for the binary (and exposing a modified <code>AGPL-3.0-only</code> service over a network triggers remote source obligations).</li>
             </ol>
 
@@ -214,6 +214,7 @@
               <li>OpenSSL Project (2025). <em>OpenSSL 3.5.0 Final Release &amp; LTS Lifecycle</em> (April 8, 2025 &ndash; April 8, 2030).</li>
               <li>Linux Foundation Post-Quantum Cryptography Alliance (PQCA). <em><code>mldsa-native</code> and <code>mlkem-native</code> Portable C90 Specifications</em>.</li>
               <li>NIST (2024). <em>FIPS PUB 203 (ML-KEM)</em>, <em>FIPS PUB 204 (ML-DSA)</em>, and <em>FIPS PUB 205 (SLH-DSA)</em>. National Institute of Standards and Technology.</li>
+              <li>OpenSSL Foundation (2025). <em>OpenSSL 3.5.4 FIPS 140-3 Provider Submission to NIST CMVP</em> (Cryptographic Module Validation Program).</li>
             </ol>
 
             <h3>Citation</h3>

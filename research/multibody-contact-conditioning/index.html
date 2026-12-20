@@ -122,14 +122,14 @@
 
             <h3>1.2 Explicit ODE Spectral Stability Collapse</h3>
             <p>
-              If the same stiff metallic contact (linearized contact stiffness <em>k<sub>c</sub></em> = 10<sup>8</sup> N/m) is integrated via an explicit central-difference or symplectic Euler scheme, the undamped ODE spectral stability limit for a two-body contact with reduced mass <em>m</em><sub>eff</sub> = <em>m</em><sub>1</sub><em>m</em><sub>2</sub> / (<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>) &approx; <em>m</em><sub>1</sub> (further lowered by eccentric rotational compliance) is:
+              If the same stiff metallic contact (linearized contact stiffness <em>k<sub>c</sub></em> = 10<sup>8</sup> N/m) is integrated via an explicit central-difference or symplectic Euler scheme, the undamped ODE spectral stability limit for a two-body contact with reduced mass <em>m</em><sub>eff</sub> = <em>m</em><sub>1</sub><em>m</em><sub>2</sub> / (<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>) = 1.9998 &times; 10<sup>&minus;4</sup> kg &approx; <em>m</em><sub>1</sub> (further lowered by eccentric rotational compliance) is:
             </p>
             <div class="eq-block">
               <span class="eq-math">&Delta;<var>t</var><sub>crit</sub> = 2 / &omega;<sub>max</sub> = 2 &radic;(<var>m</var><sub>eff</sub> / <var>k<sub>c</sub></var>)</span>
               <span class="eq-num">(2)</span>
             </div>
             <p>
-              (With contact damping ratio &zeta; &gt; 0, explicit stability tightens further to (2/&omega;<sub>max</sub>)(&radic;(1 + &zeta;<sup>2</sup>) &minus; &zeta;).) For the 2.0 kg body against ground, &Delta;<em>t</em><sub>crit</sub> = 282.84 &mu;s; for the 0.2 g lightweight element, &Delta;<em>t</em><sub>crit</sub> = <strong>2.83 &mu;s</strong> — a 100&times; timestep collapse dictated entirely by the lightest rigid component.
+              (With contact damping ratio &zeta; &gt; 0, explicit stability tightens further to (2/&omega;<sub>max</sub>)(&radic;(1 + &zeta;<sup>2</sup>) &minus; &zeta;).) For the 2.0 kg body against ground, &Delta;<em>t</em><sub>crit</sub> = 282.84 &mu;s; for the 0.2 g lightweight element against the 2.0 kg body (<em>m</em><sub>eff</sub> = 1.9998 &times; 10<sup>&minus;4</sup> kg), &Delta;<em>t</em><sub>crit</sub> = <strong>2.83 &mu;s</strong> (2.8283 &mu;s vs. 2.8284 &mu;s against rigid ground) — a 100&times; timestep collapse dictated entirely by the lightest rigid component.
             </p>
 
             <h2 id="sec-2">2. Complementary Implicit Formulations (Project Chrono 9.1+)</h2>
@@ -176,7 +176,7 @@
             </p>
             <ul>
               <li><strong>Intel oneAPI MKL macOS discontinuation (2024.0) [5]:</strong> Starting with release <code>2024.0</code>, Intel ended macOS support across all oneAPI toolkits including <code>oneMKL</code> (<code>PARDISO</code>). <code>Chrono::PardisoMKL</code> remains the production Linux <code>x86_64</code> standard, but macOS development environments cannot rely on modern oneMKL.</li>
-              <li><strong>MIT Drake Intel macOS <code>x86_64</code> sunset [6]:</strong> Native <code>mac-x86_64</code> support reached EOL at <code>v1.22.0</code>, with <code>v1.27.0</code> marking the final courtesy <code>.tgz</code>/CI milestone as upstream consolidated onto Ubuntu Linux and Apple Silicon (<code>mac-arm64</code>).</li>
+              <li><strong>MIT Drake Intel macOS <code>x86_64</code> sunset [6]:</strong> Native <code>mac-x86_64</code> support moved to unsupported at <code>v1.22.0</code>, and <code>v1.27.0</code> (March 2024) discontinued <code>mac-x86_64</code> binary tarballs (<code>*.tgz</code>) and full CI coverage (retaining only stable Python wheels <code>*.whl</code>) as upstream consolidated onto Ubuntu Linux and Apple Silicon (<code>mac-arm64</code>).</li>
             </ul>
             <div class="data-table-wrap">
               <table class="data-table">

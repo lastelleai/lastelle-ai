@@ -167,15 +167,15 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>Open-loop (<em>k</em> = 1)</td><td>0.950000</td><td>35.85%</td><td>7.69%</td><td>1.000</td></tr>
-                  <tr><td>Sound &amp; complete (<em>d</em> = 1.0, <em>k</em> = 2)</td><td>0.997500</td><td>95.12%</td><td>88.24%</td><td>1.050</td></tr>
-                  <tr><td>Sound &amp; complete (<em>d</em> = 1.0, <em>k</em> = 3)</td><td>0.999875</td><td><strong>99.75%</strong></td><td><strong>99.38%</strong></td><td>1.053</td></tr>
-                  <tr><td>Sound &amp; complete (<em>d</em> = 1.0, <em>k</em> = 4)</td><td>0.999994</td><td>99.99%</td><td>99.97%</td><td>1.053</td></tr>
+                  <tr><td>Open-loop (<em>k</em> = 1)</td><td>0.950000</td><td>35.85%</td><td>7.69%</td><td>1.0000</td></tr>
+                  <tr><td>Sound &amp; complete (<em>d</em> = 1.0, <em>k</em> = 2)</td><td>0.997500</td><td>95.12%</td><td>88.24%</td><td>1.0500</td></tr>
+                  <tr><td>Sound &amp; complete (<em>d</em> = 1.0, <em>k</em> = 3)</td><td>0.999875</td><td><strong>99.75%</strong></td><td><strong>99.38%</strong></td><td>1.0525</td></tr>
+                  <tr><td>Sound &amp; complete (<em>d</em> = 1.0, <em>k</em> = 4)</td><td>0.999994</td><td>99.99%</td><td>99.97%</td><td>1.0526</td></tr>
                 </tbody>
               </table>
             </div>
             <p>
-              Assuming fast local mechanical verification (<em>c<sub>G</sub></em> &ll; <em>c</em><sub>gen</sub>), an average 5.3% generation-compute overhead lifts 20-step clean reliability from 35.85% to 99.75%.
+              Assuming fast local mechanical verification (<em>c<sub>G</sub></em> &ll; <em>c</em><sub>gen</sub>), an average 5.25% generation-compute overhead lifts 20-step clean reliability from 35.85% to 99.75%.
             </p>
 
             <h2 id="sec-3">3. Theorem: The Imperfect-Verifier Ceiling</h2>
@@ -185,7 +185,7 @@
             <div class="theorem-box">
               <span class="tag">Theorem 1 &middot; Imperfect-Verifier Ceiling</span>
               <p>
-                For any generator accuracy <em>p</em> &isin; (0, 1) and verifier with escape rate <em>e</em> = 1 &minus; <em>d</em> &gt; 0 and false-rejection rate &alpha; &isin; [0, 1), infinite retries cannot push clean <em>n</em>-step pipeline completion above
+                Under stationary conditionally independent retries with per-attempt accuracy <em>p</em> &isin; (0, 1), verifier escape rate <em>e</em> = 1 &minus; <em>d</em> &gt; 0, false-rejection rate &alpha; &isin; [0, 1), and non-self-healing downstream escapes, infinite retries cannot push clean <em>n</em>-step pipeline completion above
               </p>
               <div class="eq-block">
                 <span class="eq-math"><var>P</var><sub>pipeline</sub><sup>*</sup>(<var>n</var>) = [<var>p</var>(1 &minus; &alpha;) / (<var>p</var>(1 &minus; &alpha;) + (1 &minus; <var>p</var>)<var>e</var>)]<sup><var>n</var></sup></span>
@@ -229,7 +229,7 @@
               In an <strong>open-loop</strong> pipeline (<em>k</em> = 1), <em>f</em>(&theta;) = &theta;<sup><em>n</em></sup> is strictly convex on [0, 1] for <em>n</em> &ge; 2, so Jensen&rsquo;s inequality [2] proves E[&theta;<sup><em>n</em></sup>] &gt; &mu;<sup><em>n</em></sup> via the exact Beta-moment product E[&theta;<sup><em>n</em></sup>] = &prod;<sub><em>j</em>=0</sub><sup><em>n</em>&minus;1</sup> (&mu;&kappa; + <em>j</em>) / (&kappa; + <em>j</em>).
             </p>
             <p>
-              In a <strong>gated</strong> pipeline (<em>k</em> = 3, sound and complete gate), however, <em>g</em>(&theta;) = (1 &minus; (1 &minus; &theta;)<sup><em>k</em></sup>)<sup><em>n</em></sup> is <strong>concave</strong> over the high-probability mass near &theta; &approx; 1. Jensen&rsquo;s inequality <em>reverses</em>: evaluating the exact analytic binomial expansion E[(1 &minus; <em>u<sup>k</sup></em>)<sup><em>n</em></sup>] = &sum;<sub><em>j</em>=0</sub><sup><em>n</em></sup> (&minus;1)<sup><em>j</em></sup> C(<em>n</em>, <em>j</em>) E[<em>u<sup>kj</sup></em>] with <em>u</em> = 1 &minus; &theta; ~ Beta((1 &minus; &mu;)&kappa;, &mu;&kappa;) shows that latent difficulty variance <em>reduces</em> gated completion by concentrating probability mass in hard low-&theta; trajectories:
+              In a <strong>gated</strong> pipeline (<em>k</em> = 3, sound and complete gate), however, <em>g</em>(&theta;) = (1 &minus; (1 &minus; &theta;)<sup><em>k</em></sup>)<sup><em>n</em></sup> is strictly <strong>concave</strong> over the high-probability region above its inflection point (&theta; &gt; &theta;<sub>inf</sub> &approx; 0.6764 for <em>n</em> = 20, <em>k</em> = 3). Jensen&rsquo;s inequality <em>reverses</em>: evaluating the exact analytic binomial expansion E[(1 &minus; <em>u<sup>k</sup></em>)<sup><em>n</em></sup>] = &sum;<sub><em>j</em>=0</sub><sup><em>n</em></sup> (&minus;1)<sup><em>j</em></sup> C(<em>n</em>, <em>j</em>) E[<em>u<sup>kj</sup></em>] with <em>u</em> = 1 &minus; &theta; ~ Beta((1 &minus; &mu;)&kappa;, &mu;&kappa;) shows that latent difficulty variance <em>reduces</em> gated completion by concentrating probability mass in hard low-&theta; trajectories:
             </p>
             <div class="data-table-wrap">
               <table class="data-table">
@@ -272,7 +272,7 @@
             <ol class="ref-list">
               <li>Feller, W. (1968). <em>An Introduction to Probability Theory and Its Applications</em>, Vol. 1 (3rd ed.). John Wiley &amp; Sons.</li>
               <li>Jensen, J. L. W. V. (1906). Sur les fonctions convexes et les in&eacute;galit&eacute;s entre les valeurs moyennes. <em>Acta Mathematica</em>, 30(1), 175&ndash;193.</li>
-              <li>Avizienis, A., Laprie, J.-C., Randell, B., &amp; Landwehr, C. (2004). Basic concepts and taxonomy of dependable and secure computing. <em>IEEE Transactions on Dependable and Secure Computing</em>, 1(1), 11&ndash;33.</li>
+              <li>Avi&#x17E;ienis, A., Laprie, J.-C., Randell, B., &amp; Landwehr, C. (2004). Basic concepts and taxonomy of dependable and secure computing. <em>IEEE Transactions on Dependable and Secure Computing</em>, 1(1), 11&ndash;33.</li>
             </ol>
 
             <h3>Citation</h3>

@@ -162,11 +162,11 @@
 
             <h3>2.2 Analytical Weight Footprint &amp; Quantization Precision</h3>
             <p>
-              Because published total counts (5.1B, 8.0B) are two-significant-figure nominal values (&plusmn;0.03&ndash;0.09 GiB uncertainty), we evaluate analytical weight occupancy across three common quantization baselines — noting that applying uniform <em>b</em><sub>core</sub> = 0.5625 B/p (Q4_K_M-class with group scales) across (<em>N</em><sub>total</sub> &minus; <em>N</em><sub>PLE</sub>) assumes text-only or uniformly quantized non-PLE weights; keeping primary <code>embed_tokens</code> at Q6_K/Q8_0 or retaining FP16 multimodal encoders adds further footprint, whereas pruning unused multimodal towers reduces it:
+              Because published total counts (5.1B, 8.0B) are two-significant-figure nominal values (&plusmn;0.03&ndash;0.09 GiB uncertainty), we evaluate analytical weight occupancy across three common quantization baselines — noting that applying uniform <em>b</em><sub>core</sub> = 0.5625 B/p (Q4_K_M-class with group scales) across (<em>N</em><sub>total</sub> &minus; <em>N</em><sub>PLE</sub>) assumes text-only or uniformly quantized non-PLE weights; keeping the primary <em>V</em> &times; <em>d</em><sub>model</sub> <code>embed_tokens</code> table at Q8_0 adds +0.19&ndash;0.31 GiB (and retaining FP16 multimodal encoders adds further footprint), whereas pruning unused multimodal towers reduces it:
             </p>
             <ul>
               <li><strong>Uniform Q4 (0.5625 B/p):</strong> Lower-bound baseline including block scale/zero-point overhead.</li>
-              <li><strong>Q4 Core + Per-Row INT8 PLE (1.00 B/p nominal; 258/256 &approx; 1.008 B/p with FP16 row scale):</strong> Preserves higher PLE precision when QAT 4-bit PLE degrades perplexity.</li>
+              <li><strong>Q4 Core + Per-Row INT8 PLE (258/256 = 1.0078125 B/p):</strong> Preserves higher PLE precision with one FP16 scale per 256-element row (raw unscaled 1.00 B/p is 0.02 GiB lower: 3.63 / 5.34 GiB).</li>
               <li><strong>Q4 Core + GGUF <code>Q8_0</code> PLE (34/32 = 1.0625 B/p):</strong> Accounts for the 2-byte FP16 scale every 32 weights (+6.25% metadata overhead over raw INT8).</li>
             </ul>
             <div class="data-table-wrap">
@@ -184,14 +184,14 @@
                   <tr>
                     <td><strong><code>Gemma 4 E2B</code> (5.1B)</strong></td>
                     <td>2.67 GiB</td>
-                    <td>3.63 GiB</td>
+                    <td>3.65 GiB</td>
                     <td>3.77 GiB</td>
                     <td>9.50 GiB</td>
                   </tr>
                   <tr>
                     <td><strong><code>Gemma 4 E4B</code> (8.0B)</strong></td>
                     <td>4.19 GiB</td>
-                    <td>5.34 GiB</td>
+                    <td>5.36 GiB</td>
                     <td>5.50 GiB</td>
                     <td>14.90 GiB</td>
                   </tr>
@@ -213,7 +213,7 @@
             </p>
             <ul>
               <li><strong>Naive &ldquo;effective-parameter&rdquo; estimate for <code>E4B</code> (4.5B &times; 0.5625 / 2<sup>30</sup>):</strong> Predicts 2.36 GiB — falsely promising &gt; 2.1 GiB spare headroom.</li>
-              <li><strong>Analytical <code>E4B</code> weight footprint:</strong> Requires <strong>5.34&ndash;5.50 GiB</strong> (Q4 core + INT8/<code>Q8_0</code> PLE), exceeding <em>M</em><sub>budget</sub> by 0.84&ndash;1.00 GiB (and uniform Q4 at 4.19 GiB leaves only 0.31 GiB before OOM during prefill spikes).</li>
+              <li><strong>Analytical <code>E4B</code> weight footprint:</strong> Requires <strong>5.36&ndash;5.50 GiB</strong> (Q4 core + per-row INT8/<code>Q8_0</code> PLE; 5.34 GiB unscaled INT8), exceeding <em>M</em><sub>budget</sub> by 0.86&ndash;1.00 GiB (and uniform Q4 at 4.19 GiB leaves only 0.31 GiB before OOM during prefill spikes).</li>
               <li><strong>Analytical <code>E2B</code> weight footprint:</strong> Requires <strong>2.67&ndash;3.77 GiB</strong> across Q4 through Q4+<code>Q8_0</code> PLE, preserving <strong>0.73&ndash;1.83 GiB</strong> of deterministic safety margin within an 8 GiB physical DRAM envelope.</li>
             </ul>
 
