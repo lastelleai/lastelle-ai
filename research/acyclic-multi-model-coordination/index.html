@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LST-R-003: Vendor-Neutral Multi-Model Coordination Over Acyclic Work Graphs | Lastelle AI Research</title>
+  <meta name="description" content="A vendor-neutral local coordination architecture over MCP and single-transaction SQLite WAL enforcing acyclic DAG scheduling, ownership isolation, explicit-ack cursors, and keyed post-quantum mutation logs." />
+  <meta name="author" content="Lastelle AI Research" />
+  <link rel="canonical" href="https://lastelle.ai/research/acyclic-multi-model-coordination/" />
+  <meta name="theme-color" content="#F2F2F0" />
+  <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
+  <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../css/site.css" />
+</head>
+<body>
+
+  <header class="topbar" id="masthead">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <a href="../../" class="brand" id="masthead-brand" aria-label="Lastelle AI Home">
+          <img src="../../lastelle-wordmark-logo-black-4096.png" alt="Lastelle AI" class="brand-img" />
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../#works" class="nav-link">Works</a>
+        <a href="../" class="nav-link" data-active="true">Research</a>
+        <a href="../../#mission" class="nav-link">Mission</a>
+        <a href="../../#about" class="nav-link">About</a>
+        <a href="../../#index" class="nav-link">FAQ</a>
+        <a href="../../#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="star-transit" class="star-transit" aria-hidden="true">
+    <div class="star-carrier"><span class="star-tail"></span><span class="star-carrier-mark"></span></div>
+  </div>
+
+  <div id="star-nav" class="star-nav" data-visible="false" data-open="false">
+    <button type="button" id="star-tab" class="star-trigger" aria-expanded="false" aria-controls="star-menu" aria-label="Open paper navigation">
+      <span class="star-trigger-mark" aria-hidden="true"></span>
+    </button>
+    <nav id="star-menu" class="star-menu" aria-label="Paper navigation">
+      <div class="star-menu-head">
+        <span>LST-R-003</span>
+        <a href="#top" class="star-menu-top" data-star-link>Top &uarr;</a>
+      </div>
+      <div class="star-menu-list">
+        <a href="../" class="star-menu-link" data-star-link><span>Research Index</span><span class="star-menu-idx">&larr;</span></a>
+        <a href="#sec-1" class="star-menu-link" data-star-link><span>Motivation</span><span class="star-menu-idx">01</span></a>
+        <a href="#sec-2" class="star-menu-link" data-star-link><span>State Invariants</span><span class="star-menu-idx">02</span></a>
+        <a href="#sec-3" class="star-menu-link" data-star-link><span>Transport &amp; Concurrency</span><span class="star-menu-idx">03</span></a>
+        <a href="#sec-4" class="star-menu-link" data-star-link><span>Verification &amp; Limits</span><span class="star-menu-idx">04</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="frame-section paper-head">
+      <div class="wrap">
+        <a href="../" class="paper-back">&larr; Research index</a>
+        <h1 class="paper-title">Vendor-Neutral Multi-Model Coordination Over Acyclic Work Graphs</h1>
+        <div class="paper-meta-bar">
+          <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-R-003</p></div>
+          <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Distributed Agent Systems</p></div>
+          <div><p class="paper-meta-k">Published</p><p class="paper-meta-v mono">2026-12-20</p></div>
+          <div><p class="paper-meta-k">Scope</p><p class="paper-meta-v">Architecture Specification &middot; Public</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-section paper-body-section">
+      <div class="wrap">
+        <div class="grid-12">
+          <aside class="span-4 col-left paper-rail">
+            <div class="paper-rail-inner">
+              <p class="tag">Contents</p>
+              <ol class="toc-list">
+                <li><a href="#sec-1">1. Decoupling Coordination from Vendors</a></li>
+                <li><a href="#sec-2">2. Formal State Model &amp; Core Invariants</a></li>
+                <li><a href="#sec-3">3. Transport, Locking &amp; Crash Semantics</a></li>
+                <li><a href="#sec-4">4. Verification Methodology &amp; Non-Goals</a></li>
+                <li><a href="#sec-refs">References &amp; Citation</a></li>
+              </ol>
+            </div>
+          </aside>
+
+          <article class="span-8 col-right paper-prose">
+            <div class="paper-abstract-box">
+              <span class="tag">Abstract</span>
+              <p>
+                Multi-agent engineering frameworks commonly bind coordination state to a single model vendor&rsquo;s runtime, hand off tasks via unstructured chat transcripts, and omit mechanical invariants for dependency ordering, ownership, or crash-safe message delivery. This specification defines a minimal, vendor-neutral local coordination architecture built on a Model Context Protocol (MCP) bus [1] backed by a single transactional SQLite database in Write-Ahead Logging (WAL) mode [2]. Heterogeneous models from competing providers collaborate over five formally checkable primitives: a shared mission envelope, a cycle-checked Directed Acyclic Graph (DAG) of work nodes, creator-locked ownership authenticated via constant-time capability verification, explicit-acknowledgment unread cursors, and a keyed post-quantum hash-chained mutation ledger (<code>SHA3-512</code> [4] + <code>KMAC256</code> [5]) committed inside the same SQLite transaction to eliminate dual-store crash splits.
+              </p>
+            </div>
+
+            <h2 id="sec-1">1. Decoupling Coordination from Model Vendors</h2>
+            <p>
+              Complex engineering workflows increasingly benefit from combining heterogeneous model families — pairing distinct reasoning strengths across implementation, formal auditing, and systems debugging on a single codebase. Single-vendor orchestration frameworks introduce three structural liabilities:
+            </p>
+            <ol>
+              <li><strong>Vendor lock-in at the state layer:</strong> Dependency status, active task ownership, and review handoffs remain trapped inside one provider&rsquo;s proprietary conversation runtime.</li>
+              <li><strong>Unbounded conversational drift:</strong> Passing task graphs through appended chat prose causes dropped dependencies, silent overwrites of sibling tasks, and circular deadlocks.</li>
+              <li><strong>Concurrency races on shared state:</strong> Multiple workers polling and mutating task records without transactional write serialization either drop messages or corrupt task transitions.</li>
+            </ol>
+            <p>
+              Separating <strong>state &amp; invariant enforcement</strong> (a deterministic local native server) from <strong>reasoning</strong> (any MCP-compatible client over <code>stdio</code> or localhost HTTP [1]) eliminates vendor lock-in while placing every coordination invariant under mechanical verification.
+            </p>
+
+            <h2 id="sec-2">2. Formal State Model &amp; Core Invariants</h2>
+            <p>
+              Let the complete coordination state be the tuple <em>S</em> = (<em>M</em>, <em>G</em>, &Omega;, <em>C</em>, <em>L</em>), persisted atomically inside a <strong>single</strong> SQLite database configured with <code>journal_mode = WAL</code>, <code>synchronous = FULL</code>, and bounded <code>busy_timeout</code> [2]. Committing the mutation ledger <em>L</em> inside the same SQLite transaction as (<em>M</em>, <em>G</em>, &Omega;, <em>C</em>) guarantees strict single-store crash atomicity (optional external append-only exports are treated strictly as derived mirrors reconciled from the authoritative SQLite log sequence, avoiding two-store split-brain hazards).
+            </p>
+
+            <h3>2.1 Cycle-Checked Acyclic Work Graph (<em>G</em> = (<em>V</em>, <em>E</em>))</h3>
+            <p>
+              Each work unit is a node <em>v</em> &isin; <em>V</em> with status &sigma;(<em>v</em>) &isin; {<code>PENDING</code>, <code>IN_PROGRESS</code>, <code>BLOCKED</code>, <code>DONE</code>} and directed dependency edges (<em>u</em>, <em>v</em>) &isin; <em>E</em> denoting that <em>u</em> must complete before <em>v</em>.
+            </p>
+            <div class="theorem-box">
+              <span class="tag">Invariant 1 &middot; Acyclicity &amp; Topological Completion</span>
+              <p>
+                Every graph mutation executes inside an immediate write transaction (<code>BEGIN IMMEDIATE</code>) so concurrent SQLite WAL writers serialize before reading edges rather than hitting deferred-upgrade <code>SQLITE_BUSY</code> deadlocks. Before committing proposed edge additions <em>E&prime;</em>, the server checks reachability in <em>G&prime;</em> = (<em>V</em>, <em>E</em> &cup; <em>E&prime;</em>) (including 0-hop self-reachability <em>v</em> &isin; Reachable(<em>v</em>)):
+              </p>
+              <div class="eq-block">
+                <span class="eq-math">&forall; (<var>u</var>, <var>v</var>) &isin; <var>E&prime;</var>, &nbsp; <var>u</var> &notin; Reachable<sub><var>G&prime;</var></sub>(<var>v</var>)</span>
+                <span class="eq-num">(1)</span>
+              </div>
+              <p>
+                Single-edge or small-batch checks run via BFS in <em>O</em>(|<em>E&prime;</em>|(|<em>V</em>| + |<em>E</em>|)) time (or <em>O</em>(|<em>V</em>| + |<em>E</em>|) via Kahn&rsquo;s topological sort for bulk graph updates). Status transitions enforce dependency monotonicity: &sigma;(<em>v</em>) &rarr; <code>DONE</code> is rejected unless &forall;(<em>u</em>, <em>v</em>) &isin; <em>E</em>, &sigma;(<em>u</em>) = <code>DONE</code>.
+              </p>
+            </div>
+
+            <h3>2.2 Creator-Locked Ownership &amp; Capability Authentication (&Omega;)</h3>
+            <p>
+              Every mutating RPC authenticates an actor identity via a bearer capability token verified using <strong>constant-time cryptographic comparison</strong> (mitigating timing side channels) against a token registry loaded via non-following file opens that verify regular non-aliased storage and reject symlinked paths. Each node <em>v</em> &isin; <em>V</em> binds an immutable creator-owner identity &Omega;(<em>v</em>) at creation. Subsequent mutations to <em>v</em> are permitted if and only if:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math">actor = &Omega;(<var>v</var>) &nbsp;&or;&nbsp; actor &isin; <var>A</var><sub>admin</sub></span>
+              <span class="eq-num">(2)</span>
+            </div>
+            <p>
+              Unauthorized cross-agent overwrites fail closed and record an authenticated denial event in <em>L</em>, preventing one model from silently rewriting or closing another model&rsquo;s active task.
+            </p>
+
+            <h3>2.3 Delivery Semantics &amp; Unread Message Cursors (<em>C</em>)</h3>
+            <p>
+              Messages are stored in an append-only table with strictly monotonic sequence IDs <em>m</em><sub>seq</sub> &isin; N<sup>+</sup> enforced via SQLite <code>AUTOINCREMENT</code> (so IDs never recycle even after retention pruning). Each agent <em>a</em> maintains a persistent cursor <em>c<sub>a</sub></em> &isin; N.
+            </p>
+            <p>
+              Careful distributed-systems semantics distinguish two cursor modes:
+            </p>
+            <ul>
+              <li><strong>Single-phase server-side consumption (at-most-once over transport drops):</strong> Advancing <em>c<sub>a</sub></em> &larr; max(<em>c<sub>a</sub></em>, <em>m</em><sub>seq,last</sub>) inside the read transaction guarantees zero duplicate server deliveries, but a transport disconnect or client crash after SQLite commit and before client processing skips the in-flight batch.</li>
+              <li><strong>Two-phase read + explicit <code>ack(cursor)</code> (at-least-once with idempotent consumers):</strong> Returning messages with <em>m</em><sub>seq</sub> &gt; <em>c<sub>a</sub></em> without advancing <em>c<sub>a</sub></em> until the client issues an explicit monotonic <code>ack(m_seq_last)</code> guarantees zero silent message loss across crashes, requiring only that consumers handle replay idempotently by <em>m</em><sub>seq</sub>.</li>
+            </ul>
+            <p>
+              Production coordination workflows requiring zero silent task drop must default to explicit two-phase acknowledgment, reserving auto-advance reads strictly for advisory status polling.
+            </p>
+
+            <h3>2.4 Keyed Post-Quantum Hash-Chained Mutation Ledger (<em>L</em>)</h3>
+            <p>
+              Every accepted mutation and ownership denial appends a canonicalized record <em>e<sub>k</sub></em> (serialized using deterministic key ordering per RFC 8785 / JCS canonical JSON [3]) into the transactional ledger table. Let <em>h</em><sub>0</sub> = SHA3-512(&ldquo;lastelle.board.genesis.v1&rdquo; &parallel; mission_id) denote the domain-separated genesis anchor [4]. For entry <em>k</em> &ge; 1:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math"><var>h<sub>k</sub></var> = SHA3-512(<var>h</var><sub><var>k</var>&minus;1</sub> &parallel; len(<var>e<sub>k</sub></var>) &parallel; JCS(<var>e<sub>k</sub></var>))</span>
+              <span class="eq-num">(3)</span>
+            </div>
+            <div class="eq-block">
+              <span class="eq-math"><var>t<sub>k</sub></var> = KMAC256(<var>K</var>, <var>h<sub>k</sub></var>, 512, &ldquo;board.ledger.v1&rdquo;)</span>
+              <span class="eq-num">(4)</span>
+            </div>
+            <p>
+              An unkeyed hash chain alone cannot detect complete ledger rewrite by a principal with write access to the database file; binding each entry tag <em>t<sub>k</sub></em> via NIST SP 800-185 <code>KMAC256</code> with 512-bit output [5] under an out-of-band key <em>K</em> (or periodic external anchor digest) detects arbitrary historical modification, truncation, or reordering offline.
+            </p>
+
+            <h2 id="sec-3">3. Transport Hygiene, Locking &amp; Operational Boundaries</h2>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Failure Mode</th>
+                    <th>Deterministic Control</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>JSON parser ambiguity &amp; ID drift</strong></td>
+                    <td>Strict RFC 8259 parser [3] rejecting duplicate object keys, enforcing bounded recursion depth, exact 64-bit signed integer parsing (preventing IEEE 754 <code>double</code> precision loss on JSON-RPC IDs above 2<sup>53</sup>), and locale-independent numeric round-tripping.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Multi-threaded &amp; multi-process write contention</strong></td>
+                    <td>SQLite WAL for concurrent readers alongside <code>BEGIN IMMEDIATE</code> serialized writers, bounded HTTP worker-pool admission returning <code>503 Service Unavailable</code> under saturation, and — when writing optional external log mirrors — pairing an in-process mutex with OS-level locking (never relying on raw POSIX <code>fcntl</code> alone across threads, since <code>fcntl</code> locks are process-scoped and released if any thread closes any descriptor to the same inode).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Workspace escape in delegated checks</strong></td>
+                    <td>Allowlisted canonical workspace-root confinement before spawning external verification commands; <code>..</code> traversal and symlink escapes fail closed.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Observer UI state drift &amp; client-side script-injection risk</strong></td>
+                    <td>Zero-JavaScript, zero-timer server-rendered HTML inspection view delivered with strict <code>Content-Security-Policy</code>, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, and <code>Cache-Control: no-store</code>. Operators inspect exact transactional snapshot truth on demand without polling loops or hydration lag.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="sec-4">4. Verification Methodology &amp; Explicit Non-Goals</h2>
+            <p>
+              Because the coordination kernel is compact and deterministic, every invariant admits layered verification: formal specification checking of BFS acyclicity, ownership isolation, and cursor monotonicity (in Z3 / Lean 4 alongside bounded exhaustive BFS); byte-mutated differential fuzzing of JSON-RPC frames under AddressSanitizer and fatal UndefinedBehaviorSanitizer; and multi-process WAL contention, HTTP <code>503</code> backpressure, and ledger tamper/truncation chaos suites.
+            </p>
+            <p>
+              <strong>Explicit scope boundaries:</strong>
+            </p>
+            <ol>
+              <li><strong>Single-host coordination only:</strong> SQLite WAL excels for local workstations and single-enclave engineering teams; cross-datacenter multi-writer consensus requires a replicated log (Raft/Paxos).</li>
+              <li><strong>Orthogonal to OS sandboxing:</strong> An MCP coordination bus enforces task-graph and message invariants, not filesystem or network confinement of agent clients — shell execution still requires OS kernel sandboxing (Seatbelt/Landlock).</li>
+              <li><strong>No semantic arbitration:</strong> The bus guarantees structural validity (acyclicity, ownership, ordered delivery), not semantic correctness of produced code — which belongs to deterministic build/test gates and blind cross-model verification (<code>LST-R-002</code>).</li>
+            </ol>
+
+            <h2 id="sec-refs">References</h2>
+            <ol class="ref-list">
+              <li>Model Context Protocol Specification (JSON-RPC 2.0 Transport &amp; Tool Schema). Open MCP Specification.</li>
+              <li>Hipp, D. R. <em>SQLite Write-Ahead Logging (WAL) &amp; Locking Documentation</em>. SQLite Consortium.</li>
+              <li>Bray, T. (Ed.) (2017). <em>RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format</em>; Rundgren, A., Jordan, B., &amp; Erdtman, S. (2020). <em>RFC 8785: JSON Canonicalization Scheme (JCS)</em>. IETF.</li>
+              <li>NIST (2015). <em>FIPS PUB 202: SHA-3 Standard</em>. National Institute of Standards and Technology.</li>
+              <li>Kelsey, J., Chang, S., &amp; Perlner, R. (2016). <em>NIST SP 800-185: SHA-3 Derived Functions: cSHAKE, KMAC, TupleHash and ParallelHash</em>. NIST.</li>
+            </ol>
+
+            <h3>Citation</h3>
+            <pre class="code-block">@techreport{lastelle2026_lstr003,
+  title       = {Vendor-Neutral Multi-Model Coordination Over Acyclic Work Graphs},
+  author      = {{Lastelle AI Research}},
+  institution = {Lastelle AI Corporation},
+  number      = {LST-R-003},
+  year        = {2026},
+  month       = dec,
+  url         = {https://lastelle.ai/research/acyclic-multi-model-coordination/}
+}</pre>
+
+            <nav class="paper-pager" aria-label="Adjacent papers">
+              <a href="../blind-cross-model-verification/">&larr; Prev: LST-R-002</a>
+              <a href="../multibody-contact-conditioning/">Next: LST-N-001 &rarr;</a>
+            </nav>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="foot-brand"><span>&copy; <span id="y">2026</span> Lastelle AI Corporation</span></div>
+      <div class="foot-motto">CAELVM &middot; SVSPICE &middot; STELLIS &middot; DVCIBVS</div>
+      <details class="foot-privacy"><summary>Privacy</summary><p>Zero Data Retention.</p></details>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+</body>
+</html>

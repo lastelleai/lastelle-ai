@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LST-N-003: Clean-Room Copyleft Isolation &amp; Permissive PQC Hygiene | Lastelle AI Research</title>
+  <meta name="description" content="Mechanical four-tier SPDX clearance, compile-time Eigen MPL-2.0 firewalls, clean-room posix_spawn boundaries for GPL engineering tools, and permissive NIST FIPS 203/204/205 stacks." />
+  <meta name="author" content="Lastelle AI Research" />
+  <link rel="canonical" href="https://lastelle.ai/research/clean-room-copyleft-pqc-hygiene/" />
+  <meta name="theme-color" content="#F2F2F0" />
+  <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
+  <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../css/site.css" />
+</head>
+<body>
+
+  <header class="topbar" id="masthead">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <a href="../../" class="brand" id="masthead-brand" aria-label="Lastelle AI Home">
+          <img src="../../lastelle-wordmark-logo-black-4096.png" alt="Lastelle AI" class="brand-img" />
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../#works" class="nav-link">Works</a>
+        <a href="../" class="nav-link" data-active="true">Research</a>
+        <a href="../../#mission" class="nav-link">Mission</a>
+        <a href="../../#about" class="nav-link">About</a>
+        <a href="../../#index" class="nav-link">FAQ</a>
+        <a href="../../#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="star-transit" class="star-transit" aria-hidden="true">
+    <div class="star-carrier"><span class="star-tail"></span><span class="star-carrier-mark"></span></div>
+  </div>
+
+  <div id="star-nav" class="star-nav" data-visible="false" data-open="false">
+    <button type="button" id="star-tab" class="star-trigger" aria-expanded="false" aria-controls="star-menu" aria-label="Open note navigation">
+      <span class="star-trigger-mark" aria-hidden="true"></span>
+    </button>
+    <nav id="star-menu" class="star-menu" aria-label="Note navigation">
+      <div class="star-menu-head">
+        <span>LST-N-003</span>
+        <a href="#top" class="star-menu-top" data-star-link>Top &uarr;</a>
+      </div>
+      <div class="star-menu-list">
+        <a href="../" class="star-menu-link" data-star-link><span>Research Index</span><span class="star-menu-idx">&larr;</span></a>
+        <a href="#sec-1" class="star-menu-link" data-star-link><span>Four-Tier Model</span><span class="star-menu-idx">01</span></a>
+        <a href="#sec-2" class="star-menu-link" data-star-link><span>Isolation Primitives</span><span class="star-menu-idx">02</span></a>
+        <a href="#sec-3" class="star-menu-link" data-star-link><span>Permissive PQC</span><span class="star-menu-idx">03</span></a>
+        <a href="#sec-4" class="star-menu-link" data-star-link><span>Audit Pitfalls</span><span class="star-menu-idx">04</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="frame-section paper-head">
+      <div class="wrap">
+        <a href="../" class="paper-back">&larr; Research index</a>
+        <h1 class="paper-title">Clean-Room Copyleft Isolation and Permissive Post-Quantum Cryptographic Hygiene for Hardware&ndash;Software Systems</h1>
+        <div class="paper-meta-bar">
+          <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-N-003</p></div>
+          <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Licensing &amp; Cryptography</p></div>
+          <div><p class="paper-meta-k">Published</p><p class="paper-meta-v mono">2026-12-20</p></div>
+          <div><p class="paper-meta-k">Scope</p><p class="paper-meta-v">Engineering Note &middot; Public</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-section paper-body-section">
+      <div class="wrap">
+        <div class="grid-12">
+          <aside class="span-4 col-left paper-rail">
+            <div class="paper-rail-inner">
+              <p class="tag">Contents</p>
+              <ol class="toc-list">
+                <li><a href="#sec-1">1. Four-Tier Mechanical Clearance Model</a></li>
+                <li><a href="#sec-2">2. Compile-Time &amp; OS Isolation Primitives</a></li>
+                <li><a href="#sec-3">3. Permissive PQC Stack Architecture</a></li>
+                <li><a href="#sec-4">4. Common Linkage &amp; Audit Pitfalls</a></li>
+                <li><a href="#sec-refs">References &amp; Citation</a></li>
+              </ol>
+            </div>
+          </aside>
+
+          <article class="span-8 col-right paper-prose">
+            <div class="paper-abstract-box">
+              <span class="tag">Abstract</span>
+              <p>
+                Vertically integrated hardware&ndash;software engineering relies simultaneously on open-source continuum physics and ECAD toolchains licensed under <code>GPL</code> / <code>LGPL</code> (<code>Gmsh</code>, <code>CalculiX</code>, <code>Elmer FEM</code>, <code>openEMS</code>, <code>OpenFOAM</code>, <code>OpenCASCADE</code>, <code>KiCad</code>, <code>Blender</code>) and on shipped embedded firmware or proprietary edge binaries that require clean permissive commercial licensing. Informal spreadsheet reviews fail routinely through transitive header inclusions (such as Eigen&rsquo;s optional <code>LGPL</code> sparse solvers [2]) and silent static linkage. This note formalizes a four-tier mechanical clearance model enforced at compile time and OS process boundaries, paired with a permissive Post-Quantum Cryptography (PQC) architecture built on <code>OpenSSL 3.5 LTS</code> [3] and Linux Foundation PQCA <code>mldsa-native</code> [4].
+              </p>
+              <p>
+                <em>Scope notice:</em> This note documents engineering architecture and mechanical build controls; it is not formal legal advice. Organizations should review distribution boundaries with qualified intellectual-property counsel.
+              </p>
+            </div>
+
+            <h2 id="sec-1">1. The Four-Tier Mechanical Clearance Model</h2>
+            <p>
+              Every third-party dependency is assigned to one of four mutually exclusive architectural tiers enforced mechanically in build scripts and CI linkage checks:
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tier</th>
+                    <th>Deployment Scope</th>
+                    <th>Permitted License Identifiers</th>
+                    <th>Mandatory Isolation Control</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Tier 1: Shipped Customer Binaries</strong></td>
+                    <td>Embedded MCUs, edge processors, customer SDKs, shipped firmware</td>
+                    <td><code>Apache-2.0</code>, <code>BSD-2-Clause</code>, <code>BSD-3-Clause</code>, <code>MIT</code>, <code>ISC</code>, <code>CC0-1.0</code>, and commercial redistributable SDKs such as <code>LicenseRef-Intel-ISSL</code></td>
+                    <td>Direct static or dynamic linkage permitted with release attribution bundle. Zero <code>GPL</code>, <code>AGPL</code>, <code>LGPL</code>, or dual-licensed copyleft OSS tiers. (<em>Policy note on <code>MPL-2.0</code>:</em> file-level copyleft allows proprietary files to remain closed while requiring disclosure of modifications to <code>MPL-2.0</code> files; organizations choosing strict permissive-only Tier 1 restrict <code>MPL-2.0</code> to Tier 2.)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tier 2: Internal Host-Linked Libraries</strong></td>
+                    <td>Internal engineering workstations and cloud simulation runners only (never distributed to customers)</td>
+                    <td>Permissive + <code>MPL-2.0</code> (guarded) + unmodified <code>LGPL-2.1</code></td>
+                    <td>Compile <code>Eigen</code> strictly with <code>-DEIGEN_MPL2_ONLY</code> [2]. Link <code>LGPL-2.1</code> B-Rep kernels (e.g., <code>OpenCASCADE</code> under <code>LGPL-2.1-only WITH OCCT-exception-1.0</code>) strictly dynamically (<code>.so</code> / <code>.dylib</code>), excluded from all customer build targets.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tier 3: Clean-Room Out-of-Process Tools</strong></td>
+                    <td>Internal CAD, FEA, CFD, EM, ECAD, and rendering pipelines</td>
+                    <td><code>GPL-2.0-only</code>, <code>GPL-3.0-only</code>, <code>AGPL-3.0-only</code> (internal execution only, never redistributed or network-exposed as a modified service)</td>
+                    <td>Invoked exclusively as standalone external executables via <code>posix_spawn()</code> / <code>execv()</code> exchanging neutral interchange files (<code>STEP</code>, <code>.inp</code>, Gerber, JSON) [1]. Zero library linkage or in-process plugin hooks.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tier 4: Excluded from Default Build Graph</strong></td>
+                    <td>Blocked unless explicitly cleared under separate commercial agreement</td>
+                    <td>Dual-licensed <code>GPL</code>/commercial libraries whose open-source tiers trigger copyleft obligations; <code>CC-BY-NC</code> / non-commercial AI weights</td>
+                    <td>Rejected in CI dependency manifests; replaced upfront with permissive equivalents (e.g., <code>manifold3d</code> under <code>Apache-2.0</code> for mesh booleans; <code>OpenSSL 3.5</code> + <code>mldsa-native</code> for PQC/TLS).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="sec-2">2. Compile-Time &amp; OS-Boundary Enforcement Primitives</h2>
+
+            <h3>2.1 Compile-Time Eigen Copyleft Firewall (<code>-DEIGEN_MPL2_ONLY</code>)</h3>
+            <p>
+              <code>Eigen</code> is widely used across robotics, multibody physics, and linear algebra toolchains. While Eigen&rsquo;s core is licensed under <code>MPL-2.0</code> (file-level weak copyleft), specific sparse factorization and ordering headers inside the tree incorporate third-party <code>LGPL</code> code [2]. Without an automated guard, a routine refactor can pull an <code>LGPL</code> header into a statically linked target. Defining <code>-DEIGEN_MPL2_ONLY</code> globally in compiler flags activates Eigen&rsquo;s built-in <code>#error</code> barrier, failing compilation immediately if any non-MPL2 header is included.
+            </p>
+
+            <h3>2.2 Clean-Room Process Boundaries (<code>posix_spawn</code> + Sanitized Environment)</h3>
+            <p>
+              Under the Free Software Foundation&rsquo;s published GNU GPL guidance [1], executing an unmodified <code>GPL</code> program as a separate OS process communicating strictly through command-line arguments and standard neutral data formats (<code>STEP</code> AP214/AP242, CalculiX <code>.inp</code>, RS-274X Gerbers, JSON) constitutes an <em>aggregate</em> of independent programs rather than a combined derivative work — provided the processes share neither address space nor private in-process plugin ABIs.
+            </p>
+            <p>
+              To enforce this boundary cleanly in native code:
+            </p>
+            <ol>
+              <li>Never link against internal libraries of Tier 3 tools (no embedded <code>libgmsh</code> or <code>bpy</code> inside proprietary binaries).</li>
+              <li>Invoke via <code>posix_spawn()</code> (or <code>fork</code>/<code>execv</code>) with explicit argument vectors — never via <code>system()</code> or shell interpolation — eliminating shell argument-parsing ambiguity.</li>
+              <li>Pass an <strong>explicitly sanitized <code>envp</code></strong> (never raw <code>environ</code>) and close inherited file descriptors via <code>O_CLOEXEC</code> / <code>posix_spawn_file_actions_t</code> to prevent implicit environment or descriptor leakage across process boundaries.</li>
+            </ol>
+
+            <h2 id="sec-3">3. Permissive Post-Quantum Cryptography (PQC) Stack</h2>
+            <p>
+              With NIST&rsquo;s publication of <strong>FIPS 203 (<code>ML-KEM</code>)</strong>, <strong>FIPS 204 (<code>ML-DSA</code>)</strong>, and <strong>FIPS 205 (<code>SLH-DSA</code>)</strong> [5], hardware&ndash;software teams can deploy end-to-end quantum-resistant TLS and firmware verification on 100% permissive licenses without dual-licensed embedded TLS contracts:
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Execution Domain</th>
+                    <th>Permissive Stack</th>
+                    <th>SPDX License</th>
+                    <th>Standards &amp; Security Properties</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Edge Linux / Application Processors</strong></td>
+                    <td><strong>OpenSSL 3.5 LTS</strong> (released April 8, 2025; LTS through April 8, 2030) [3]</td>
+                    <td><code>Apache-2.0</code></td>
+                    <td>Built-in <code>ML-KEM-512/768/1024</code> (FIPS 203), <code>ML-DSA-44/65/87</code> (FIPS 204), <code>SLH-DSA</code> (FIPS 205), <code>SHA3-512</code>, and default hybrid TLS 1.3 key exchange (<code>X25519MLKEM768</code>) with zero external providers.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Constrained Microcontrollers</strong></td>
+                    <td><strong>Linux Foundation PQCA <code>mldsa-native</code> / <code>mlkem-native</code></strong> (+ <code>PQClean</code>) [4]</td>
+                    <td><code>Apache-2.0 OR ISC OR MIT</code></td>
+                    <td>Portable C90 implementations with CBMC formal verification and constant-time guarantees. Published upstream verify-only low-RAM profiles (e.g., <code>ML-DSA-44</code> or builds with <code>MLD_CONFIG_REDUCE_RAM</code>) target sub-32 KiB Flash and sub-32 KiB SRAM on Cortex-M MCUs; default unreduced <code>ML-DSA-65/87</code> builds require ~32&ndash;48+ KiB peak SRAM and must be measured per compiler and parameter set.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Hashing &amp; Integrity</strong></td>
+                    <td><strong><code>SHA3-512</code> / <code>KMAC256</code></strong> + <strong>Official <code>BLAKE3</code></strong></td>
+                    <td><code>Apache-2.0</code> / <code>CC0-1.0 OR Apache-2.0</code></td>
+                    <td><code>SHA3-512</code> (512-bit output) provides 256-bit classical collision resistance and 256-bit quantum preimage security under Grover&rsquo;s bound (~170.7-bit BHT quantum collision query bound; ~256-bit under memory-costed parallel-rho models). <code>BLAKE3</code> uses a 256-bit internal chaining value, delivering 128-bit classical collision resistance and 128-bit Grover preimage security (256-bit classical preimage) for high-throughput non-FIPS Merkle integrity.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="sec-4">4. Common Linkage &amp; Compliance Pitfalls</h2>
+            <ol>
+              <li><strong>Silent static <code>LGPL</code> linkage via package managers:</strong> Default static builds in <code>vcpkg</code>, <code>Conan</code>, or Homebrew can fold <code>.a</code> archives into shipped executables. Release CI must run automated <code>otool -L</code>, <code>ldd</code>, and <code>nm</code> linkage audits against a strict Tier 1 allowlist.</li>
+              <li><strong>Transitive Python / C++ dependency bleed:</strong> Keep internal geometry scripts that wrap <code>LGPL</code> B-Rep kernels cleanly isolated from customer build trees.</li>
+              <li><strong>Library support vs. CMVP FIPS 140-3 certificate scope:</strong> Regulated deployments using OpenSSL 3.5.x FIPS providers must verify the exact NIST CMVP certificate number, validated patch level, and approved-algorithm list rather than assuming every natively implemented PQC primitive falls automatically inside a specific FIPS 140-3 boundary.</li>
+              <li><strong>Internal execution vs. customer redistribution:</strong> Invoking an unmodified <code>GPL</code> CLI tool inside an internal engineering pipeline does not extend copyleft to proprietary neutral outputs; however, bundling that binary into a shipped customer device or installer immediately triggers source-distribution obligations for the binary (and exposing a modified <code>AGPL-3.0-only</code> service over a network triggers remote source obligations).</li>
+            </ol>
+
+            <h2 id="sec-refs">References</h2>
+            <ol class="ref-list">
+              <li>Free Software Foundation. <em>Frequently Asked Questions about the GNU Licenses</em> (Aggregate vs. Combined Program).</li>
+              <li>Eigen Project. <em>Eigen Licensing &amp; <code>COPYING.README</code></em> (<code>EIGEN_MPL2_ONLY</code> compile-time guard).</li>
+              <li>OpenSSL Project (2025). <em>OpenSSL 3.5.0 Final Release &amp; LTS Lifecycle</em> (April 8, 2025 &ndash; April 8, 2030).</li>
+              <li>Linux Foundation Post-Quantum Cryptography Alliance (PQCA). <em><code>mldsa-native</code> and <code>mlkem-native</code> Portable C90 Specifications</em>.</li>
+              <li>NIST (2024). <em>FIPS PUB 203 (ML-KEM)</em>, <em>FIPS PUB 204 (ML-DSA)</em>, and <em>FIPS PUB 205 (SLH-DSA)</em>. National Institute of Standards and Technology.</li>
+            </ol>
+
+            <h3>Citation</h3>
+            <pre class="code-block">@techreport{lastelle2026_lstn003,
+  title       = {Clean-Room Copyleft Isolation and Permissive Post-Quantum Cryptographic Hygiene for Hardware-Software Systems},
+  author      = {{Lastelle AI Research}},
+  institution = {Lastelle AI Corporation},
+  number      = {LST-N-003},
+  year        = {2026},
+  month       = dec,
+  url         = {https://lastelle.ai/research/clean-room-copyleft-pqc-hygiene/}
+}</pre>
+
+            <nav class="paper-pager" aria-label="Adjacent papers">
+              <a href="../ple-edge-memory-accounting/">&larr; Prev: LST-N-002</a>
+              <a href="../optical-scale-laws-webgpu/">Next: LST-N-004 &rarr;</a>
+            </nav>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="foot-brand"><span>&copy; <span id="y">2026</span> Lastelle AI Corporation</span></div>
+      <div class="foot-motto">CAELVM &middot; SVSPICE &middot; STELLIS &middot; DVCIBVS</div>
+      <details class="foot-privacy"><summary>Privacy</summary><p>Zero Data Retention.</p></details>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+</body>
+</html>

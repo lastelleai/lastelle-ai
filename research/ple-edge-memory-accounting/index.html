@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LST-N-002: Per-Layer Embedding (PLE) Edge Memory Accounting | Lastelle AI Research</title>
+  <meta name="description" content="Analytical memory accounting for Per-Layer Embedding (PLE) transformers on 8 GiB Unified Memory Architecture edge devices." />
+  <meta name="author" content="Lastelle AI Research" />
+  <link rel="canonical" href="https://lastelle.ai/research/ple-edge-memory-accounting/" />
+  <meta name="theme-color" content="#F2F2F0" />
+  <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
+  <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../css/site.css" />
+</head>
+<body>
+
+  <header class="topbar" id="masthead">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <a href="../../" class="brand" id="masthead-brand" aria-label="Lastelle AI Home">
+          <img src="../../lastelle-wordmark-logo-black-4096.png" alt="Lastelle AI" class="brand-img" />
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../#works" class="nav-link">Works</a>
+        <a href="../" class="nav-link" data-active="true">Research</a>
+        <a href="../../#mission" class="nav-link">Mission</a>
+        <a href="../../#about" class="nav-link">About</a>
+        <a href="../../#index" class="nav-link">FAQ</a>
+        <a href="../../#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="star-transit" class="star-transit" aria-hidden="true">
+    <div class="star-carrier"><span class="star-tail"></span><span class="star-carrier-mark"></span></div>
+  </div>
+
+  <div id="star-nav" class="star-nav" data-visible="false" data-open="false">
+    <button type="button" id="star-tab" class="star-trigger" aria-expanded="false" aria-controls="star-menu" aria-label="Open note navigation">
+      <span class="star-trigger-mark" aria-hidden="true"></span>
+    </button>
+    <nav id="star-menu" class="star-menu" aria-label="Note navigation">
+      <div class="star-menu-head">
+        <span>LST-N-002</span>
+        <a href="#top" class="star-menu-top" data-star-link>Top &uarr;</a>
+      </div>
+      <div class="star-menu-list">
+        <a href="../" class="star-menu-link" data-star-link><span>Research Index</span><span class="star-menu-idx">&larr;</span></a>
+        <a href="#sec-1" class="star-menu-link" data-star-link><span>PLE Parameter Split</span><span class="star-menu-idx">01</span></a>
+        <a href="#sec-2" class="star-menu-link" data-star-link><span>UMA Accounting</span><span class="star-menu-idx">02</span></a>
+        <a href="#sec-3" class="star-menu-link" data-star-link><span>8 GiB Admission</span><span class="star-menu-idx">03</span></a>
+        <a href="#sec-4" class="star-menu-link" data-star-link><span>Qualification</span><span class="star-menu-idx">04</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="frame-section paper-head">
+      <div class="wrap">
+        <a href="../" class="paper-back">&larr; Research index</a>
+        <h1 class="paper-title">Per-Layer Embedding (PLE) Memory Accounting on 8 GiB-Class Unified-Memory Edge Silicon</h1>
+        <div class="paper-meta-bar">
+          <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-N-002</p></div>
+          <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Edge AI &amp; Memory</p></div>
+          <div><p class="paper-meta-k">Published</p><p class="paper-meta-v mono">2026-12-20</p></div>
+          <div><p class="paper-meta-k">Scope</p><p class="paper-meta-v">Analytical Model &middot; Public</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-section paper-body-section">
+      <div class="wrap">
+        <div class="grid-12">
+          <aside class="span-4 col-left paper-rail">
+            <div class="paper-rail-inner">
+              <p class="tag">Contents</p>
+              <ol class="toc-list">
+                <li><a href="#sec-1">1. Effective vs. Resident Parameters</a></li>
+                <li><a href="#sec-2">2. UMA Accounting &amp; Tensor Layout</a></li>
+                <li><a href="#sec-3">3. Illustrative 8 GiB Admission Budget</a></li>
+                <li><a href="#sec-4">4. Hardware Qualification Checklist</a></li>
+                <li><a href="#sec-refs">References &amp; Citation</a></li>
+              </ol>
+            </div>
+          </aside>
+
+          <article class="span-8 col-right paper-prose">
+            <div class="paper-abstract-box">
+              <span class="tag">Abstract</span>
+              <p>
+                Edge-optimized transformer families such as Google&rsquo;s <code>Gemma 4</code> E-series introduce <strong>Per-Layer Embeddings (PLE)</strong> [1] to expand representational capacity without increasing active matrix-multiplication FLOPs. Because PLE tensors are accessed via table gathers rather than dense GEMMs, model names report <em>effective</em> parameter counts (<code>E2B</code>: 2.3B effective; <code>E4B</code>: 4.5B effective) rather than total resident weights (5.1B and 8.0B). On discrete-VRAM workstations, Roofline arithmetic intensity [3] favors offloading lookup tables to abundant host DRAM. On <strong>8 GiB Unified Memory Architecture (UMA)</strong> edge silicon, however, CPU and accelerator share one physical LPDDR pool — so host offload reclaims zero physical bytes. All memory footprints in this note are <strong>analytical derivations from published Gemma 4 specifications [1, 2] and illustrative nominal reserves</strong>, not live board RSS measurements.
+              </p>
+            </div>
+
+            <h2 id="sec-1">1. Effective vs. Resident Parameter Decomposition</h2>
+            <p>
+              In standard decoder-only transformers, token embeddings occupy a single <em>V</em> &times; <em>d</em><sub>model</sub> table. In PLE architectures [1, 2], every decoder layer &ell; &isin; {1, &hellip;, <em>L</em>} maintains a dedicated token-lookup slice of dimension <em>V</em> &times; <em>d</em><sub>PLE</sub> (<code>hidden_size_per_layer_input = 256</code> across <em>V</em> = 262,144 tokens). Total static parameters partition into four distinct pools:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math"><var>N</var><sub>total</sub> = <var>N</var><sub>core</sub> + <var>N</var><sub>emb</sub> + <var>N</var><sub>PLE</sub> + <var>N</var><sub>mm</sub>, &nbsp; <var>N</var><sub>PLE</sub> = <var>L</var> &middot; <var>V</var> &middot; <var>d</var><sub>PLE</sub></span>
+              <span class="eq-num">(1)</span>
+            </div>
+            <p>
+              where <em>N</em><sub>core</sub> is active transformer block weights, <em>N</em><sub>emb</sub> is the primary vocabulary embedding, <em>N</em><sub>PLE</sub> is per-layer lookup tables, and <em>N</em><sub>mm</sub> is optional multimodal encoder towers. Evaluating <em>N</em><sub>PLE</sub> identically for published <code>Gemma 4</code> edge specifications (<em>V</em> = 262,144, <em>d</em><sub>PLE</sub> = 256) [1]:
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Model Variant</th>
+                    <th>Layers (<em>L</em>)</th>
+                    <th>Effective Params</th>
+                    <th>Nominal Total Params</th>
+                    <th>Exact <em>N</em><sub>PLE</sub> = <em>L</em>&middot;<em>V</em>&middot;<em>d</em><sub>PLE</sub></th>
+                    <th>PLE Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong><code>Gemma 4 E2B</code></strong></td>
+                    <td>35</td>
+                    <td>2.3B</td>
+                    <td>&approx; 5.1B</td>
+                    <td>2,348,810,240 (2.349B)</td>
+                    <td><strong>46.1%</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong><code>Gemma 4 E4B</code></strong></td>
+                    <td>42</td>
+                    <td>4.5B</td>
+                    <td>&approx; 8.0B</td>
+                    <td>2,818,572,288 (2.819B)</td>
+                    <td><strong>35.2%</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="sec-2">2. UMA Memory Accounting &amp; Tensor-Layout Amplification</h2>
+            <p>
+              On a Unified Memory Architecture SoC with usable OS-visible RAM <em>M</em><sub>usable</sub> &lt; <em>M</em><sub>phys</sub> (after firmware and hardware carveouts), physical DRAM occupancy satisfies:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math"><var>M</var><sub>DRAM,UMA</sub> = <var>M</var><sub>CPU,excl</sub> + <var>M</var><sub>acc,excl</sub> + <var>M</var><sub>shared</sub> &le; <var>M</var><sub>usable</sub></span>
+              <span class="eq-num">(2)</span>
+            </div>
+            <p>
+              Expanding the steady-state workload footprint yields <em>M</em><sub>total</sub> = <em>M</em><sub>OS</sub> + <em>M</em><sub>runtime</sub> + <em>M</em><sub>weights</sub> + <em>M</em><sub>KV</sub>(<em>S</em>) + <em>M</em><sub>act</sub> + <em>M</em><sub>aux</sub>, covering the OS image, GPU/NPU execution context and allocator scratchpads, quantized weights, KV cache at context length <em>S</em>, peak prefill activations, and co-resident edge services (such as sensor-fusion pipelines, local retrieval indexes, or real-time telemetry daemons).
+            </p>
+
+            <h3>2.1 Why Host Offload Reclaims Zero Physical RAM on UMA</h3>
+            <p>
+              On a discrete-GPU workstation (e.g., 8 GiB VRAM + 32 GiB DDR5), offloading <em>N</em><sub>PLE</sub> to pinned host RAM frees gigabytes of VRAM at a modest PCIe gather cost per decode token: exactly <em>L</em> &middot; <em>d</em><sub>PLE</sub> &middot; <em>b</em><sub>PLE</sub> = <strong>8.75&ndash;17.50 KiB</strong> (<code>E2B</code>, INT8&ndash;BF16) or <strong>10.50&ndash;21.00 KiB</strong> (<code>E4B</code>, INT8&ndash;BF16). On UMA silicon, relocating PLE tables from accelerator space to CPU space merely changes virtual-memory attribution without freeing a single byte of physical LPDDR.
+            </p>
+            <p>
+              <strong>Demand-paged NVMe <code>mmap</code> depends critically on tensor layout:</strong> If PLE weights are stored layer-major as <code>[L, V, d_PLE]</code> (common in per-block quantized containers), fetching one token across 35&ndash;42 disjoint 262k-row tables triggers 35&ndash;42 random 4 KiB page reads (140&ndash;168 KiB read amplification per uncached token). Re-packing the tensor token-major as <code>[V, L &middot; d_PLE]</code> places all <em>L</em> layer embeddings for a single token inside 3&ndash;6 contiguous 4 KiB pages (one sequential NVMe read), though sustained uncached paging still introduces tail-latency jitter and flash write/read wear.
+            </p>
+
+            <h3>2.2 Analytical Weight Footprint &amp; Quantization Precision</h3>
+            <p>
+              Because published total counts (5.1B, 8.0B) are two-significant-figure nominal values (&plusmn;0.03&ndash;0.09 GiB uncertainty), we evaluate analytical weight occupancy across three common quantization baselines — noting that applying uniform <em>b</em><sub>core</sub> = 0.5625 B/p (Q4_K_M-class with group scales) across (<em>N</em><sub>total</sub> &minus; <em>N</em><sub>PLE</sub>) assumes text-only or uniformly quantized non-PLE weights; keeping primary <code>embed_tokens</code> at Q6_K/Q8_0 or retaining FP16 multimodal encoders adds further footprint, whereas pruning unused multimodal towers reduces it:
+            </p>
+            <ul>
+              <li><strong>Uniform Q4 (0.5625 B/p):</strong> Lower-bound baseline including block scale/zero-point overhead.</li>
+              <li><strong>Q4 Core + Per-Row INT8 PLE (1.00 B/p nominal; 258/256 &approx; 1.008 B/p with FP16 row scale):</strong> Preserves higher PLE precision when QAT 4-bit PLE degrades perplexity.</li>
+              <li><strong>Q4 Core + GGUF <code>Q8_0</code> PLE (34/32 = 1.0625 B/p):</strong> Accounts for the 2-byte FP16 scale every 32 weights (+6.25% metadata overhead over raw INT8).</li>
+            </ul>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Model Variant</th>
+                    <th>Uniform Q4</th>
+                    <th>Q4 + Per-Row INT8 PLE</th>
+                    <th>Q4 + <code>Q8_0</code> PLE</th>
+                    <th>Full BF16 (2.0 B/p)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong><code>Gemma 4 E2B</code> (5.1B)</strong></td>
+                    <td>2.67 GiB</td>
+                    <td>3.63 GiB</td>
+                    <td>3.77 GiB</td>
+                    <td>9.50 GiB</td>
+                  </tr>
+                  <tr>
+                    <td><strong><code>Gemma 4 E4B</code> (8.0B)</strong></td>
+                    <td>4.19 GiB</td>
+                    <td>5.34 GiB</td>
+                    <td>5.50 GiB</td>
+                    <td>14.90 GiB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="sec-3">3. Illustrative Analytical Admission Budget for an 8 GiB UMA Node</h2>
+            <p>
+              To quantify admission headroom before hardware selection, consider an illustrative analytical budget for a headless 8 GiB UMA edge node (<em>M</em><sub>usable</sub> = 7.50 GiB):
+            </p>
+            <ul>
+              <li>Minimal Linux OS + GPU/NPU runtime context: <em>M</em><sub>OS</sub> + <em>M</em><sub>runtime</sub> = 1.40 GiB.</li>
+              <li>KV cache + prefill activation reserve: <em>M</em><sub>KV</sub>(<em>S</em>) = 2 <em>b</em><sub>KV</sub> &sum;<sub>&ell;=1</sub><sup><em>L</em></sup> min(<em>S</em>, <em>W</em><sub>&ell;</sub>) <em>n</em><sub>kv,&ell;</sub> <em>d</em><sub>head,&ell;</sub> (accounting for Grouped-Query Attention and hybrid sliding-window <em>W</em><sub>&ell;</sub> vs. global layers). For <em>S</em> = 4,096 tokens in FP16 KV across hybrid sliding-window layers plus prefill workspace, reserve <em>M</em><sub>KV</sub> + <em>M</em><sub>act</sub> = 0.60 GiB.</li>
+              <li>Co-resident edge workloads (e.g., sensor-fusion, local retrieval index, telemetry): <em>M</em><sub>aux</sub> = 1.00 GiB.</li>
+            </ul>
+            <p>
+              Available physical DRAM headroom for resident LLM weights is strictly <em>M</em><sub>budget</sub> = 7.50 &minus; (1.40 + 0.60 + 1.00) = <strong>4.50 GiB</strong>:
+            </p>
+            <ul>
+              <li><strong>Naive &ldquo;effective-parameter&rdquo; estimate for <code>E4B</code> (4.5B &times; 0.5625 / 2<sup>30</sup>):</strong> Predicts 2.36 GiB — falsely promising &gt; 2.1 GiB spare headroom.</li>
+              <li><strong>Analytical <code>E4B</code> weight footprint:</strong> Requires <strong>5.34&ndash;5.50 GiB</strong> (Q4 core + INT8/<code>Q8_0</code> PLE), exceeding <em>M</em><sub>budget</sub> by 0.84&ndash;1.00 GiB (and uniform Q4 at 4.19 GiB leaves only 0.31 GiB before OOM during prefill spikes).</li>
+              <li><strong>Analytical <code>E2B</code> weight footprint:</strong> Requires <strong>2.67&ndash;3.77 GiB</strong> across Q4 through Q4+<code>Q8_0</code> PLE, preserving <strong>0.73&ndash;1.83 GiB</strong> of deterministic safety margin within an 8 GiB physical DRAM envelope.</li>
+            </ul>
+
+            <h2 id="sec-4">4. Hardware Qualification Checklist</h2>
+            <ol>
+              <li><strong>Size UMA capacity from <em>N</em><sub>total</sub>, never <em>N</em><sub>effective</sub>.</strong> Effective parameters govern compute Roofline latency [3]; total resident parameters govern physical memory capacity.</li>
+              <li><strong>Audit per-tensor dtypes inside the quantized weight container (GGUF / ONNX / MLX).</strong> Inspect <code>embed_tokens_per_layer</code>, <code>embed_tokens</code>, and multimodal towers individually rather than trusting one global bits-per-weight scalar.</li>
+              <li><strong>Measure live peak RSS on target silicon with swap disabled</strong> under worst-case concurrent prefill (<em>S</em><sub>max</sub>) plus all co-resident services, capturing GPU/NPU driver scratch buffers and allocator fragmentation.</li>
+              <li><strong>Do not count evictable <code>mmap</code> page cache as free RAM</strong> on interactive real-time edge nodes unless token-major layout and measured tail-latency SLAs have been explicitly qualified.</li>
+            </ol>
+
+            <h2 id="sec-refs">References</h2>
+            <ol class="ref-list">
+              <li>Google DeepMind (2026). <em>Gemma 4 Model Architecture &amp; Technical Specifications</em> (E2B / E4B Per-Layer Embeddings, <code>hidden_size_per_layer_input</code>, 262,144 vocabulary).</li>
+              <li>Hugging Face <code>transformers</code> Gemma 4 Modeling &amp; Configuration Reference (<code>embed_tokens_per_layer</code>, <code>per_layer_model_projection</code>).</li>
+              <li>Williams, S., Waterman, A., &amp; Patterson, D. (2009). Roofline: An insightful visual performance model for multicore architectures. <em>Communications of the ACM</em>, 52(4), 65&ndash;76.</li>
+            </ol>
+
+            <h3>Citation</h3>
+            <pre class="code-block">@techreport{lastelle2026_lstn002,
+  title       = {Per-Layer Embedding (PLE) Memory Accounting on 8 GiB-Class Unified-Memory Edge Silicon},
+  author      = {{Lastelle AI Research}},
+  institution = {Lastelle AI Corporation},
+  number      = {LST-N-002},
+  year        = {2026},
+  month       = dec,
+  url         = {https://lastelle.ai/research/ple-edge-memory-accounting/}
+}</pre>
+
+            <nav class="paper-pager" aria-label="Adjacent papers">
+              <a href="../multibody-contact-conditioning/">&larr; Prev: LST-N-001</a>
+              <a href="../clean-room-copyleft-pqc-hygiene/">Next: LST-N-003 &rarr;</a>
+            </nav>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="foot-brand"><span>&copy; <span id="y">2026</span> Lastelle AI Corporation</span></div>
+      <div class="foot-motto">CAELVM &middot; SVSPICE &middot; STELLIS &middot; DVCIBVS</div>
+      <details class="foot-privacy"><summary>Privacy</summary><p>Zero Data Retention.</p></details>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+</body>
+</html>

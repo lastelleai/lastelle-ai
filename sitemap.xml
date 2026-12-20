@@ -2,9 +2,41 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://lastelle.ai/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <image:image>
       <image:loc>https://lastelle.ai/assets/brand/og-card.jpg</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://lastelle.ai/research/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://lastelle.ai/research/compound-reliability/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://lastelle.ai/research/blind-cross-model-verification/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://lastelle.ai/research/acyclic-multi-model-coordination/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://lastelle.ai/research/multibody-contact-conditioning/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://lastelle.ai/research/ple-edge-memory-accounting/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://lastelle.ai/research/clean-room-copyleft-pqc-hygiene/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://lastelle.ai/research/optical-scale-laws-webgpu/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>

@@ -234,17 +234,46 @@
   var releasedPage = false;
   var rafId = 0;
   var failsafeTimer = 0;
+  var curtainObserver = null;
 
   // Strictly mirror-symmetric physical lens dispersion palette
   var CHAMPAGNE_RGB = [242, 214, 166]; // Brushed champagne-silver inner refraction
   var COBALT_RGB = [28, 110, 232];     // Lastelle mineral cobalt outer refraction
 
+  function getCoverMetrics() {
+    var vv = window.visualViewport;
+    var cRect = curtain ? curtain.getBoundingClientRect() : null;
+    var w = Math.max(
+      1,
+      window.innerWidth || 0,
+      document.documentElement.clientWidth || 0,
+      cRect ? Math.ceil(cRect.width) : 0,
+      vv ? Math.ceil(vv.width + Math.max(0, vv.offsetLeft)) : 0
+    );
+    var h = Math.max(
+      1,
+      window.innerHeight || 0,
+      document.documentElement.clientHeight || 0,
+      cRect ? Math.ceil(cRect.height) : 0,
+      vv ? Math.ceil(vv.height + Math.max(0, vv.offsetTop)) : 0
+    );
+    var visH = Math.max(
+      1,
+      vv ? Math.round(vv.height) : (window.innerHeight || h)
+    );
+    return { w: w, h: h, visH: visH };
+  }
+
   function measureLayout() {
-    vw = Math.max(1, window.innerWidth);
-    vh = Math.max(1, window.innerHeight);
+    var m = getCoverMetrics();
+    vw = m.w;
+    vh = m.h;
+    var visH = m.visH;
     var rawDpr = Math.min(window.devicePixelRatio || 1, 2.5);
     var maxSafeDpr = Math.sqrt(MAX_CANVAS_PIXELS / (vw * vh));
     dpr = Math.max(1, Math.min(rawDpr, maxSafeDpr));
+    canvas.style.width = vw + 'px';
+    canvas.style.height = vh + 'px';
     canvas.width = Math.max(1, Math.round(vw * dpr));
     canvas.height = Math.max(1, Math.round(vh * dpr));
 
@@ -255,10 +284,10 @@
       logoX = rect.left;
       logoY = rect.top;
     } else {
-      logoH = clamp(vh * 0.24, 148, 236);
+      logoH = clamp(visH * 0.24, 148, 236);
       logoW = logoH * (2048 / 4467);
       logoX = (vw - logoW) * 0.5;
-      logoY = (vh - logoH) * 0.5;
+      logoY = (visH - logoH) * 0.5;
     }
 
     // Snap logo origin to exact device pixels so thin star needles & rings stay razor-crisp
@@ -667,6 +696,10 @@
   }
 
   function renderFrame(now) {
+    var liveMetrics = getCoverMetrics();
+    if (liveMetrics.w !== vw || liveMetrics.h !== vh) {
+      measureLayout();
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, vw, vh);
 
@@ -727,6 +760,14 @@
     }
     window.removeEventListener('resize', measureLayout);
     window.removeEventListener('orientationchange', measureLayout);
+    if (window.visualViewport) {
+      window.visualViewport.removeEventListener('resize', measureLayout);
+      window.visualViewport.removeEventListener('scroll', measureLayout);
+    }
+    if (curtainObserver) {
+      curtainObserver.disconnect();
+      curtainObserver = null;
+    }
     window.removeEventListener('pageshow', onPageShow);
     finishAndCleanup();
   }
@@ -749,6 +790,14 @@
     holdStartTime = performance.now();
     window.addEventListener('resize', measureLayout);
     window.addEventListener('orientationchange', measureLayout);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', measureLayout);
+      window.visualViewport.addEventListener('scroll', measureLayout);
+    }
+    if (typeof window.ResizeObserver === 'function' && curtain) {
+      curtainObserver = new window.ResizeObserver(measureLayout);
+      curtainObserver.observe(curtain);
+    }
     rafId = window.requestAnimationFrame(renderFrame);
   }
 

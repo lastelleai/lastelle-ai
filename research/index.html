@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Research | Lastelle AI</title>
+  <meta name="description" content="Open technical papers and formalized engineering notes from Lastelle AI covering multi-step agent reliability, blind cross-model verification, acyclic multi-model coordination, multibody physics conditioning, edge memory accounting, copyleft isolation, and projective 3D optics." />
+  <meta name="author" content="Damien Rosecraft" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://lastelle.ai/research/" />
+  <meta name="theme-color" content="#F2F2F0" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lastelle AI" />
+  <meta property="og:url" content="https://lastelle.ai/research/" />
+  <meta property="og:title" content="Research | Lastelle AI" />
+  <meta property="og:description" content="Open technical papers and formalized engineering notes from Lastelle AI — mathematically verified, cross-examined, and published without gatekeeping." />
+  <meta property="og:image" content="https://lastelle.ai/assets/brand/og-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@clangnosis" />
+  <meta name="twitter:title" content="Research | Lastelle AI" />
+  <meta name="twitter:description" content="Open technical papers and formalized engineering notes from Lastelle AI." />
+  <meta name="twitter:image" content="https://lastelle.ai/assets/brand/og-card.jpg" />
+  <link rel="icon" href="../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=3" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../css/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Lastelle AI Research",
+  "url": "https://lastelle.ai/research/",
+  "description": "Open technical papers and formalized engineering notes from Lastelle AI.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lastelle AI",
+    "url": "https://lastelle.ai/"
+  }
+}
+  </script>
+</head>
+<body>
+
+  <header class="topbar" id="masthead">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <a href="../" class="brand" id="masthead-brand" aria-label="Lastelle AI Home">
+          <img src="../lastelle-wordmark-logo-black-4096.png" alt="Lastelle AI" class="brand-img" />
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../#works" class="nav-link">Works</a>
+        <a href="./" class="nav-link" data-active="true">Research</a>
+        <a href="../#mission" class="nav-link">Mission</a>
+        <a href="../#about" class="nav-link">About</a>
+        <a href="../#index" class="nav-link">FAQ</a>
+        <a href="../#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="star-transit" class="star-transit" aria-hidden="true">
+    <div class="star-carrier">
+      <span class="star-tail"></span>
+      <span class="star-carrier-mark"></span>
+    </div>
+  </div>
+
+  <div id="star-nav" class="star-nav" data-visible="false" data-open="false">
+    <button type="button" id="star-tab" class="star-trigger" aria-expanded="false" aria-controls="star-menu" aria-label="Open Lastelle AI research navigation">
+      <span class="star-trigger-mark" aria-hidden="true"></span>
+    </button>
+
+    <nav id="star-menu" class="star-menu" aria-label="Research section index">
+      <div class="star-menu-head">
+        <span>Research</span>
+        <a href="#top" class="star-menu-top" data-star-link>Top &uarr;</a>
+      </div>
+      <div class="star-menu-list">
+        <a href="#papers" class="star-menu-link" data-spy="papers" data-star-link><span>Papers</span><span class="star-menu-idx">01</span></a>
+        <a href="#notes" class="star-menu-link" data-spy="notes" data-star-link><span>Engineering Notes</span><span class="star-menu-idx">02</span></a>
+        <a href="#demos" class="star-menu-link" data-spy="demos" data-star-link><span>Demonstrations</span><span class="star-menu-idx">03</span></a>
+        <a href="../" class="star-menu-link" data-star-link><span>Lastelle Home</span><span class="star-menu-idx">&larr;</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="frame-section research-hero" data-section="OVERVIEW">
+      <div class="wrap">
+        <span class="research-kicker">Open Technical Publications &middot; Zero Gatekeeping</span>
+        <h1 class="hero-title">Research</h1>
+        <div class="grid-12 hero-folio">
+          <div class="span-7 col-left">
+            <p class="hero-sub">
+              Formal models, verification standards, and cross-examined engineering notes published openly for builders. Every derivation states its explicit assumptions, exact failure boundaries, and analytical vs. measured scope.
+            </p>
+          </div>
+          <div class="span-5 col-right">
+            <p class="dossier-k">Publication Discipline</p>
+            <p class="dossier-v">
+              Open methodologies and foundational physics belong to the field; commercial hardware recipes and proprietary product implementations remain protected under Lastelle AI.
+            </p>
+          </div>
+        </div>
+        <nav class="research-subnav" aria-label="Research sections">
+          <a href="#papers">01 &middot; Research Papers (3)</a>
+          <a href="#notes">02 &middot; Engineering Notes (4)</a>
+          <a href="#demos">03 &middot; Product Demonstrations</a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="papers" class="frame-section" data-section="PAPERS">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Research papers</h2>
+          <span class="tag">Formal Theory &amp; Verification Standards</span>
+        </div>
+
+        <div class="pub-list">
+          <a href="compound-reliability/" class="pub-row">
+            <div class="pub-meta-col">
+              <span class="pub-id">LST-R-001</span>
+              <span class="pub-date">2026-12-20</span>
+            </div>
+            <div class="pub-main-col">
+              <span class="pub-cat">Formal Systems &amp; Reliability Theory</span>
+              <h3 class="pub-title">Against the Naive <em>p<sup>n</sup></em> Fallacy: Absorbing-State Bounds, Verifier Soundness, and Failure Correlation in Multi-Step Agentic Systems</h3>
+              <p class="pub-abstract">
+                Exact absorbing-state Markov analysis showing why deterministic verification gates break open-loop exponential decay, proving the hard ceiling imposed by non-zero undetected escape rates even at infinite retries, and deriving the Jensen concavity reversal between open-loop and gated pipelines under correlated task difficulty.
+              </p>
+            </div>
+            <span class="pub-cta">Read paper &rarr;</span>
+          </a>
+
+          <a href="blind-cross-model-verification/" class="pub-row">
+            <div class="pub-meta-col">
+              <span class="pub-id">LST-R-002</span>
+              <span class="pub-date">2026-12-20</span>
+            </div>
+            <div class="pub-main-col">
+              <span class="pub-cat">Verification Methodology &amp; Standards</span>
+              <h3 class="pub-title">REV-STD-001: Blind Cross-Model Verification and Experiment-Settled Defect Adjudication</h3>
+              <p class="pub-abstract">
+                A normative, vendor-neutral standard replacing self-attestation with six mechanical controls: immutable cryptographic subject freezing, blinded authorship, rotating orthogonal audit roles, deterministic counterexample adjudication, dependency-drift invalidation, and graded verification evidence labels.
+              </p>
+            </div>
+            <span class="pub-cta">Read paper &rarr;</span>
+          </a>
+
+          <a href="acyclic-multi-model-coordination/" class="pub-row">
+            <div class="pub-meta-col">
+              <span class="pub-id">LST-R-003</span>
+              <span class="pub-date">2026-12-20</span>
+            </div>
+            <div class="pub-main-col">
+              <span class="pub-cat">Distributed Agent Systems</span>
+              <h3 class="pub-title">Vendor-Neutral Multi-Model Coordination Over Acyclic Work Graphs</h3>
+              <p class="pub-abstract">
+                A minimal local coordination architecture decoupling state invariants from model vendors via an MCP bus backed by single-transaction SQLite WAL storage: cycle-checked DAG scheduling, creator-locked ownership, explicit-acknowledgment cursor semantics, and keyed post-quantum hash-chained mutation logs.
+              </p>
+            </div>
+            <span class="pub-cta">Read paper &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes" class="frame-section" data-section="NOTES">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Engineering notes</h2>
+          <span class="tag">Formalized Systems &amp; Physics Analyses</span>
+        </div>
+
+        <div class="pub-list">
+          <a href="multibody-contact-conditioning/" class="pub-row">
+            <div class="pub-meta-col">
+              <span class="pub-id">LST-N-001</span>
+              <span class="pub-date">2026-12-20</span>
+            </div>
+            <div class="pub-main-col">
+              <span class="pub-cat">Computational Physics &amp; Solvers</span>
+              <h3 class="pub-title">Hard-Contact Multibody Solver Conditioning Under Extreme Mass Ratios (10,000:1)</h3>
+              <p class="pub-abstract">
+                Delassus-operator conditioning analysis under 10<sup>4</sup>:1 mass ratios, explicit ODE spectral stability collapse, Project Chrono ADMM saddle-point factorization vs. implicit HHT-&alpha;, soft-constraint limits for precision clearance checks, and cross-platform linear-solver qualification after Intel MKL&rsquo;s 2024 macOS discontinuation.
+              </p>
+            </div>
+            <span class="pub-cta">Read note &rarr;</span>
+          </a>
+
+          <a href="ple-edge-memory-accounting/" class="pub-row">
+            <div class="pub-meta-col">
+              <span class="pub-id">LST-N-002</span>
+              <span class="pub-date">2026-12-20</span>
+            </div>
+            <div class="pub-main-col">
+              <span class="pub-cat">Edge AI &amp; Memory Architecture</span>
+              <h3 class="pub-title">Per-Layer Embedding (PLE) Memory Accounting on 8 GiB-Class Unified-Memory Edge Silicon</h3>
+              <p class="pub-abstract">
+                Exact parameter and byte accounting derived from published Gemma 4 E2B/E4B architecture specifications, showing why CPU offload reclaims zero bytes on Unified Memory Architecture (UMA) SoCs, contrasting per-row INT8 vs. GGUF Q8_0 overhead, and analyzing tensor-layout impact on demand-paged NVMe reads.
+              </p>
+            </div>
+            <span class="pub-cta">Read note &rarr;</span>
+          </a>
+
+          <a href="clean-room-copyleft-pqc-hygiene/" class="pub-row">
+            <div class="pub-meta-col">
+              <span class="pub-id">LST-N-003</span>
+              <span class="pub-date">2026-12-20</span>
+            </div>
+            <div class="pub-main-col">
+              <span class="pub-cat">Systems, Licensing &amp; Cryptography</span>
+              <h3 class="pub-title">Clean-Room Copyleft Isolation and Permissive Post-Quantum Cryptographic Hygiene</h3>
+              <p class="pub-abstract">
+                Four-tier mechanical SPDX clearance architecture for hardware&ndash;software teams: compile-time Eigen MPL-2.0 firewalls, clean-room <code>posix_spawn</code> process isolation over neutral interchange formats, and permissive NIST FIPS 203/204/205 stacks on OpenSSL 3.5 LTS and PQCA <code>mldsa-native</code>.
+              </p>
+            </div>
+            <span class="pub-cta">Read note &rarr;</span>
+          </a>
+
+          <a href="optical-scale-laws-webgpu/" class="pub-row">
+            <div class="pub-meta-col">
+              <span class="pub-id">LST-N-004</span>
+              <span class="pub-date">2026-12-20</span>
+            </div>
+            <div class="pub-main-col">
+              <span class="pub-cat">Real-Time Graphics &amp; Optics</span>
+              <h3 class="pub-title">Optical Scale Laws and IEEE 754 Reverse-Z Depth Precision in Real-Time Projective 3D Environments</h3>
+              <p class="pub-abstract">
+                Exact pinhole full-frame focal-length geometry, four coupled kilometer-scale perception laws, and exact IEEE 754 <code>binary32</code> 1-ULP bin-width proofs showing a 16,373&times; resolution gain at 3.5 km under Reverse-Z (and sub-millimeter precision out to 7.5 km with an infinite far plane).
+              </p>
+            </div>
+            <span class="pub-cta">Read note &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos" class="frame-section contact-section" data-section="DEMOS">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Product demonstrations</h2>
+          <span class="tag">Forthcoming Releases</span>
+        </div>
+        <div class="demos-placeholder">
+          <p class="dossier-k">Status &middot; Staging</p>
+          <p>
+            Verified hardware and software demonstrations publish directly to this section as active Lastelle AI programs enter public release. No mocked telemetry or simulated stand-ins are published prior to live hardware qualification.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="foot-brand">
+        <span>&copy; <span id="y">2026</span> Lastelle AI Corporation</span>
+      </div>
+      <div class="foot-motto">CAELVM &middot; SVSPICE &middot; STELLIS &middot; DVCIBVS</div>
+      <details class="foot-privacy">
+        <summary>Privacy</summary>
+        <p>Zero Data Retention.</p>
+      </details>
+    </div>
+  </footer>
+
+  <script src="../js/site.js" defer></script>
+</body>
+</html>

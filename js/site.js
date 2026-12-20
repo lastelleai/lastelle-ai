@@ -1,5 +1,6 @@
 (function () {
-  document.getElementById('y').textContent = new Date().getFullYear();
+  var yearEl = document.getElementById('y');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   // Dossier accordions
   document.querySelectorAll('.dossier-row').forEach(function (row) {
@@ -37,7 +38,7 @@
 
   function setSpec(id) {
     var s = specs[id];
-    if (!s) return;
+    if (!s || !inspCode || !inspTitle || !inspDesc) return;
     triggers.forEach(function (t) { t.setAttribute('data-active', String(t.dataset.spec === id)); });
     inspCode.textContent = s.code;
     inspTitle.textContent = s.title;
@@ -62,6 +63,7 @@
   var scrollTick = false;
 
   function setMenuOpen(open) {
+    if (!starNav || !starTab) return;
     starNav.setAttribute('data-open', String(open));
     starTab.setAttribute('aria-expanded', String(open));
   }
@@ -85,18 +87,20 @@
     var threshold = masthead ? masthead.offsetHeight + 28 : 88;
     var shouldShow = window.scrollY > threshold;
 
-    if (shouldShow !== tabVisible) {
+    if (starNav && shouldShow !== tabVisible) {
       tabVisible = shouldShow;
       starNav.setAttribute('data-visible', String(tabVisible));
       if (!tabVisible) setMenuOpen(false);
       if (allowZip) fireStarZip(tabVisible ? 'in' : 'out');
     }
 
+    if (sections.length === 0) return;
+
     // Single active section determination
     var activeId = '';
     var nearBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
     if (nearBottom) {
-      activeId = 'contact';
+      activeId = sections[sections.length - 1].id || '';
     } else {
       var probeY = window.innerHeight * 0.35;
       for (var i = 0; i < sections.length; i++) {
@@ -119,25 +123,27 @@
     });
   }, { passive: true });
 
-  starTab.addEventListener('click', function (e) {
-    e.stopPropagation();
-    setMenuOpen(starNav.getAttribute('data-open') !== 'true');
-  });
+  if (starTab) {
+    starTab.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setMenuOpen(starNav.getAttribute('data-open') !== 'true');
+    });
+  }
 
   document.querySelectorAll('[data-star-link]').forEach(function (link) {
     link.addEventListener('click', function () { setMenuOpen(false); });
   });
 
   document.addEventListener('click', function (e) {
-    if (starNav.getAttribute('data-open') === 'true' && !starNav.contains(e.target)) {
+    if (starNav && starNav.getAttribute('data-open') === 'true' && !starNav.contains(e.target)) {
       setMenuOpen(false);
     }
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && starNav.getAttribute('data-open') === 'true') {
+    if (e.key === 'Escape' && starNav && starNav.getAttribute('data-open') === 'true') {
       setMenuOpen(false);
-      starTab.focus();
+      if (starTab) starTab.focus();
     }
   });
 
@@ -145,6 +151,7 @@
 
   // Contact form
   var form = document.getElementById('contact-form');
+  if (!form) return;
   var sendBtn = document.getElementById('send-btn');
   var status = document.getElementById('form-status');
   var msgField = document.getElementById('f-msg');

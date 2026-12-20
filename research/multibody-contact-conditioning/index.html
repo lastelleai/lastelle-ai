@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LST-N-001: Hard-Contact Multibody Solver Conditioning | Lastelle AI Research</title>
+  <meta name="description" content="Delassus-operator conditioning under 10,000:1 mass ratios, explicit ODE stability limits, Project Chrono ADMM saddle-point solves vs. HHT-alpha, soft-constraint limits, and cross-platform solver qualification." />
+  <meta name="author" content="Lastelle AI Research" />
+  <link rel="canonical" href="https://lastelle.ai/research/multibody-contact-conditioning/" />
+  <meta name="theme-color" content="#F2F2F0" />
+  <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
+  <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../css/site.css" />
+</head>
+<body>
+
+  <header class="topbar" id="masthead">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <a href="../../" class="brand" id="masthead-brand" aria-label="Lastelle AI Home">
+          <img src="../../lastelle-wordmark-logo-black-4096.png" alt="Lastelle AI" class="brand-img" />
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../#works" class="nav-link">Works</a>
+        <a href="../" class="nav-link" data-active="true">Research</a>
+        <a href="../../#mission" class="nav-link">Mission</a>
+        <a href="../../#about" class="nav-link">About</a>
+        <a href="../../#index" class="nav-link">FAQ</a>
+        <a href="../../#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="star-transit" class="star-transit" aria-hidden="true">
+    <div class="star-carrier"><span class="star-tail"></span><span class="star-carrier-mark"></span></div>
+  </div>
+
+  <div id="star-nav" class="star-nav" data-visible="false" data-open="false">
+    <button type="button" id="star-tab" class="star-trigger" aria-expanded="false" aria-controls="star-menu" aria-label="Open note navigation">
+      <span class="star-trigger-mark" aria-hidden="true"></span>
+    </button>
+    <nav id="star-menu" class="star-menu" aria-label="Note navigation">
+      <div class="star-menu-head">
+        <span>LST-N-001</span>
+        <a href="#top" class="star-menu-top" data-star-link>Top &uarr;</a>
+      </div>
+      <div class="star-menu-list">
+        <a href="../" class="star-menu-link" data-star-link><span>Research Index</span><span class="star-menu-idx">&larr;</span></a>
+        <a href="#sec-1" class="star-menu-link" data-star-link><span>Conditioning</span><span class="star-menu-idx">01</span></a>
+        <a href="#sec-2" class="star-menu-link" data-star-link><span>Implicit Solvers</span><span class="star-menu-idx">02</span></a>
+        <a href="#sec-3" class="star-menu-link" data-star-link><span>Soft-Convex Limits</span><span class="star-menu-idx">03</span></a>
+        <a href="#sec-4" class="star-menu-link" data-star-link><span>Platform Matrix</span><span class="star-menu-idx">04</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="frame-section paper-head">
+      <div class="wrap">
+        <a href="../" class="paper-back">&larr; Research index</a>
+        <h1 class="paper-title">Hard-Contact Multibody Solver Conditioning Under Extreme Mass Ratios (10,000:1)</h1>
+        <div class="paper-meta-bar">
+          <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-N-001</p></div>
+          <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Computational Physics</p></div>
+          <div><p class="paper-meta-k">Published</p><p class="paper-meta-v mono">2026-12-20</p></div>
+          <div><p class="paper-meta-k">Scope</p><p class="paper-meta-v">Engineering Note &middot; Public</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-section paper-body-section">
+      <div class="wrap">
+        <div class="grid-12">
+          <aside class="span-4 col-left paper-rail">
+            <div class="paper-rail-inner">
+              <p class="tag">Contents</p>
+              <ol class="toc-list">
+                <li><a href="#sec-1">1. Conditioning Pathology &amp; ODE Stability</a></li>
+                <li><a href="#sec-2">2. Complementary Implicit Formulations</a></li>
+                <li><a href="#sec-3">3. Soft-Constraint Robotics Engine Limits</a></li>
+                <li><a href="#sec-4">4. Cross-Platform Solver Qualification</a></li>
+                <li><a href="#sec-refs">References &amp; Citation</a></li>
+              </ol>
+            </div>
+          </aside>
+
+          <article class="span-8 col-right paper-prose">
+            <div class="paper-abstract-box">
+              <span class="tag">Abstract</span>
+              <p>
+                Precision mechanisms routinely couple lightweight fasteners, retaining rings, shims, or flexure elements (<em>m</em> ~ 10<sup>&minus;4</sup> kg) directly against heavy structural frames or rotors (<em>m</em> ~ 10<sup>0</sup> kg), producing translational mass ratios of 10<sup>4</sup>:1 and rotational inertia ratios exceeding 10<sup>6</sup>:1 alongside mixed metallic&ndash;polymer contact stiffnesses (<em>E</em> &isin; [2, 210] GPa). Under these regimes, two common robotics simulation defaults break down: explicit time integration collapses under stiff ODE spectral stability limits (&Delta;<em>t</em><sub>crit</sub> ~ 10<sup>&minus;6</sup> s), and first-order splitting solvers (PGS/Jacobi) or soft-constraint approximations introduce unphysical interpenetration and clearance drift. This note analyzes the Delassus-operator conditioning mechanisms, contrasts Non-Smooth Contact (<code>NSC</code> + <code>ADMM</code> KKT saddle-point factorization [1]) against Smooth Contact (<code>SMC</code> + implicit <code>HHT-&alpha;</code> [3]), defines the boundary where soft-convex robotics engines (<code>MuJoCo</code> [4]) lose precision on hard-contact clearance checks, and documents cross-platform linear-solver constraints following Intel oneAPI MKL&rsquo;s 2024 macOS discontinuation [5] and MIT Drake&rsquo;s Intel macOS sunset [6].
+              </p>
+            </div>
+
+            <h2 id="sec-1">1. Conditioning Pathology &amp; Explicit ODE Stability Collapse</h2>
+            <p>
+              Consider a constrained multibody system with generalized coordinates <em>q</em>, generalized velocities <em>v</em>, block-diagonal mass-inertia matrix <em>M</em> &isin; R<sup><em>n<sub>v</sub></em>&times;<em>n<sub>v</sub></em></sup>, bilateral/unilateral constraint Jacobian <em>J</em> &isin; R<sup><em>n<sub>c</sub></em>&times;<em>n<sub>v</sub></em></sup>, and constraint impulse multipliers &gamma; &isin; R<sup><em>n<sub>c</sub></em></sup>. In velocity-level Cone Complementarity Problem (CCP) time-stepping [2], eliminating &Delta;<em>v</em> yields the symmetric positive-semidefinite <strong>Delassus (Schur-complement) operator</strong>:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math"><var>N</var> = <var>J</var> <var>M</var><sup>&minus;1</sup> <var>J</var><sup>T</sup></span>
+              <span class="eq-num">(1)</span>
+            </div>
+
+            <h3>1.1 Sources of Spectral Ill-Conditioning in <em>N</em></h3>
+            <p>
+              Consider a synthetic analytical benchmark coupling a lightweight solid metallic pin or collar (<em>m</em><sub>1</sub> = 0.2 g = 2 &times; 10<sup>&minus;4</sup> kg, radius <em>r</em><sub>1</sub> = 5 mm, solid-cylinder axial inertia <em>I</em><sub>1</sub> = &frac12; <em>m</em><sub>1</sub> <em>r</em><sub>1</sub><sup>2</sup> = 2.5 &times; 10<sup>&minus;9</sup> kg&middot;m<sup>2</sup>; an annular ring of inner/outer radii <em>r</em><sub>in</sub>, <em>r</em><sub>out</sub> has &frac12; <em>m</em>(<em>r</em><sub>in</sub><sup>2</sup> + <em>r</em><sub>out</sub><sup>2</sup>)) against a heavy structural carriage or flywheel (<em>m</em><sub>2</sub> = 2.0 kg, <em>r</em><sub>2</sub> = 100 mm, <em>I</em><sub>2</sub> = 1.0 &times; 10<sup>&minus;2</sup> kg&middot;m<sup>2</sup>):
+            </p>
+            <ul>
+              <li><strong>Translational mass ratio:</strong> <em>m</em><sub>2</sub> / <em>m</em><sub>1</sub> = 1.0 &times; 10<sup>4</sup></li>
+              <li><strong>Rotational inertia ratio:</strong> <em>I</em><sub>2</sub> / <em>I</em><sub>1</sub> = 4.0 &times; 10<sup>6</sup></li>
+            </ul>
+            <p>
+              Comparing <em>m</em><sup>&minus;1</sup> (kg<sup>&minus;1</sup>) directly against <em>I</em><sup>&minus;1</sup> (kg<sup>&minus;1</sup>&middot;m<sup>&minus;2</sup>) would mix incompatible physical units — for a translational contact at radius <em>r</em><sub>1</sub>, the Jacobian lever arm contributes <em>r</em><sub>1</sub><sup>2</sup> / <em>I</em><sub>1</sub> = 2 / <em>m</em><sub>1</sub> (kg<sup>&minus;1</sup>). In practice, extreme effective condition numbers &kappa;<sub>eff</sub>(<em>N</em>) = &lambda;<sub>max</sub>(<em>N</em>) / &lambda;<sub>min</sub><sup>+</sup>(<em>N</em>) (evaluated on range(<em>N</em>) when redundant bilateral constraints render <em>N</em> semidefinite) reaching <strong>10<sup>8</sup>&ndash;10<sup>11</sup></strong> arise from three distinct mechanisms: (1) unscaled mixing of translational (kg<sup>&minus;1</sup>) and pure rotational (kg<sup>&minus;1</sup>&middot;m<sup>&minus;2</sup>) constraint rows, (2) long lever-arm amplification (<em>L</em> / <em>r</em><sub>1</sub>)<sup>2</sup> / <em>m</em><sub>1</sub> on small-radius bodies, and (3) true structural ill-conditioning when a light body is pinched between heavy constrained assemblies across closed kinematic loops, which persists even after diagonal equilibration.
+            </p>
+            <p>
+              Under &kappa;<sub>eff</sub>(<em>N</em>) &ge; 10<sup>8</sup>, first-order splitting methods (Projected Gauss-Seidel, Jacobi, or non-optimal SOR — note that optimal SOR on consistently ordered SPD linear systems improves the rate to 1 &minus; <em>O</em>(1/&radic;&kappa;), which still cannot rescue &kappa; ~ 10<sup>10</sup> under unilateral cone projections) stall before bilateral joint drift or hard-contact residuals converge.
+            </p>
+
+            <h3>1.2 Explicit ODE Spectral Stability Collapse</h3>
+            <p>
+              If the same stiff metallic contact (linearized contact stiffness <em>k<sub>c</sub></em> = 10<sup>8</sup> N/m) is integrated via an explicit central-difference or symplectic Euler scheme, the undamped ODE spectral stability limit for a two-body contact with reduced mass <em>m</em><sub>eff</sub> = <em>m</em><sub>1</sub><em>m</em><sub>2</sub> / (<em>m</em><sub>1</sub> + <em>m</em><sub>2</sub>) &approx; <em>m</em><sub>1</sub> (further lowered by eccentric rotational compliance) is:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math">&Delta;<var>t</var><sub>crit</sub> = 2 / &omega;<sub>max</sub> = 2 &radic;(<var>m</var><sub>eff</sub> / <var>k<sub>c</sub></var>)</span>
+              <span class="eq-num">(2)</span>
+            </div>
+            <p>
+              (With contact damping ratio &zeta; &gt; 0, explicit stability tightens further to (2/&omega;<sub>max</sub>)(&radic;(1 + &zeta;<sup>2</sup>) &minus; &zeta;).) For the 2.0 kg body against ground, &Delta;<em>t</em><sub>crit</sub> = 282.84 &mu;s; for the 0.2 g lightweight element, &Delta;<em>t</em><sub>crit</sub> = <strong>2.83 &mu;s</strong> — a 100&times; timestep collapse dictated entirely by the lightest rigid component.
+            </p>
+
+            <h2 id="sec-2">2. Complementary Implicit Formulations (Project Chrono 9.1+)</h2>
+            <p>
+              Rather than forcing one formulation across both rigid backlash checks and elastic preload analysis, high-precision multibody workflows pair two complementary implicit architectures available under permissive <code>BSD-3-Clause</code> licensing in <code>Project Chrono</code>:
+            </p>
+
+            <h3>2.1 Non-Smooth Hard Contact: <code>ChSystemNSC</code> + <code>ChSolverADMM</code></h3>
+            <p>
+              For rigid gear trains, precision rotary/linear guideways, and closed kinematic loops where exact geometric clearance governs function, Tasora et al. [1] formulate the Cone Complementarity Problem via the Alternating Direction Method of Multipliers (<code>ADMM</code>). Let <em>v</em><sub>free</sub> denote unconstrained free velocity, &rho; &gt; 0 the ADMM penalty parameter, <em>z</em><sup>(<em>k</em>)</sup> the auxiliary constraint-space velocity iterate, and <em>y</em><sup>(<em>k</em>)</sup> = &minus;&gamma;<sup>(<em>k</em>)</sup> the scaled dual multiplier. Each outer ADMM iteration splits into:
+            </p>
+            <ol>
+              <li>
+                <strong>Sparse direct KKT saddle-point solve:</strong> Eliminating dual variables yields the regularized primal system (<em>M</em> + &rho;<em>J</em><sup>T</sup><em>J</em>)<em>v</em><sup>(<em>k</em>+1)</sup> = <em>M v</em><sub>free</sub> + <em>J</em><sup>T</sup>(&rho;<em>z</em><sup>(<em>k</em>)</sup> &minus; <em>y</em><sup>(<em>k</em>)</sup>). Rather than forming <em>J</em><sup>T</sup><em>J</em> explicitly (which squares &kappa;(<em>J</em>) and destroys sparsity), <code>ChSolverADMM</code> factorizes the equivalent <strong>KKT saddle-point system</strong> with a sparse direct solver (<code>PardisoMKL</code> or <code>Eigen</code> sparse direct) alongside adaptive &rho; scaling. In IEEE 754 <code>float64</code> (&varepsilon;<sub>mach</sub> &approx; 2.22 &times; 10<sup>&minus;16</sup>), backward-stable direct factorization achieves ~10<sup>&minus;15</sup> backward residual, holding forward velocity error to <em>O</em>(&kappa;&varepsilon;<sub>mach</sub>) (~10<sup>&minus;5</sup> even at &kappa; ~ 10<sup>11</sup>) where PGS fails to converge at all.
+              </li>
+              <li>
+                <strong>Exact <em>O</em>(1) Coulomb&ndash;Lorentz cone projection:</strong> Each contact impulse is projected analytically onto the second-order friction cone <em>K</em><sub>&mu;</sub> = {(&gamma;<sub><em>n</em></sub>, &gamma;<sub><em>t</em>1</sub>, &gamma;<sub><em>t</em>2</sub>) &isin; R<sup>3</sup> : &radic;(&gamma;<sub><em>t</em>1</sub><sup>2</sup> + &gamma;<sub><em>t</em>2</sub><sup>2</sup>) &le; &mu;&gamma;<sub><em>n</em></sub>, &gamma;<sub><em>n</em></sub> &ge; 0}.
+              </li>
+            </ol>
+            <p>
+              <em>Formulation caveat:</em> Velocity-level Anitescu&ndash;Tasora CCP cone projection [2] introduces a small artificial normal dilation proportional to &mu;&Vert;<em>v<sub>t</sub></em>&Vert; during rapid sliding; verification of sliding contacts should check timestep sensitivity when &mu; and tangential speed are both high.
+            </p>
+
+            <h3>2.2 Elastic Preload &amp; Flexible Elements: <code>ChSystemSMC</code> + <code>HHT-&alpha;</code></h3>
+            <p>
+              When physical compliance is itself the observable — mating steel (<em>E</em> &approx; 200 GPa) against structural thermoplastics (<em>E</em> &approx; 2&ndash;4 GPa, stiffness ratio 50&ndash;100&times;), Hertzian bearing preload, or ANCF flexible cables — smooth contact (<code>SMC</code>) paired with the <strong>Hilber&ndash;Hughes&ndash;Taylor (<code>HHT-&alpha;</code>)</strong> implicit integrator [3] with &alpha; &isin; [&minus;1/3, 0] (e.g., &alpha; = &minus;0.2) provides second-order accuracy, controllable high-frequency numerical dissipation, and unconditional stability for linear dynamics via sparse direct LU inside Newton&ndash;Raphson iterations. <em>Caveat:</em> Nonlinear Hertzian contact switching (<em>F</em> &prop; &delta;<sup>3/2</sup>) still imposes a practical Newton-convergence timestep ceiling during abrupt impact transitions.
+            </p>
+
+            <h2 id="sec-3">3. Why Soft-Convex Robotics Engines Fail Precision Clearance Verification</h2>
+            <p>
+              <code>MuJoCo</code> [4] is engineered for fast, differentiable robotics control and reinforcement learning, not micron-scale rigid mechanical clearance verification:
+            </p>
+            <ol>
+              <li><strong>Complementarity-free soft constraints (<code>solref</code> / <code>solimp</code>):</strong> To maintain strict convexity and analytical invertibility, contacts and joint limits behave as compliant spring-dampers with intentional micro-penetration — directly confounding deterministic verification of sub-millimeter mechanical clearances and binding checks.</li>
+              <li><strong>Convex-hull geometry &amp; SDF grid limits:</strong> Native triangle meshes are wrapped in <code>qhull</code> convex hulls. While MuJoCo 3.x introduced Signed Distance Field (<code>mjGEOM_SDF</code>) support for concave shapes, SDFs discretize sharp concave mechanical features (internal recesses, keyways, and mating pockets) onto a finite grid and still resolve contact through the soft-constraint solver.</li>
+            </ol>
+            <p>
+              Conversely, <code>ChSolverADMM</code> is not a replacement for MuJoCo in massively parallel GPU RL training; solver choice must match the physical invariant being verified.
+            </p>
+
+            <h2 id="sec-4">4. Cross-Platform Linear-Solver &amp; Toolchain Qualification</h2>
+            <p>
+              Numerical stability is coupled to build-target survival. Two upstream platform deprecations directly govern multi-OS engineering pipelines:
+            </p>
+            <ul>
+              <li><strong>Intel oneAPI MKL macOS discontinuation (2024.0) [5]:</strong> Starting with release <code>2024.0</code>, Intel ended macOS support across all oneAPI toolkits including <code>oneMKL</code> (<code>PARDISO</code>). <code>Chrono::PardisoMKL</code> remains the production Linux <code>x86_64</code> standard, but macOS development environments cannot rely on modern oneMKL.</li>
+              <li><strong>MIT Drake Intel macOS <code>x86_64</code> sunset [6]:</strong> Native <code>mac-x86_64</code> support reached EOL at <code>v1.22.0</code>, with <code>v1.27.0</code> marking the final courtesy <code>.tgz</code>/CI milestone as upstream consolidated onto Ubuntu Linux and Apple Silicon (<code>mac-arm64</code>).</li>
+            </ul>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Target Platform</th>
+                    <th>Outer Solver</th>
+                    <th>Qualified Direct Linear Backend</th>
+                    <th>Platform &amp; Licensing Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Linux <code>x86_64</code> (Production / CI)</strong></td>
+                    <td><code>ChSolverADMM</code> / <code>ChTimestepperHHT</code></td>
+                    <td><code>Chrono::PardisoMKL</code> (Intel oneAPI MKL PARDISO)</td>
+                    <td><code>BSD-3-Clause</code> + Intel Simplified Software License (<code>LicenseRef-Intel-ISSL</code>); AVX2/AVX-512 multithreaded.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>macOS (<code>arm64</code> &amp; <code>x86_64</code> Dev)</strong></td>
+                    <td><code>ChSolverADMM</code> / <code>ChTimestepperHHT</code></td>
+                    <td><code>Eigen::SparseQR</code> / <code>SparseLU</code> (native Chrono, compiled with <code>-DEIGEN_MPL2_ONLY</code>), or a custom <code>ChDirectSolverLS</code> wrapper over <code>Apple Accelerate</code> Sparse</td>
+                    <td><code>MPL-2.0</code> (LGPL-free via macro guard) + Apple SDK; zero Intel MKL dependency.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <strong>Cross-OS regression discipline:</strong> Because sparse pivot ordering differs between <code>PardisoMKL</code> and <code>Eigen::SparseQR</code>, verify cross-platform agreement via tolerance-bounded physical invariants (force balance, energy drift, clearance margins) and reserve bit-identical regression checks for a pinned Linux <code>x86_64</code> reference image.
+            </p>
+
+            <h2 id="sec-refs">References</h2>
+            <ol class="ref-list">
+              <li>Tasora, A., Mangoni, D., Benatti, S., &amp; Garziera, R. (2021). Solving variational inequalities and cone complementarity problems in nonsmooth dynamics using the alternating direction method of multipliers. <em>International Journal for Numerical Methods in Engineering</em>, 122(16), 4093&ndash;4113.</li>
+              <li>Anitescu, M., &amp; Tasora, A. (2010). An iterative approach for cone complementarity problems for nonsmooth dynamics. <em>Computational Optimization and Applications</em>, 47(2), 207&ndash;235.</li>
+              <li>Hilber, H. M., Hughes, T. J. R., &amp; Taylor, R. L. (1977). Improved numerical dissipation for time integration algorithms in structural dynamics. <em>Earthquake Engineering &amp; Structural Dynamics</em>, 5(3), 283&ndash;292.</li>
+              <li>Todorov, E. (2014). Convex and analytically-invertible dynamics with contacts and constraints: Theory and implementation in MuJoCo. <em>IEEE ICRA</em>, 6054&ndash;6061.</li>
+              <li>Intel Corporation (2024). <em>Intel oneAPI Math Kernel Library (oneMKL) 2024.0 Release Notes &mdash; Discontinuation of macOS Support</em>.</li>
+              <li>Tedrake, R., &amp; the Drake Development Team. <em>Drake Supported Platform Policy &amp; Release Notes (v1.22.0 / v1.27.0)</em>.</li>
+            </ol>
+
+            <h3>Citation</h3>
+            <pre class="code-block">@techreport{lastelle2026_lstn001,
+  title       = {Hard-Contact Multibody Solver Conditioning Under Extreme Mass Ratios (10,000:1)},
+  author      = {{Lastelle AI Research}},
+  institution = {Lastelle AI Corporation},
+  number      = {LST-N-001},
+  year        = {2026},
+  month       = dec,
+  url         = {https://lastelle.ai/research/multibody-contact-conditioning/}
+}</pre>
+
+            <nav class="paper-pager" aria-label="Adjacent papers">
+              <a href="../acyclic-multi-model-coordination/">&larr; Prev: LST-R-003</a>
+              <a href="../ple-edge-memory-accounting/">Next: LST-N-002 &rarr;</a>
+            </nav>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="foot-brand"><span>&copy; <span id="y">2026</span> Lastelle AI Corporation</span></div>
+      <div class="foot-motto">CAELVM &middot; SVSPICE &middot; STELLIS &middot; DVCIBVS</div>
+      <details class="foot-privacy"><summary>Privacy</summary><p>Zero Data Retention.</p></details>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+</body>
+</html>

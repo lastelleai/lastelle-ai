@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LST-R-002: REV-STD-001 Blind Cross-Model Verification | Lastelle AI Research</title>
+  <meta name="description" content="A normative standard for blind cross-model verification, orthogonal audit roles, deterministic counterexample adjudication, and graded verification evidence." />
+  <meta name="author" content="Lastelle AI Research" />
+  <link rel="canonical" href="https://lastelle.ai/research/blind-cross-model-verification/" />
+  <meta name="theme-color" content="#F2F2F0" />
+  <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
+  <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../css/site.css" />
+</head>
+<body>
+
+  <header class="topbar" id="masthead">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <a href="../../" class="brand" id="masthead-brand" aria-label="Lastelle AI Home">
+          <img src="../../lastelle-wordmark-logo-black-4096.png" alt="Lastelle AI" class="brand-img" />
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../#works" class="nav-link">Works</a>
+        <a href="../" class="nav-link" data-active="true">Research</a>
+        <a href="../../#mission" class="nav-link">Mission</a>
+        <a href="../../#about" class="nav-link">About</a>
+        <a href="../../#index" class="nav-link">FAQ</a>
+        <a href="../../#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="star-transit" class="star-transit" aria-hidden="true">
+    <div class="star-carrier"><span class="star-tail"></span><span class="star-carrier-mark"></span></div>
+  </div>
+
+  <div id="star-nav" class="star-nav" data-visible="false" data-open="false">
+    <button type="button" id="star-tab" class="star-trigger" aria-expanded="false" aria-controls="star-menu" aria-label="Open paper navigation">
+      <span class="star-trigger-mark" aria-hidden="true"></span>
+    </button>
+    <nav id="star-menu" class="star-menu" aria-label="Paper navigation">
+      <div class="star-menu-head">
+        <span>LST-R-002</span>
+        <a href="#top" class="star-menu-top" data-star-link>Top &uarr;</a>
+      </div>
+      <div class="star-menu-list">
+        <a href="../" class="star-menu-link" data-star-link><span>Research Index</span><span class="star-menu-idx">&larr;</span></a>
+        <a href="#sec-1" class="star-menu-link" data-star-link><span>Failure Modes</span><span class="star-menu-idx">01</span></a>
+        <a href="#sec-2" class="star-menu-link" data-star-link><span>Six Rules</span><span class="star-menu-idx">02</span></a>
+        <a href="#sec-3" class="star-menu-link" data-star-link><span>Evidence Taxonomy</span><span class="star-menu-idx">03</span></a>
+        <a href="#sec-4" class="star-menu-link" data-star-link><span>Handoff Schema</span><span class="star-menu-idx">04</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="frame-section paper-head">
+      <div class="wrap">
+        <a href="../" class="paper-back">&larr; Research index</a>
+        <h1 class="paper-title">REV-STD-001: Blind Cross-Model Verification and Experiment-Settled Defect Adjudication</h1>
+        <div class="paper-meta-bar">
+          <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-R-002</p></div>
+          <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Verification Standard</p></div>
+          <div><p class="paper-meta-k">Published</p><p class="paper-meta-v mono">2026-12-20</p></div>
+          <div><p class="paper-meta-k">Scope</p><p class="paper-meta-v">Normative Specification &middot; Public</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-section paper-body-section">
+      <div class="wrap">
+        <div class="grid-12">
+          <aside class="span-4 col-left paper-rail">
+            <div class="paper-rail-inner">
+              <p class="tag">Contents</p>
+              <ol class="toc-list">
+                <li><a href="#sec-1">1. Failure Modes of Conventional AI Review</a></li>
+                <li><a href="#sec-2">2. The Six Mandatory Rules</a></li>
+                <li><a href="#sec-3">3. Graded Verification Evidence Taxonomy</a></li>
+                <li><a href="#sec-4">4. Standardized Blind Handoff Schema</a></li>
+                <li><a href="#sec-5">5. Explicit Protocol Limits</a></li>
+                <li><a href="#sec-refs">References &amp; Citation</a></li>
+              </ol>
+            </div>
+          </aside>
+
+          <article class="span-8 col-right paper-prose">
+            <div class="paper-abstract-box">
+              <span class="tag">Abstract</span>
+              <p>
+                As engineering teams adopt large language models to author and audit production software, a pervasive anti-pattern has emerged: asking the same model family — or a second model primed with the author&rsquo;s summary — to approve a change. That workflow collapses into correlated self-attestation. Moreover, classic multiversion software experiments demonstrate that independent implementations and reviewers still exhibit statistically correlated failures [1], meaning simple majority voting between models is insufficient. This normative specification defines <code>REV-STD-001</code>, a vendor-neutral verification standard built on <strong>six</strong> mechanical rules: immutable cryptographic subject freezing with blinded authorship, rotating orthogonal audit roles, deterministic experiment-settled adjudication, strict separation of review commentary from release authority, narrow reopening on dependency drift, and non-inheritance of scratch prototypes into production.
+              </p>
+            </div>
+
+            <h2 id="sec-1">1. Failure Modes of Conventional AI Code &amp; Architecture Review</h2>
+            <p>
+              Extending classical structured software inspection discipline [4] to stochastic model reviewers reveals four recurring failure modes whenever reviews lack structural isolation:
+            </p>
+            <ol>
+              <li><strong>Confirmation anchoring (priming bias):</strong> Supplying an implementer&rsquo;s &ldquo;all checks passed&rdquo; summary or a prior reviewer&rsquo;s verdict collapses independent exploration into validation of the narrator&rsquo;s framing.</li>
+              <li><strong>Correlated blind spots:</strong> Just as Knight and Leveson [1] showed that independently written software versions share correlated defects on subtle boundary conditions, stochastic reviewers cannot be assumed to fail independently — making unverified cross-model consensus unreliable as an oracle.</li>
+              <li><strong>Prose-settled disputes:</strong> When two reviewers disagree over whether a defect is reachable, debating in prose rewards rhetorical fluency rather than executable ground truth.</li>
+              <li><strong>Scope conflation between abstract models and live hosts:</strong> Teams routinely conflate a machine-checked theorem over an abstract specification with end-to-end runtime soundness on a real OS kernel, ignoring unmodeled I/O, locking, timeouts, compiler translation, and environment drift [2].</li>
+            </ol>
+
+            <h2 id="sec-2">2. The Six Mandatory Rules of REV-STD-001</h2>
+
+            <h3>Rule 1 — Freeze One Immutable Subject &amp; Blind Authorship</h3>
+            <p>
+              Every independent reviewer (drawn from at least two distinct model families, or human plus independent model) receives the exact same frozen subject identity: repository commit/tree digest, cryptographic fingerprints (<code>SHA3-512</code> per NIST FIPS 202 [3]) of all compiled binaries, policies, and schemas under review, phase scope, authoritative requirements, target execution environment, and evidence inventory.
+            </p>
+            <p>
+              <strong>Dual-layer blindness:</strong> Authorship by any participating model is disclosed upfront to the <em>review orchestrator and immutable audit manifest</em> (to enforce cross-family pairing and prevent unacknowledged self-review), while remaining <strong>strictly blinded from the reviewers</strong> alongside the implementer&rsquo;s verdict and all sibling reviewer outputs until every initial assessment is recorded.
+            </p>
+
+            <h3>Rule 2 — Assign Orthogonal Blind Roles (Rotated Every Round)</h3>
+            <p>
+              Rather than requesting two redundant general summaries, reviewers receive non-overlapping falsification charters that rotate across review rounds:
+            </p>
+            <ul>
+              <li><strong>Role A &mdash; Authority &amp; Proof Auditor:</strong> Traces authority boundaries, trust roots, proof assumptions, axiomatic blind spots, aliased resources (symlinks, hardlinks, path aliasing), and stale-state replay paths.</li>
+              <li><strong>Role B &mdash; Production &amp; Fault-Propagation Auditor:</strong> Traces live execution workflows, unbounded blocking waits, resource exhaustion, crash and torn-write recovery, exit-code vs. structured-output agreement, operator inference, and out-of-spec input edge cases.</li>
+            </ul>
+            <p>
+              Every reviewer must verify at least <strong>one positive control</strong> (confirming the intended path actually executes) and explicitly attempt to falsify their own conclusions before recording a verdict.
+            </p>
+
+            <h3>Rule 3 — Settle Disagreements by Deterministic Experiment, Never Prose</h3>
+            <p>
+              Whenever reviewers disagree on reachability, severity, or behavior, each side exchanges the <strong>smallest failing input</strong> and exact expected vs. observed outcome, executed against the frozen snapshot on a clean environment. For concurrency or timing races (non-deterministic Heisenbugs), adjudication requires a Deterministic Simulation Testing (DST) seed, controlled scheduler harness, or ThreadSanitizer stress reproducer — a timing fault is never dismissed merely because a single unperturbed run passed. If the underlying requirement itself is underspecified, reviewers enumerate competing interpretations and escalate to the human architecture owner; model consensus never invents missing policy.
+            </p>
+
+            <h3>Rule 4 — Hard Authority Boundary</h3>
+            <p>
+              No model reviewer — individually or unanimously — holds authority to waive a mandatory verification gate, relax a locked architectural invariant, declare an unmeasured OS or hardware host &ldquo;qualified,&rdquo; or self-approve a production release or policy relaxation.
+            </p>
+
+            <h3>Rule 5 — Narrow Reopening on Dependency Drift</h3>
+            <p>
+              Every verification claim records its exact dependency closure: policy digest, compiler and toolchain versions, target implementation digest, OS kernel/ABI assumptions, and runtime environment. Prior conclusions remain valid <strong>only</strong> while those exact dependency identities are unchanged. Any unexplained incident, altered trust boundary, or repeated defect escape invalidates cached review credit and triggers full re-review.
+            </p>
+
+            <h3>Rule 6 — Scratch-to-Production Non-Inheritance</h3>
+            <p>
+              Proofs, schema prototypes, and micro-harnesses authored in scratch workspaces confer zero verification credit onto production binaries. Every positive control and negative fault-rejection check (including compile-fail regressions and live host kernel checks) must be reproduced directly against compiled production artifacts on a clean version-control baseline.
+            </p>
+
+            <h2 id="sec-3">3. Graded Verification Evidence Taxonomy</h2>
+            <p>
+              To prevent conflation of mathematical models, simulation, and host execution, every claim carries an explicit <strong>set</strong> of achieved, non-interchangeable evidence labels:
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Evidence Label</th>
+                    <th>Exact Scope Proven</th>
+                    <th>Explicitly NOT Proven</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>SPEC_PROVEN_TP</code></td>
+                    <td>Unbounded machine-checked theorem in an interactive prover (e.g., Lean 4, Rocq/Coq, TLAPS) over a stated abstract model, with zero admitted lemmas (<code>sorry</code>) and an audited foundational axiom base (zero unverified domain axioms).</td>
+                    <td>Faithfulness of compiled binaries to the abstract model; unmodeled OS, I/O, or timing behavior.</td>
+                  </tr>
+                  <tr>
+                    <td><code>SPEC_CHECKED_MC_SMT</code></td>
+                    <td>Bounded finite-state model checking (e.g., TLA+/TLC) or decidable SMT discharge (e.g., Z3) with explicit non-vacuity checks over stated bounds.</td>
+                    <td>Unbounded state-space generality outside tested bounds; concrete implementation refinement.</td>
+                  </tr>
+                  <tr>
+                    <td><code>IMPL_DST_VERIFIED</code></td>
+                    <td>Deterministic Simulation Testing (seeded fault injection, crash/restart, lock contention) on the compiled implementation.</td>
+                    <td>Behavior outside the modeled fault space or real kernel ABI quirks.</td>
+                  </tr>
+                  <tr>
+                    <td><code>IMPL_DIFF_FUZZED</code></td>
+                    <td>Differential conformance and sanitizer-instrumented fuzzing (ASan/UBSan/TSan) comparing compiled binaries against a reference oracle.</td>
+                    <td>Exhaustive path coverage, production-load resource exhaustion, or OS confinement.</td>
+                  </tr>
+                  <tr>
+                    <td><code>HOST_QUALIFIED</code></td>
+                    <td>Live positive and negative behavioral controls executed directly on the target OS kernel, CPU architecture, and privilege level.</td>
+                    <td>Portability to untested kernels, architectures, or updated toolchains.</td>
+                  </tr>
+                  <tr>
+                    <td><code>IMPL_REFINED</code></td>
+                    <td>Formal refinement correspondence linking concrete implementation semantics to the abstract specification.</td>
+                    <td>Compiler translation semantics (unless paired with a verified compiler or binary translation validation, as in seL4 [2]) and hardware faults.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="sec-4">4. Standardized Blind Handoff Schema</h2>
+            <p>
+              Every review round emits a structured record separating <strong>patch advancement</strong> from <strong>production release justification</strong>, binding the complete Rule 5 dependency closure:
+            </p>
+            <pre class="code-block">Claim / Scope ID:
+Assigned Role: [Role A: Authority &amp; Proof | Role B: Production &amp; Fault-Propagation]
+Frozen Candidate Identity: [Commit/Tree SHA, Binary &amp; Policy SHA3-512]
+Dependency Closure (Rule 5): [Toolchain/Compiler Digests, Target OS/Kernel/ABI, Policy Epoch]
+Authoritative Decider &amp; All Consumers:
+Observable Side Effects:
+Strongest Positive Control: [Command, Inputs, Exit Code, Output]
+Smallest Counterexample / DST Seed: [Exact Reproducer, Expected vs. Actual]
+Scope of Isolation During Failure: [What Remains Usable vs. Held]
+Uncertain-Effect Reconciliation Rule:
+Verification Evidence Labels (Set): [SPEC_PROVEN_TP | SPEC_CHECKED_MC_SMT | IMPL_DST_VERIFIED | IMPL_DIFF_FUZZED | HOST_QUALIFIED | IMPL_REFINED]
+Unresolved Assumptions &amp; Blind Spots:
+Verdict:
+  Patch Advancement: [GO | NO-GO | BLOCKED_ENV]
+  Production Release: [JUSTIFIED | NOT_JUSTIFIED]</pre>
+
+            <h2 id="sec-5">5. Explicit Protocol Limits</h2>
+            <ol>
+              <li><strong>Common-mode specification error:</strong> Blind rotation verifies fidelity to the stated specification; if the requirement document itself is wrong, external domain testing and physical fault modeling remain mandatory [1].</li>
+              <li><strong>Environment-blocked verification (<code>BLOCKED_ENV</code>):</strong> A review conducted inside a restricted sandbox cannot verify live kernel isolation, filesystem <code>fsync</code> durability, or cross-OS ABI behavior; <code>REV-STD-001</code> strictly prohibits upgrading <code>BLOCKED_ENV</code> to <code>HOST_QUALIFIED</code> by reasoning alone.</li>
+              <li><strong>Cadence boundary:</strong> Dual-role blind review is reserved for trust boundaries, state machines, and release gates — never routine style or formatting checks, which belong strictly to deterministic automated linters.</li>
+            </ol>
+
+            <h2 id="sec-refs">References</h2>
+            <ol class="ref-list">
+              <li>Knight, J. C., &amp; Leveson, N. G. (1986). An experimental evaluation of the assumption of independence in multiversion programming. <em>IEEE Transactions on Software Engineering</em>, SE-12(1), 96&ndash;109.</li>
+              <li>Klein, G., et al. (2009). seL4: Formal verification of an OS kernel. <em>Proceedings of the ACM SIGOPS 22nd Symposium on Operating Systems Principles (SOSP)</em>, 207&ndash;220.</li>
+              <li>NIST (2015). <em>FIPS PUB 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions</em>. National Institute of Standards and Technology.</li>
+              <li>Fagan, M. E. (1976). Design and code inspections to reduce errors in program development. <em>IBM Systems Journal</em>, 15(3), 182&ndash;211.</li>
+            </ol>
+
+            <h3>Citation</h3>
+            <pre class="code-block">@techreport{lastelle2026_lstr002,
+  title       = {REV-STD-001: Blind Cross-Model Verification and Experiment-Settled Defect Adjudication},
+  author      = {{Lastelle AI Research}},
+  institution = {Lastelle AI Corporation},
+  number      = {LST-R-002},
+  year        = {2026},
+  month       = dec,
+  url         = {https://lastelle.ai/research/blind-cross-model-verification/}
+}</pre>
+
+            <nav class="paper-pager" aria-label="Adjacent papers">
+              <a href="../compound-reliability/">&larr; Prev: LST-R-001</a>
+              <a href="../acyclic-multi-model-coordination/">Next: LST-R-003 &rarr;</a>
+            </nav>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="foot-brand"><span>&copy; <span id="y">2026</span> Lastelle AI Corporation</span></div>
+      <div class="foot-motto">CAELVM &middot; SVSPICE &middot; STELLIS &middot; DVCIBVS</div>
+      <details class="foot-privacy"><summary>Privacy</summary><p>Zero Data Retention.</p></details>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+</body>
+</html>

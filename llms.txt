@@ -19,6 +19,17 @@ Key facts:
 - [AI-Embedded Hardware](https://lastelle.ai/#works): Dedicated computing integrated into luxury industrial design, engineered to heirloom standards with hardware-level data protection and a unified software and voice foundation.
 - [Autonomous & Orbital Systems](https://lastelle.ai/#works): Robotics and aerospace vehicles built on proven deterministic control and onboard intelligence, advancing from terrestrial deployments toward sustained orbital presence.
 
+## Research
+
+- [Lastelle AI Research](https://lastelle.ai/research/): Open technical papers, verification standards, and formalized engineering notes published without gatekeeping.
+- [LST-R-001: Against the Naive p^n Fallacy](https://lastelle.ai/research/compound-reliability/): Absorbing-state Markov bounds, imperfect-verifier ceilings, and gated Jensen reversals in multi-step agentic systems.
+- [LST-R-002: REV-STD-001 Blind Cross-Model Verification](https://lastelle.ai/research/blind-cross-model-verification/): Six-rule standard for blind orthogonal model audits, deterministic counterexample adjudication, and graded verification labels.
+- [LST-R-003: Vendor-Neutral Multi-Model Coordination](https://lastelle.ai/research/acyclic-multi-model-coordination/): Local MCP coordination over single-transaction SQLite WAL with cycle-checked DAGs, ownership isolation, and keyed post-quantum mutation logs.
+- [LST-N-001: Hard-Contact Multibody Solver Conditioning](https://lastelle.ai/research/multibody-contact-conditioning/): Delassus conditioning under 10,000:1 mass ratios, Project Chrono ADMM vs. HHT-alpha, soft-constraint limits, and cross-platform linear solvers.
+- [LST-N-002: Per-Layer Embedding (PLE) Edge Memory Accounting](https://lastelle.ai/research/ple-edge-memory-accounting/): Analytical memory modeling for PLE transformers on 8 GiB Unified Memory Architecture edge silicon.
+- [LST-N-003: Clean-Room Copyleft Isolation & Permissive PQC Hygiene](https://lastelle.ai/research/clean-room-copyleft-pqc-hygiene/): Four-tier SPDX clearance, `-DEIGEN_MPL2_ONLY`, clean-room `posix_spawn` boundaries, and OpenSSL 3.5 LTS / PQCA `mldsa-native`.
+- [LST-N-004: Optical Scale Laws & IEEE 754 Reverse-Z Depth Precision](https://lastelle.ai/research/optical-scale-laws-webgpu/): Full-frame pinhole compression, atmospheric cues, and exact 1-ULP IEEE 754 Reverse-Z proofs.
+
 ## Mission
 
 - [Mission](https://lastelle.ai/#mission): For the acceleration of the human project. Every program runs through vertical integration, deterministic engineering held to strict mathematical and cryptographic standards, and long-horizon progression from terrestrial maturity to orbital capability.

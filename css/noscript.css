@@ -3,6 +3,11 @@ html.is-entering,
 html.is-entering body {
   background-color: var(--bg);
   overflow: auto;
+  min-height: auto;
+}
+
+html.is-entering body > :not(#void-curtain) {
+  visibility: visible;
 }
 
 .void-curtain {
