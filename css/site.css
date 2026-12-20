@@ -1673,6 +1673,44 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   margin-top: 8px;
 }
 
+.cite-disclosure {
+  margin-top: 28px;
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+.cite-disclosure summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  transition: color 160ms var(--ease);
+}
+.cite-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+.cite-disclosure summary::after {
+  content: "+";
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1;
+}
+.cite-disclosure[open] summary::after {
+  content: "\2212";
+}
+.cite-disclosure summary:hover {
+  color: var(--accent);
+}
+.cite-disclosure .code-block {
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
 .paper-pager {
   margin-top: 52px;
   padding-top: 24px;

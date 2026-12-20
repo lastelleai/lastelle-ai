@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>LST-R-003: Vendor-Neutral Multi-Model Coordination Over Acyclic Work Graphs | Lastelle AI Research</title>
   <meta name="description" content="A vendor-neutral local coordination architecture over MCP and single-transaction SQLite WAL enforcing acyclic DAG scheduling, ownership isolation, explicit-ack cursors, and keyed post-quantum mutation logs." />
-  <meta name="author" content="Lastelle AI Research" />
+  <meta name="author" content="Damien Rosecraft" />
   <link rel="canonical" href="https://lastelle.ai/research/acyclic-multi-model-coordination/" />
   <meta name="theme-color" content="#F2F2F0" />
   <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
@@ -83,7 +83,7 @@
                 <li><a href="#sec-2">2. Formal State Model &amp; Core Invariants</a></li>
                 <li><a href="#sec-3">3. Transport, Locking &amp; Crash Semantics</a></li>
                 <li><a href="#sec-4">4. Verification Methodology &amp; Non-Goals</a></li>
-                <li><a href="#sec-refs">References &amp; Citation</a></li>
+                <li><a href="#sec-refs">References</a></li>
               </ol>
             </div>
           </aside>
@@ -227,16 +227,18 @@
               <li>Kelsey, J., Chang, S., &amp; Perlner, R. (2016). <em>NIST SP 800-185: SHA-3 Derived Functions: cSHAKE, KMAC, TupleHash and ParallelHash</em>. NIST.</li>
             </ol>
 
-            <h3>Citation</h3>
-            <pre class="code-block">@techreport{lastelle2026_lstr003,
+            <details class="cite-disclosure">
+              <summary>Cite (BibTeX)</summary>
+              <pre class="code-block">@techreport{rosecraft2026_lstr003,
   title       = {Vendor-Neutral Multi-Model Coordination Over Acyclic Work Graphs},
-  author      = {{Lastelle AI Research}},
-  institution = {Lastelle AI Corporation},
+  author      = {Rosecraft, Damien},
+  institution = {Lastelle AI},
   number      = {LST-R-003},
   year        = {2026},
   month       = dec,
   url         = {https://lastelle.ai/research/acyclic-multi-model-coordination/}
 }</pre>
+            </details>
 
             <nav class="paper-pager" aria-label="Adjacent papers">
               <a href="../blind-cross-model-verification/">&larr; Prev: LST-R-002</a>
