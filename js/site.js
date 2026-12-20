@@ -2,6 +2,34 @@
   var yearEl = document.getElementById('y');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  try {
+    if (window.sessionStorage && window.location.pathname !== '/' && window.location.pathname !== '/index.html') {
+      window.sessionStorage.setItem('lastelle_intro_seen', '1');
+    }
+  } catch (e) {}
+
+  // Top-left wordmark is the sole intentional trigger to replay the arrival preloader
+  var wordmarkLink = document.getElementById('masthead-brand');
+  if (wordmarkLink) {
+    wordmarkLink.addEventListener('click', function (e) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      try {
+        if (window.sessionStorage) {
+          window.sessionStorage.setItem('lastelle_intro_force', '1');
+        }
+      } catch (err) {}
+      var p = window.location.pathname;
+      if (p === '/' || p === '/index.html') {
+        e.preventDefault();
+        if (window.location.hash) {
+          window.location.assign(p);
+        } else {
+          window.location.reload();
+        }
+      }
+    });
+  }
+
   // Dossier accordions
   document.querySelectorAll('.dossier-row').forEach(function (row) {
     var trigger = row.querySelector('.dossier-trigger');
@@ -148,6 +176,27 @@
   });
 
   updateNavState(false);
+
+  // Instant same-origin route warm-up on pointer/touch intent (strictly within connect-src 'self')
+  var warmedRoutes = {};
+  function warmRoute(href) {
+    if (!href || href.charAt(0) === '#' || warmedRoutes[href]) return;
+    try {
+      var u = new URL(href, window.location.href);
+      if (u.origin !== window.location.origin || u.pathname === window.location.pathname) return;
+      warmedRoutes[href] = true;
+      if (typeof window.fetch === 'function') {
+        window.fetch(u.href, { credentials: 'same-origin' }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var h = a.getAttribute('href');
+    if (!h || h.charAt(0) === '#' || /^https?:|^mailto:/i.test(h)) return;
+    a.addEventListener('pointerenter', function () { warmRoute(h); }, { passive: true });
+    a.addEventListener('touchstart', function () { warmRoute(h); }, { passive: true });
+    a.addEventListener('focus', function () { warmRoute(h); }, { passive: true });
+  });
 
   // Contact form
   var form = document.getElementById('contact-form');

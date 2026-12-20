@@ -582,6 +582,12 @@ h1, h2, h3, p { margin: 0; }
   color: var(--accent);
   border-color: var(--accent);
 }
+.btn-ind:active {
+  transform: translateY(1px);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
 .btn-ind .arrow { transition: transform 180ms var(--ease); }
 .btn-ind:hover .arrow { transform: translateX(3px); }
 
@@ -1247,7 +1253,7 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
 .pub-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px 28px;
+  gap: 16px 28px;
   padding: 26px 16px;
   border-bottom: 1px solid var(--rule);
   transition: background-color 180ms var(--ease);
@@ -1255,7 +1261,7 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
 @media (min-width: 960px) {
   .pub-row {
     padding: 28px 20px;
-    grid-template-columns: 140px 1fr auto;
+    grid-template-columns: 176px 1fr auto;
     align-items: start;
   }
 }
@@ -1264,8 +1270,23 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
 }
 .pub-meta-col {
   display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+@media (min-width: 960px) {
+  .pub-meta-col {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+}
+.pub-meta-head {
+  display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 .pub-id {
   font-family: var(--mono);
@@ -1278,6 +1299,66 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--ink-3);
+}
+.pub-glyph {
+  --glyph-bg: var(--bg);
+  width: 140px;
+  height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--ink);
+  transition: color 180ms var(--ease);
+  flex-shrink: 0;
+}
+.pub-glyph svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+.pub-glyph .g-ink {
+  fill: currentColor;
+  stroke: none;
+}
+.pub-glyph .g-mask {
+  fill: var(--glyph-bg);
+  stroke: none;
+  transition: fill 180ms var(--ease);
+}
+.pub-glyph .g-mask-s {
+  fill: var(--glyph-bg);
+  stroke: var(--glyph-bg);
+  stroke-width: 0.5;
+  transition: fill 180ms var(--ease), stroke 180ms var(--ease);
+}
+.pub-glyph .g-quad {
+  fill: var(--glyph-bg);
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: miter;
+  transition: fill 180ms var(--ease);
+}
+.pub-glyph .g-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+.pub-glyph .g-butt {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+.pub-row:hover .pub-glyph,
+.pub-row:focus-visible .pub-glyph {
+  --glyph-bg: var(--bg-recess);
+  color: var(--accent);
+}
+.pub-row:focus-visible .pub-title,
+.pub-row:focus-visible .pub-cta {
+  color: var(--accent);
 }
 .pub-main-col {
   display: flex;

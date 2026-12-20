@@ -4,10 +4,22 @@
   var canvas = document.getElementById('void-canvas');
   var logoImg = document.getElementById('void-logo-img');
 
-  if (!curtain) {
+  if (!curtain || window.__lastelleSkipIntro || !docEl.classList.contains('is-entering')) {
     docEl.classList.remove('is-entering');
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', '#F2F2F0');
+    if (curtain && curtain.parentNode) {
+      curtain.classList.add('is-done');
+      curtain.parentNode.removeChild(curtain);
+    }
     return;
   }
+
+  try {
+    if (window.sessionStorage) {
+      window.sessionStorage.setItem('lastelle_intro_seen', '1');
+    }
+  } catch (e) {}
 
   var STAR_AXIS_Y_RATIO = 1100 / 4467; // Exact horizontal arm center of official standalone mark
   var MIN_HOLD_MS = 560;               // Unhurried, poised arrival on the crisp standalone star
