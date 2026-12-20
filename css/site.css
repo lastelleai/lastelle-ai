@@ -1659,7 +1659,8 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   line-height: 1.58;
   color: var(--ink);
   overflow-x: auto;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
 }
 
 .ref-list {
