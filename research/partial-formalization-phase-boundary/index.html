@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LST-R-004: The Partial-Formalization Phase Boundary | Lastelle AI Research</title>
+  <meta name="description" content="Exact closed-form phase boundaries, single-veto non-monotonic panel collapse, Condorcet escape floors, and compute-allocation thresholds between incomplete formal specifications and correlated judge panels." />
+  <meta name="author" content="Damien Rosecraft" />
+  <link rel="canonical" href="https://lastelle.ai/research/partial-formalization-phase-boundary/" />
+  <meta name="theme-color" content="#F2F2F0" />
+  <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
+  <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../css/site.css" />
+</head>
+<body>
+
+  <header class="topbar" id="masthead">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <a href="../../" class="brand" id="masthead-brand" aria-label="Lastelle AI Home">
+          <img src="../../lastelle-wordmark-logo-black-4096.png" alt="Lastelle AI" class="brand-img" />
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../#works" class="nav-link">Works</a>
+        <a href="../" class="nav-link" data-active="true">Research</a>
+        <a href="../../#mission" class="nav-link">Mission</a>
+        <a href="../../#about" class="nav-link">About</a>
+        <a href="../../#index" class="nav-link">FAQ</a>
+        <a href="../../#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="star-transit" class="star-transit" aria-hidden="true">
+    <div class="star-carrier"><span class="star-tail"></span><span class="star-carrier-mark"></span></div>
+  </div>
+
+  <div id="star-nav" class="star-nav" data-visible="false" data-open="false">
+    <button type="button" id="star-tab" class="star-trigger" aria-expanded="false" aria-controls="star-menu" aria-label="Open paper navigation">
+      <span class="star-trigger-mark" aria-hidden="true"></span>
+    </button>
+    <nav id="star-menu" class="star-menu" aria-label="Paper navigation">
+      <div class="star-menu-head">
+        <span>LST-R-004</span>
+        <a href="#top" class="star-menu-top" data-star-link>Top &uarr;</a>
+      </div>
+      <div class="star-menu-list">
+        <a href="../" class="star-menu-link" data-star-link><span>Research Index</span><span class="star-menu-idx">&larr;</span></a>
+        <a href="#sec-1" class="star-menu-link" data-star-link><span>Hybrid Model</span><span class="star-menu-idx">01</span></a>
+        <a href="#sec-2" class="star-menu-link" data-star-link><span>Correlation &amp; Kish</span><span class="star-menu-idx">02</span></a>
+        <a href="#sec-3" class="star-menu-link" data-star-link><span>Panel Collapse</span><span class="star-menu-idx">03</span></a>
+        <a href="#sec-4" class="star-menu-link" data-star-link><span>Phase Boundary</span><span class="star-menu-idx">04</span></a>
+        <a href="#sec-5" class="star-menu-link" data-star-link><span>Compute Economics</span><span class="star-menu-idx">05</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="frame-section paper-head">
+      <div class="wrap">
+        <a href="../" class="paper-back">&larr; Research index</a>
+        <h1 class="paper-title">The Partial-Formalization Phase Boundary: Exact Compute-Allocation Thresholds Between Incomplete Formal Specifications and Correlated Judge Panels</h1>
+        <div class="paper-meta-bar">
+          <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-R-004</p></div>
+          <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Formal Systems &amp; Reliability</p></div>
+          <div><p class="paper-meta-k">Published</p><p class="paper-meta-v mono">2026-12-21</p></div>
+          <div><p class="paper-meta-k">Scope</p><p class="paper-meta-v">Analytical Derivation &middot; Public</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-section paper-body-section">
+      <div class="wrap">
+        <div class="grid-12">
+          <aside class="span-4 col-left paper-rail">
+            <div class="paper-rail-inner">
+              <p class="tag">Contents</p>
+              <ol class="toc-list">
+                <li><a href="#sec-1">1. Hybrid Mixed-Oracle Model</a></li>
+                <li><a href="#sec-2">2. Correlation &amp; Kish&rsquo;s <em>M</em><sub>eff</sub> Limit</a></li>
+                <li><a href="#sec-3">3. Single-Veto Panel Collapse</a></li>
+                <li><a href="#sec-4">4. Partial-Formalization Boundary</a></li>
+                <li><a href="#sec-5">5. Amortized Compute Economics</a></li>
+                <li><a href="#sec-6">6. Scope &amp; Design Laws</a></li>
+                <li><a href="#sec-refs">References</a></li>
+              </ol>
+            </div>
+          </aside>
+
+          <article class="span-8 col-right paper-prose">
+            <div class="paper-abstract-box">
+              <span class="tag">Abstract</span>
+              <p>
+                Recent theoretical and empirical studies of multi-step LLM verification occupy two extremes: diagnosing correlated error collapse inside stochastic LLM-as-a-judge panels [1, 2, 7] or proposing end-to-end compilation of natural-language intent into complete formal specifications [5, 6]. Real-world software and hardware engineering operates almost exclusively in the <strong>hybrid interior</strong>, where sound deterministic checks (type systems, static analyzers, SMT solvers, theorem provers, or conservation-law invariants) cover only a partial fraction &phi; &isin; (0, 1) of defect modes while the remaining 1 &minus; &phi; semantic space relies on a panel of <em>M</em> &ge; 1 correlated stochastic reviewers. This paper establishes exact closed-form phase boundaries governing that hybrid interior across two canonical correlation models: a hard common-mode blind-spot mixture (exact bijection (<em>e</em><sub>1</sub>, &rho;) &harr; (&gamma;, &varepsilon;<sub>0</sub>)) and a continuous Beta-Binomial latent difficulty model [7]. We prove four results: (1) substituting Kish&rsquo;s variance-based effective panel size <em>M</em><sub>eff</sub> [3] as an escape-rate exponent <em>e</em><sub>1</sub><sup><em>M</em><sub>eff</sub></sup> systematically understates asymptotic tail escape risk by up to two orders of magnitude; (2) under single-veto aggregation with any non-zero false-rejection rate &alpha;<sub><em>J</em></sub> &gt; 0, even infinite-retry pipeline reliability is <strong>strictly non-monotonic in panel size <em>M</em></strong>, peaking at a finite optimum <em>M</em><sup>*</sup> and collapsing to 0 as <em>M</em> &rarr; &infin; in both correlation models; (3) under majority voting, continuous latent correlation imposes a permanent Condorcet escape floor P(<em>U</em> &gt; 1/2) = <em>I</em><sub>1/2</sub>(<em>b</em>, <em>a</em>) &gt; 0 even without a point-mass blind spot; and (4) an exact <strong>Partial-Formalization Phase Boundary</strong> &phi;<sub>&infin;</sub><sup>*</sup> = 1 &minus; (1 &minus; &alpha;<sub><em>J</em></sub>)(<em>e</em><sub>&infin;</sub> / <em>e</em><sub>1</sub>) and feasibility surface &phi;<sub>feas</sub>(<em>n</em>, <em>R</em><sub>target</sub>) specify precisely when formalizing a small defect slice with a single reviewer strictly dominates an infinite panel of correlated judges for every pipeline horizon <em>n</em> &ge; 1.
+              </p>
+            </div>
+
+            <h2 id="sec-1">1. The Hybrid Mixed-Oracle Verification Model</h2>
+            <p>
+              Consider an <em>n</em>-step autonomous or human-in-the-loop engineering pipeline extending the absorbing-state Markov framework of <code>LST-R-001</code> and the blind verification standard of <code>LST-R-002</code>. On each step attempt, the generator emits a valid candidate with stationary probability <em>p</em> &isin; (0, 1) and an invalid candidate containing a defect with probability <em>q</em> = 1 &minus; <em>p</em>.
+            </p>
+            <p>
+              Partition the invalid-candidate defect space &#x1D49F; into two disjoint classes parameterized by <strong>formal specification coverage</strong> &phi; &isin; [0, 1]:
+            </p>
+            <ol>
+              <li><strong>Formally covered defect class &#x1D49F;<sub><em>F</em></sub> (measure &phi;):</strong> Structural, syntactic, algebraic, cryptographic, or invariant violations checked by a <strong>sound deterministic formal gate</strong> <em>G<sub>F</sub></em> with zero escape rate (<em>e<sub>F</sub></em> = 0, detection rate <em>d<sub>F</sub></em> = 1) and conservative false-rejection rate &alpha;<sub><em>F</em></sub> &isin; [0, 1) on valid candidates (&alpha;<sub><em>F</em></sub> = 0 for a sound and complete decision procedure).</li>
+              <li><strong>Uncovered semantic defect class &#x1D49F;<sub><em>U</em></sub> (measure 1 &minus; &phi;):</strong> Residual defects outside the formal specification, evaluated by a <strong>panel of <em>M</em> &ge; 1 exchangeable stochastic reviewers</strong> (cross-model LLM judges or independent observers [4]) with individual marginal escape rate <em>e</em><sub>1</sub> &isin; (0, 1), individual false-rejection rate &alpha;<sub><em>J</em></sub> &isin; [0, 1), and pairwise miss correlation &rho; &isin; [0, 1).</li>
+            </ol>
+            <p>
+              Because <em>G<sub>F</sub></em> catches every defect in &#x1D49F;<sub><em>F</em></sub> deterministically (<em>e<sub>F</sub></em> = 0), an invalid candidate escapes the hybrid gate (<em>G<sub>F</sub></em>, <em>G<sub>U</sub></em><sup>(<em>M</em>)</sup>) if and only if its defect falls in &#x1D49F;<sub><em>U</em></sub> <strong>and</strong> escapes the <em>M</em>-judge panel:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math"><var>e</var><sub>hyb</sub>(&phi;, <var>M</var>) = (1 &minus; &phi;)&thinsp;<var>e</var><sub>panel</sub>(<var>M</var>), &nbsp;&nbsp; 1 &minus; &alpha;<sub>tot</sub>(&phi;, <var>M</var>) = (1 &minus; &alpha;<sub><var>F</var></sub>)(1 &minus; &alpha;<sub>panel</sub>(<var>M</var>))</span>
+              <span class="eq-num">(1)</span>
+            </div>
+            <p>
+              From <code>LST-R-001</code> Theorem 1 (and absorbing-Markov convergence analyses of LLM-verifier pipelines [5]), under conditionally independent retries and non-self-healing escapes, the exact asymptotic clean-completion ceiling as retry budget <em>k</em> &rarr; &infin; is:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math"><var>P</var><sub>step</sub><sup>*</sup>(&phi;, <var>M</var>) = 1 / (1 + &Lambda;(&phi;, <var>M</var>)), &nbsp;&nbsp; &Lambda;(&phi;, <var>M</var>) &equiv; [(1 &minus; <var>p</var>)(1 &minus; &phi;)<var>e</var><sub>panel</sub>(<var>M</var>)] / [<var>p</var>(1 &minus; &alpha;<sub><var>F</var></sub>)(1 &minus; &alpha;<sub>panel</sub>(<var>M</var>))], &nbsp;&nbsp; <var>P</var><sub>pipeline</sub><sup>*</sup> = (<var>P</var><sub>step</sub><sup>*</sup>)<sup><var>n</var></sup></span>
+              <span class="eq-num">(2)</span>
+            </div>
+            <p>
+              Because <em>P</em><sub>pipeline</sub><sup>*</sup>(&phi;, <em>M</em>; <em>n</em>) is strictly decreasing in the single dimensionless escape-to-acceptance odds ratio &Lambda;(&phi;, <em>M</em>), <strong>any verification architecture with smaller &Lambda; strictly dominates a competing architecture simultaneously for every pipeline length <em>n</em> &ge; 1</strong> in the retry-saturated limit.
+            </p>
+
+            <h2 id="sec-2">2. Two Exact Correlation Models &amp; Why Kish&rsquo;s <em>M</em><sub>eff</sub> Fails Tail Escape Rates</h2>
+            <p>
+              Following Littlewood and Miller&rsquo;s conceptual model of coincident failures in multiversion software [1, 2], stochastic judges sharing pretraining corpora or architectural priors exhibit positive miss correlation &rho; &gt; 0 on &#x1D49F;<sub><em>U</em></sub>. To ensure our phase boundaries do not hinge on one statistical ansatz, we analyze two canonical exchangeable models parameterized directly by observable (<em>e</em><sub>1</sub>, &rho;).
+            </p>
+
+            <h3>2.1 Model 1: Hard Common-Mode Blind-Spot Mixture (Exact Bijection)</h3>
+            <p>
+              Suppose a fraction &gamma; &isin; [0, 1] of uncovered defects in &#x1D49F;<sub><em>U</em></sub> lie in a <strong>shared common-mode blind spot</strong> (missed with probability 1 by all <em>M</em> judges), while the remaining 1 &minus; &gamma; are idiosyncratic defects missed independently by each judge with probability &varepsilon;<sub>0</sub> &isin; (0, 1).
+            </p>
+            <div class="theorem-box">
+              <span class="tag">Theorem 1 &middot; Exact Parameter Bijection</span>
+              <p>
+                For any marginal miss rate <em>e</em><sub>1</sub> &isin; (0, 1) and pairwise Pearson miss correlation &rho; &isin; [0, 1), Model 1 admits a unique exact inversion:
+              </p>
+              <div class="eq-block">
+                <span class="eq-math">&gamma; = (&rho;&thinsp;<var>e</var><sub>1</sub>) / [1 &minus; (1 &minus; &rho;)<var>e</var><sub>1</sub>], &nbsp;&nbsp; &varepsilon;<sub>0</sub> = (1 &minus; &rho;)&thinsp;<var>e</var><sub>1</sub></span>
+                <span class="eq-num">(3)</span>
+              </div>
+              <p>
+                <em>Proof:</em> Let <em>I<sub>j</sub></em> &isin; {0, 1} indicate that judge <em>j</em> misses an uncovered defect. Then E[<em>I<sub>j</sub></em>] = &gamma; + (1 &minus; &gamma;)&varepsilon;<sub>0</sub> = <em>e</em><sub>1</sub>, giving 1 &minus; <em>e</em><sub>1</sub> = (1 &minus; &gamma;)(1 &minus; &varepsilon;<sub>0</sub>). For <em>j</em> &ne; <em>l</em>, E[<em>I<sub>j</sub>I<sub>l</sub></em>] = &gamma; + (1 &minus; &gamma;)&varepsilon;<sub>0</sub><sup>2</sup>, so Cov(<em>I<sub>j</sub></em>, <em>I<sub>l</sub></em>) = &gamma;(1 &minus; &gamma;)(1 &minus; &varepsilon;<sub>0</sub>)<sup>2</sup>. Dividing by <em>e</em><sub>1</sub>(1 &minus; <em>e</em><sub>1</sub>) yields &rho; = &gamma;(1 &minus; <em>e</em><sub>1</sub>) / [<em>e</em><sub>1</sub>(1 &minus; &gamma;)]; solving for &gamma; and substituting into &varepsilon;<sub>0</sub> = (<em>e</em><sub>1</sub> &minus; &gamma;) / (1 &minus; &gamma;) produces Equation (3) identically.
+              </p>
+            </div>
+            <p>
+              Under Model 1, the exact panel escape rates for <strong>single-veto</strong> (reject if &ge; 1 judge flags) and <strong>odd majority voting</strong> (<em>M</em> = 2<em>m</em> + 1, reject if &ge; <em>m</em> + 1 judges flag) are:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math"><var>e</var><sub>veto</sub><sup>(1)</sup>(<var>M</var>) = &gamma; + (1 &minus; &gamma;)&varepsilon;<sub>0</sub><sup><var>M</var></sup>, &nbsp;&nbsp; <var>e</var><sub>maj</sub><sup>(1)</sup>(<var>M</var>) = &gamma; + (1 &minus; &gamma;)&sum;<sub><var>j</var>=<var>m</var>+1</sub><sup><var>M</var></sup> C(<var>M</var>, <var>j</var>)&thinsp;&varepsilon;<sub>0</sub><sup><var>j</var></sup>(1 &minus; &varepsilon;<sub>0</sub>)<sup><var>M</var>&minus;<var>j</var></sup></span>
+              <span class="eq-num">(4)</span>
+            </div>
+
+            <h3>2.2 Model 2: Continuous Beta-Binomial Latent Difficulty (Zero Point-Mass Blind Spot)</h3>
+            <p>
+              Extending Han&rsquo;s correlated verifier cascade formulation [7], suppose every uncovered defect draws a continuous latent miss probability <em>U</em> ~ Beta(<em>a</em>, <em>b</em>) with mean E[<em>U</em>] = <em>e</em><sub>1</sub>, intra-class correlation &rho; = 1 / (&kappa; + 1), concentration &kappa; = (1 &minus; &rho;) / &rho;, <em>a</em> = <em>e</em><sub>1</sub>&kappa;, and <em>b</em> = (1 &minus; <em>e</em><sub>1</sub>)&kappa;, with judges missing conditionally independently given <em>U</em>. Then:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math"><var>e</var><sub>veto</sub><sup>(2)</sup>(<var>M</var>) = E[<var>U</var><sup><var>M</var></sup>] = &prod;<sub><var>j</var>=0</sub><sup><var>M</var>&minus;1</sup> (<var>e</var><sub>1</sub>&kappa; + <var>j</var>) / (&kappa; + <var>j</var>) = <var>O</var>(<var>M</var><sup>&minus;(1&minus;<var>e</var><sub>1</sub>)&kappa;</sup>)</span>
+              <span class="eq-num">(5)</span>
+            </div>
+            <p>
+              As <em>M</em> &rarr; &infin;, single-veto escape decays only <strong>polynomially</strong> rather than exponentially [7], whereas by the Law of Large Numbers, <strong>majority voting hits a permanent, strictly positive Condorcet escape floor</strong> equal to the upper tail mass above 1/2:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math">lim<sub><var>M</var>&rarr;&infin;</sub> <var>e</var><sub>maj</sub><sup>(2)</sup>(<var>M</var>) = P(<var>U</var> &gt; 1/2) = <var>I</var><sub>1/2</sub>(<var>b</var>, <var>a</var>) &gt; 0</span>
+              <span class="eq-num">(6)</span>
+            </div>
+            <p>
+              where <em>I<sub>x</sub></em>(&middot;, &middot;) is the regularized incomplete beta function. Likewise, under Model 1, if hard idiosyncratic bugs satisfy &varepsilon;<sub>0</sub> &gt; 1/2, Condorcet&rsquo;s Jury Theorem reverses and <em>e</em><sub>maj</sub><sup>(1)</sup>(<em>M</em>) &rarr; 1 as <em>M</em> &rarr; &infin; (e.g., at <em>e</em><sub>1</sub> = 0.70, &rho; = 0.20 &rArr; &varepsilon;<sub>0</sub> = 0.56, majority escape worsens from 70.00% at <em>M</em> = 1 to 73.51% at <em>M</em> = 5 and 78.34% at <em>M</em> = 15).
+            </p>
+
+            <h3>2.3 Why Kish&rsquo;s Effective Sample Size <em>M</em><sub>eff</sub> Mispredicts Tail Escape Rates</h3>
+            <p>
+              In panel diagnostics, Kish&rsquo;s design effect deff = 1 + (<em>M</em> &minus; 1)&rho; yields effective sample size <em>M</em><sub>eff</sub>(<em>M</em>) = <em>M</em> / [1 + (<em>M</em> &minus; 1)&rho;] &rarr; 1/&rho; [3]. While <em>M</em><sub>eff</sub> is exact for the variance of an unweighted <strong>sample mean</strong>, substituting <em>M</em><sub>eff</sub> as a cascade exponent <em>e</em><sub>Kish</sub> = <em>e</em><sub>1</sub><sup><em>M</em><sub>eff</sub></sup> severely underestimates joint tail escapes:
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Correlation &rho; (<em>e</em><sub>1</sub> = 0.20, &alpha;<sub><em>J</em></sub> = 0.05)</th>
+                    <th>Exact Floor &gamma;</th>
+                    <th>&varepsilon;<sub>0</sub></th>
+                    <th><em>e</em><sub>veto</sub><sup>(1)</sup>(9)</th>
+                    <th><em>e</em><sub>maj</sub><sup>(1)</sup>(9)</th>
+                    <th>Naive <em>e</em><sub>1</sub><sup>1/&rho;</sup></th>
+                    <th>Ratio &gamma; / <em>e</em><sub>1</sub><sup>1/&rho;</sup></th>
+                    <th>Dominance &phi;<sub>&infin;</sub><sup>*</sup></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>0.00 (independent)</td><td>0.00%</td><td>20.00%</td><td>0.00%</td><td>1.96%</td><td>0.00%</td><td>&mdash;</td><td>100.00%</td></tr>
+                  <tr><td>0.20</td><td><strong>4.76%</strong></td><td>16.00%</td><td>4.76%</td><td>5.47%</td><td>0.03%</td><td><strong>148.8&times;</strong></td><td><strong>77.38%</strong></td></tr>
+                  <tr><td>0.50</td><td><strong>11.11%</strong></td><td>10.00%</td><td>11.11%</td><td>11.19%</td><td>4.00%</td><td><strong>2.78&times;</strong></td><td><strong>47.22%</strong></td></tr>
+                  <tr><td>0.70</td><td><strong>14.89%</strong></td><td>6.00%</td><td>14.89%</td><td>14.90%</td><td>10.03%</td><td><strong>1.48&times;</strong></td><td><strong>29.26%</strong></td></tr>
+                  <tr><td>0.90</td><td><strong>18.37%</strong></td><td>2.00%</td><td>18.37%</td><td>18.37%</td><td>16.73%</td><td><strong>1.10&times;</strong></td><td><strong>12.76%</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              At (<em>e</em><sub>1</sub> = 0.20, &rho; = 0.20), Kish&rsquo;s <em>e</em><sub>1</sub><sup>1/&rho;</sup> = 0.20<sup>5</sup> = 0.03% understates the true common-mode escape floor (&gamma; = 4.76%) by <strong>148.8&times;</strong>. At &rho; = 0.50, Kish predicts 4.00% while Model 1 floors at 11.11% (2.78&times; higher) and Beta-Binomial Model 2 majority voting (Beta(0.2, 0.8)) floors at <em>I</em><sub>1/2</sub>(0.8, 0.2) = <strong>16.90%</strong> (4.22&times; higher).
+            </p>
+
+            <h2 id="sec-3">3. Theorem 2: Non-Monotonic Panel Collapse Under Single-Veto</h2>
+            <p>
+              Switching from majority voting to <strong>single-veto</strong> aggregation (rejecting whenever <em>any</em> judge flags a candidate) minimizes escapes at fixed <em>M</em>, but compounds false rejections on valid candidates: under independent valid-candidate false rejection &alpha;<sub><em>J</em></sub> &isin; (0, 1), clean acceptance decays exponentially as 1 &minus; &alpha;<sub>veto</sub>(<em>M</em>) = (1 &minus; &alpha;<sub><em>J</em></sub>)<sup><em>M</em></sup>.
+            </p>
+            <div class="theorem-box">
+              <span class="tag">Theorem 2 &middot; Single-Veto Non-Monotonic Panel Collapse</span>
+              <p>
+                Under single-veto aggregation with independent valid-candidate false rejection &alpha;<sub><em>J</em></sub> &isin; (0, 1) and any positive defect correlation (&gamma; &gt; 0 in Model 1, or &rho; &gt; 0 in Beta-Binomial Model 2):
+              </p>
+              <ol>
+                <li>Even at infinite retries (<em>k</em> &rarr; &infin;), clean pipeline completion collapses to zero: lim<sub><em>M</em>&rarr;&infin;</sub> <em>P</em><sub>pipeline</sub><sup>*</sup>(&phi;, <em>M</em>; <em>n</em>) = 0 for all &phi; &isin; [0, 1) and <em>n</em> &ge; 1.</li>
+                <li>Under Model 1, whenever &alpha;<sub><em>J</em></sub> &lt; 1 &minus; &varepsilon;<sub>0</sub>, <em>P</em><sub>pipeline</sub><sup>*</sup>(&phi;, <em>M</em>; <em>n</em>) attains a unique global maximum at a finite panel size <em>M</em><sup>*</sup> &isin; {&lfloor;<em>M</em><sub>cont</sub><sup>*</sup>&rfloor;, &lceil;<em>M</em><sub>cont</sub><sup>*</sup>&rceil;} given in closed form by:</li>
+              </ol>
+              <div class="eq-block">
+                <span class="eq-math"><var>M</var><sub>cont</sub><sup>*</sup> = ln[(&gamma; / (1 &minus; &gamma;)) &middot; (<var>r</var><sub>ln</sub> / (1 &minus; <var>r</var><sub>ln</sub>))] / ln(&varepsilon;<sub>0</sub>), &nbsp;&nbsp; <var>r</var><sub>ln</sub> &equiv; ln(1 &minus; &alpha;<sub><var>J</var></sub>) / ln(&varepsilon;<sub>0</sub>) &isin; (0, 1)</span>
+                <span class="eq-num">(7)</span>
+              </div>
+              <p>
+                <em>Proof:</em> Maximizing <em>P</em><sub>pipeline</sub><sup>*</sup> minimizes &Lambda;(<em>M</em>) &prop; <em>e</em><sub>veto</sub>(<em>M</em>) / (1 &minus; &alpha;<sub><em>J</em></sub>)<sup><em>M</em></sup>. In Model 1, <em>e</em><sub>veto</sub><sup>(1)</sup>(<em>M</em>) &rarr; &gamma; &gt; 0 while (1 &minus; &alpha;<sub><em>J</em></sub>)<sup><em>M</em></sup> &rarr; 0 exponentially; in Model 2, <em>e</em><sub>veto</sub><sup>(2)</sup>(<em>M</em>) = &Theta;(<em>M</em><sup>&minus;<em>b</em></sup>) decays only polynomially while (1 &minus; &alpha;<sub><em>J</em></sub>)<sup><em>M</em></sup> decays exponentially, so &Lambda;(<em>M</em>) &rarr; +&infin; and <em>P</em><sub>pipeline</sub><sup>*</sup> &rarr; 0 in both models. Setting <em>d</em> ln &Lambda;(<em>M</em>) / <em>dM</em> = 0 in Model 1 gives [(1 &minus; &gamma;)&varepsilon;<sub>0</sub><sup><em>M</em></sup>] / [&gamma; + (1 &minus; &gamma;)&varepsilon;<sub>0</sub><sup><em>M</em></sup>] = <em>r</em><sub>ln</sub>, whose unique solution is Equation (7) with strictly positive second derivative everywhere.
+              </p>
+            </div>
+            <p>
+              Evaluating Model 1 at <em>e</em><sub>1</sub> = 0.20, &rho; = 0.50 (&gamma; = 1/9, &varepsilon;<sub>0</sub> = 0.10), &alpha;<sub><em>J</em></sub> = 0.05, <em>p</em> = 0.95, <em>n</em> = 20, &phi; = 0 gives <em>r</em><sub>ln</sub> = 0.022276 and <em>M</em><sub>cont</sub><sup>*</sup> = <strong>2.5455</strong> (exact discrete optimum <strong><em>M</em><sup>*</sup> = 3</strong>):
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Panel Size <em>M</em> (Single-Veto, Model 1)</th>
+                    <th>Escape <em>e</em><sub>veto</sub><sup>(1)</sup>(<em>M</em>)</th>
+                    <th>False Reject &alpha;<sub>veto</sub>(<em>M</em>)</th>
+                    <th>Infinite-Retry <em>P</em><sub>pipeline</sub><sup>*</sup>(20)</th>
+                    <th>Attempts E[<em>T</em>]<sub>&infin;</sub></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><em>M</em> = 1</td><td>20.000%</td><td>5.00%</td><td>80.22%</td><td>1.096</td></tr>
+                  <tr><td><em>M</em> = 2</td><td>12.000%</td><td>9.75%</td><td>86.98%</td><td>1.158</td></tr>
+                  <tr><td><strong><em>M</em><sup>*</sup> = 3 (optimum)</strong></td><td><strong>11.200%</strong></td><td><strong>14.26%</strong></td><td><strong>87.19%</strong></td><td><strong>1.219</strong></td></tr>
+                  <tr><td><em>M</em> = 5</td><td>11.112%</td><td>22.62%</td><td>86.02%</td><td>1.350</td></tr>
+                  <tr><td><em>M</em> = 10</td><td>11.111%</td><td>40.13%</td><td>82.33%</td><td>1.741</td></tr>
+                  <tr><td><em>M</em> = 20</td><td>11.111%</td><td>64.15%</td><td>72.35%</td><td>2.889</td></tr>
+                  <tr><td><em>M</em> = 50</td><td>11.111%</td><td>92.31%</td><td><strong>23.11%</strong></td><td><strong>12.714</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Adding a fourth or fifth judge actively <em>reduces</em> reliability while multiplying compute cost; by <em>M</em> = 50, infinite-retry gated reliability (23.11%) falls <strong>below open-loop unverified execution</strong> (0.95<sup>20</sup> = 35.85%). The same non-monotonic collapse occurs under Beta-Binomial Model 2 (Beta(0.2, 0.8), &alpha;<sub><em>J</em></sub> = 0.05):
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Panel Size <em>M</em> (Beta-Binomial, &rho; = 0.50)</th>
+                    <th>Single-Veto <em>e</em><sub>veto</sub><sup>(2)</sup></th>
+                    <th>Single-Veto <em>P</em><sup>*</sup>(20)</th>
+                    <th>Majority <em>e</em><sub>maj</sub><sup>(2)</sup></th>
+                    <th>Majority <em>P</em><sup>*</sup>(20)</th>
+                    <th>Naive Kish <em>e</em><sub>1</sub><sup><em>M</em><sub>eff</sub></sup></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><em>M</em> = 1</td><td>20.00%</td><td>80.22%</td><td>20.00%</td><td>80.22%</td><td>20.00%</td></tr>
+                  <tr><td><em>M</em> = 3</td><td>8.80%</td><td>89.79%</td><td>18.40%</td><td>82.35%</td><td>8.94%</td></tr>
+                  <tr><td><em>M</em> = 5</td><td>5.91%</td><td>92.29%</td><td>17.88%</td><td>82.90%</td><td>6.84%</td></tr>
+                  <tr><td><em>M</em> = 9</td><td>3.72%</td><td>93.98%</td><td>17.48%</td><td>83.26%</td><td>5.52%</td></tr>
+                  <tr><td><strong><em>M</em> = 15 (veto peak)</strong></td><td><strong>2.48%</strong></td><td><strong>94.52%</strong></td><td>17.26%</td><td>83.46%</td><td>4.89%</td></tr>
+                  <tr><td><em>M</em> = 21</td><td>1.90%</td><td>94.31%</td><td>17.16%</td><td>83.54%</td><td>4.63%</td></tr>
+                  <tr><td><em>M</em> = 51</td><td>0.94%</td><td><strong>87.43%</strong> (collapsing)</td><td>17.01%</td><td>83.67%</td><td>4.26%</td></tr>
+                  <tr><td><em>M</em> &rarr; &infin;</td><td>0% (polynomial)</td><td><strong>0.00%</strong></td><td><strong>16.90%</strong></td><td><strong>83.77%</strong></td><td>4.00%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <em>Boundary caveat on false-rejection correlation:</em> Theorem 2 assumes independent false rejections on valid inputs. If valid-candidate false rejections are themselves positively correlated with a common-mode acceptance floor P(all pass | valid) &rarr; <em>c</em><sub>&alpha;</sub> &gt; 0, single-veto saturates at &Lambda;(&infin;) &prop; &gamma; / <em>c</em><sub>&alpha;</sub> rather than collapsing to 0 — still permanently trapped below unity whenever &gamma; &gt; 0.
+            </p>
+
+            <h2 id="sec-4">4. Theorem 3: The Partial-Formalization Phase Boundary &amp; Feasibility Surface</h2>
+            <p>
+              Every stochastic aggregation rule thus faces a structural vise: single-veto collapses under &alpha;<sub><em>J</em></sub> &gt; 0, while majority voting hits a permanent non-zero escape floor <em>e</em><sub>&infin;</sub> (&gamma; in Model 1; <em>I</em><sub>1/2</sub>(<em>b</em>, <em>a</em>) in Model 2). Partial formalization (&phi; &gt; 0) breaks this ceiling directly because <em>G<sub>F</sub></em> annihilates defects on &#x1D49F;<sub><em>F</em></sub> without multiplying judge false rejections [6].
+            </p>
+            <div class="theorem-box">
+              <span class="tag">Theorem 3 &middot; Partial-Formalization Phase Boundary &amp; Feasibility Surface</span>
+              <ol>
+                <li>
+                  <strong>Infinite-Panel Dominance Boundary:</strong> A hybrid gate combining a sound, complete formal check of coverage &phi; &isin; (0, 1) (&alpha;<sub><em>F</em></sub> = 0) with a single stochastic judge (<em>M</em><sub>0</sub> = 1, escape <em>e</em><sub>1</sub>, false rejection &alpha;<sub><em>J</em></sub>) strictly dominates an infinite majority-vote panel (<em>M</em> &rarr; &infin;, asymptotic escape <em>e</em><sub>&infin;</sub> &gt; 0, &alpha;<sub>maj</sub>(&infin;) = 0) simultaneously for every pipeline length <em>n</em> &ge; 1 if and only if:
+                  <div class="eq-block">
+                    <span class="eq-math">&phi; &gt; &phi;<sub>&infin;</sub><sup>*</sup> &equiv; 1 &minus; (1 &minus; &alpha;<sub><var>J</var></sub>)(<var>e</var><sub>&infin;</sub> / <var>e</var><sub>1</sub>)</span>
+                    <span class="eq-num">(8)</span>
+                  </div>
+                  Under Model 1 (<em>e</em><sub>&infin;</sub> = &gamma;), this reduces to &phi;<sub>&infin;</sub><sup>*</sup> = 1 &minus; [(1 &minus; &alpha;<sub><em>J</em></sub>)&rho;] / [1 &minus; (1 &minus; &rho;)<em>e</em><sub>1</sub>]. Under Beta-Binomial Model 2 (<em>e</em><sub>1</sub> = 0.20, &rho; = 0.50, &alpha;<sub><em>J</em></sub> = 0.05), &phi;<sub>&infin;</sub><sup>*</sup> = <strong>19.73%</strong>: formalizing less than one-fifth of the defect space with a single reviewer beats infinite correlated judges.
+                </li>
+                <li>
+                  <strong>Exact Minimum Formalization Feasibility Surface:</strong> Achieving target end-to-end clean reliability <em>R</em><sub>target</sub> &isin; (0, 1) across <em>n</em> steps with residual panel escape <em>e</em><sub>panel</sub> and total false rejection &alpha;<sub>tot</sub> is mathematically infeasible unless formal coverage satisfies:
+                  <div class="eq-block">
+                    <span class="eq-math">&phi; &ge; &phi;<sub>feas</sub>(<var>n</var>, <var>R</var><sub>target</sub>) &equiv; max(&thinsp;0,&nbsp; 1 &minus; [<var>p</var>(1 &minus; &alpha;<sub>tot</sub>) / ((1 &minus; <var>p</var>)<var>e</var><sub>panel</sub>)](<var>R</var><sub>target</sub><sup>&minus;1/<var>n</var></sup> &minus; 1)&thinsp;)</span>
+                    <span class="eq-num">(9)</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <p>
+              Evaluating Equation (9) at <em>p</em> = 0.95, <em>e</em><sub>1</sub> = 0.20, &rho; = 0.50 (&gamma; = 1/9), &alpha;<sub><em>F</em></sub> = 0, &alpha;<sub><em>J</em></sub> = 0.05:
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Horizon <em>n</em> &amp; Target <em>R</em><sub>target</sub></th>
+                    <th>Pure Infinite Panel (&phi; = 0, <em>M</em> = &infin;)</th>
+                    <th>Min Coverage &phi;<sub>feas</sub> (<em>M</em> = 1)</th>
+                    <th>Min Coverage &phi;<sub>feas</sub> (<em>M</em> = &infin; maj.)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><em>n</em> = 10, <em>R</em> = 99.0%</td><td>94.34% (infeasible)</td><td><strong>90.93%</strong></td><td><strong>82.81%</strong></td></tr>
+                  <tr><td><em>n</em> = 20, <em>R</em> = 95.0%</td><td>88.99% (infeasible)</td><td><strong>76.82%</strong></td><td><strong>56.09%</strong></td></tr>
+                  <tr><td><em>n</em> = 20, <em>R</em> = 99.0%</td><td>88.99% (infeasible)</td><td><strong>95.46%</strong></td><td><strong>91.40%</strong></td></tr>
+                  <tr><td><em>n</em> = 50, <em>R</em> = 99.0%</td><td>74.71% (infeasible)</td><td><strong>98.19%</strong></td><td><strong>96.56%</strong></td></tr>
+                  <tr><td><em>n</em> = 100, <em>R</em> = 99.0%</td><td>55.82% (infeasible)</td><td><strong>99.09%</strong></td><td><strong>98.28%</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              At <em>n</em> = 20 and 99.0% target reliability, scaling stochastic judges from <em>M</em> = 1 to <em>M</em> = &infin; reduces required formal coverage by only 4.06 percentage points (95.46% to 91.40%), while pure judge panels (&phi; = 0) remain permanently capped at 88.99%.
+            </p>
+
+            <h2 id="sec-5">5. Theorem 4: Marginal Reliability Elasticity &amp; Amortized Break-Even Volume</h2>
+            <p>
+              From Equation (2), the exact marginal log-reliability gain with respect to formal coverage &phi; is:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math">&part; ln <var>P</var><sub>pipeline</sub><sup>*</sup> / &part;&phi; = [<var>n</var> / (1 &minus; &phi;)] &middot; [&Lambda;(&phi;, <var>M</var>) / (1 + &Lambda;(&phi;, <var>M</var>))] &gt; 0</span>
+              <span class="eq-num">(10)</span>
+            </div>
+            <p>
+              Two structural asymmetries separate formalization from judge replication:
+            </p>
+            <ol>
+              <li><strong>Diverging vs. vanishing returns:</strong> Adding stochastic judges yields exponentially decaying marginal reduction in <em>e</em><sub>veto</sub><sup>(1)</sup>(<em>M</em>) (bounded by &gamma; and turning negative above <em>M</em><sup>*</sup> under single-veto), whereas formalization compresses (1 &minus; &phi;)&gamma; linearly all the way to 0 with elasticity scaling as <em>O</em>(<em>n</em> / (1 &minus; &phi;)).</li>
+              <li>
+                <strong>One-time engineering cost vs. recurring inference tax:</strong> Suppose authoring formal invariants covering &Delta;&phi; costs one-time engineering effort <em>C</em><sub>spec</sub>(&Delta;&phi;) with per-attempt mechanical check cost <em>c<sub>F</sub></em> &ll; <em>c<sub>J</sub></em>, whereas expanding a panel by &Delta;<em>M</em> judges adds recurring inference cost &Delta;<em>M</em> &middot; <em>c<sub>J</sub></em> on every attempt across <em>V</em> production runs. Whenever the hybrid gate matches or exceeds the expanded panel&rsquo;s reliability (&Lambda;<sub>hyb</sub> &le; &Lambda;<sub>panel</sub>), formalization achieves lower cumulative cost for all deployment volumes above:
+                <div class="eq-block">
+                  <span class="eq-math"><var>V</var><sup>*</sup> = <var>C</var><sub>spec</sub>(&Delta;&phi;) / { <var>n</var> [ E[<var>T</var><sub>panel</sub>](<var>c</var><sub>gen</sub> + (<var>M</var><sub>0</sub> + &Delta;<var>M</var>)<var>c<sub>J</sub></var>) &minus; E[<var>T</var><sub>hyb</sub>](<var>c</var><sub>gen</sub> + <var>M</var><sub>0</sub><var>c<sub>J</sub></var> + <var>c<sub>F</sub></var>) ] }</span>
+                  <span class="eq-num">(11)</span>
+                </div>
+                Whenever single-veto judge expansion inflates false-rejection retries (E[<em>T</em><sub>panel</sub>] &gt; E[<em>T</em><sub>hyb</sub>]), the denominator captures avoided generator recomputation (E[<em>T</em><sub>panel</sub>] &minus; E[<em>T</em><sub>hyb</sub>])<em>c</em><sub>gen</sub> alongside saved judge calls, sharply shortening <em>V</em><sup>*</sup>.
+              </li>
+            </ol>
+
+            <h2 id="sec-6">6. Explicit Scope Boundaries &amp; Architectural Design Laws</h2>
+            <ol>
+              <li><strong>Formal soundness (<em>e<sub>F</sub></em> = 0) applies strictly to the checked property:</strong> If a formal specification misstates physical or business intent (specification-level common-mode error), <em>G<sub>F</sub></em> faithfully enforces the wrong invariant; external domain qualification (<code>HOST_QUALIFIED</code> in <code>LST-R-002</code>) remains mandatory.</li>
+              <li><strong>Stationary retries and non-self-healing escapes:</strong> Equation (2) evaluates the <em>k</em> &rarr; &infin; absorbing ceiling under conditionally independent retries; finite retry budgets <em>k</em> multiply per-step acceptance by (1 &minus; <em>r<sup>k</sup></em>) per <code>LST-R-001</code>, and intra-step capability walls bound clean completion at 1 &minus; &pi;<sub>wall</sub>.</li>
+              <li><strong>Probability-weighted formal coverage:</strong> Factorizing <em>e</em><sub>hyb</sub> = (1 &minus; &phi;)<em>e</em><sub>panel</sub> defines &phi; as probability mass over invalid candidates weighted by defect occurrence, not unweighted line-of-code count. Prioritizing high-correlation blind-spot defects (targeting &gamma; first) outperforms uniform &phi;.</li>
+              <li><strong>No fabricated empirical constants:</strong> All tables in Sections 2&ndash;4 are exact analytical evaluations of parameterized closed-form equations; engineering teams should measure (<em>e</em><sub>1</sub>, &rho;, &alpha;<sub><em>J</em></sub>) on a blinded calibration suite [2, 4] before sizing <em>M</em><sup>*</sup> or &phi;<sub>feas</sub>.</li>
+            </ol>
+
+            <h3>Architectural Design Laws</h3>
+            <ol>
+              <li><strong>Never substitute Kish&rsquo;s <em>M</em><sub>eff</sub> as a cascade escape exponent.</strong> Extract the tail floor (&gamma; or <em>I</em><sub>1/2</sub>(<em>b</em>, <em>a</em>)) directly.</li>
+              <li><strong>Cap single-veto judge panels at <em>M</em><sup>*</sup> (typically 2&ndash;3 genuinely orthogonal families).</strong> Beyond <em>M</em><sup>*</sup>, additional stochastic judges degrade both reliability and throughput.</li>
+              <li><strong>Cross &phi;<sub>&infin;</sub><sup>*</sup> before scaling judge count.</strong> Formalizing invariant classes inside model common-mode blind spots (ABI/type contracts, DAG acyclicity, exact physics/arithmetic, cryptographic verification) pays once and beats infinite correlated judges permanently.</li>
+              <li><strong>Size &phi;<sub>feas</sub>(<em>n</em>, <em>R</em><sub>target</sub>) from horizon <em>n</em> upfront.</strong> Long-horizon pipelines (<em>n</em> &ge; 20) targeting &ge; 99% reliability are mathematically unreachable via stochastic judge panels alone.</li>
+            </ol>
+
+            <h2 id="sec-refs">References</h2>
+            <ol class="ref-list">
+              <li>Knight, J. C., &amp; Leveson, N. G. (1986). An experimental evaluation of the assumption of independence in multiversion programming. <em>IEEE Transactions on Software Engineering</em>, SE-12(1), 96&ndash;109.</li>
+              <li>Littlewood, B., &amp; Miller, D. R. (1989). Conceptual modeling of coincident failures in multiversion software. <em>IEEE Transactions on Software Engineering</em>, SE-15(12), 1596&ndash;1614.</li>
+              <li>Kish, L. (1965). <em>Survey Sampling</em>. John Wiley &amp; Sons.</li>
+              <li>Dawid, A. P., &amp; Skene, A. M. (1979). Maximum likelihood estimation of observer error-rates using the EM algorithm. <em>Journal of the Royal Statistical Society: Series C (Applied Statistics)</em>, 28(1), 20&ndash;28.</li>
+              <li>Dantas, P., Cordeiro, L., Sun, Y., &amp; Junior, W. (2025). The 4/&delta; bound: Designing predictable LLM-verifier systems for formal method guarantee. <em>arXiv:2512.02080</em>.</li>
+              <li>Zhou, J., Sheng, Y., Lou, H., Yang, Y., &amp; Fu, J. (2026). FormalJudge: A neuro-symbolic paradigm for agentic oversight. <em>arXiv:2602.11136</em>.</li>
+              <li>Han, J. (2026). Partially correlated verifier cascades in LLM harnesses: Concave log-odds, polynomial reliability, and blind-spot ceilings. <em>arXiv:2607.13918</em>.</li>
+            </ol>
+
+            <details class="cite-disclosure">
+              <summary>Cite (BibTeX)</summary>
+              <pre class="code-block">@techreport{rosecraft2026_lstr004,
+  title       = {The Partial-Formalization Phase Boundary: Exact Compute-Allocation Thresholds Between Incomplete Formal Specifications and Correlated Judge Panels},
+  author      = {Rosecraft, Damien},
+  institution = {Lastelle AI},
+  number      = {LST-R-004},
+  year        = {2026},
+  month       = dec,
+  url         = {https://lastelle.ai/research/partial-formalization-phase-boundary/}
+}</pre>
+            </details>
+
+            <nav class="paper-pager" aria-label="Adjacent papers">
+              <a href="../acyclic-multi-model-coordination/">&larr; Prev: LST-R-003</a>
+              <a href="../multibody-contact-conditioning/">Next: LST-N-001 &rarr;</a>
+            </nav>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="foot-brand"><span>&copy; <span id="y">2026</span> Lastelle AI Corporation</span></div>
+      <div class="foot-motto">CAELVM &middot; SVSPICE &middot; STELLIS &middot; DVCIBVS</div>
+      <details class="foot-privacy"><summary>Privacy</summary><p>Zero Data Retention.</p></details>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+</body>
+</html>

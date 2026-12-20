@@ -9,7 +9,7 @@
   </url>
   <url>
     <loc>https://lastelle.ai/research/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://lastelle.ai/research/compound-reliability/</loc>
@@ -22,6 +22,10 @@
   <url>
     <loc>https://lastelle.ai/research/acyclic-multi-model-coordination/</loc>
     <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://lastelle.ai/research/partial-formalization-phase-boundary/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://lastelle.ai/research/multibody-contact-conditioning/</loc>
