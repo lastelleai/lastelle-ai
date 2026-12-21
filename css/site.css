@@ -1731,3 +1731,211 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
 .paper-pager a:hover {
   color: var(--accent);
 }
+
+.paper-pdf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 9px 14px;
+  border: 1px solid var(--rule-strong);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.paper-pdf-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg-recess);
+}
+
+.paper-print-author {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.65in 0.7in;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #111110 !important;
+    font-size: 9.5pt;
+    line-height: 1.48;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .topbar,
+  #star-transit,
+  #star-nav,
+  .paper-back,
+  .paper-rail,
+  .cite-disclosure,
+  .paper-pager,
+  .site-footer {
+    display: none !important;
+  }
+  .frame-section,
+  .paper-head,
+  .paper-body-section {
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+  .frame-section::before,
+  .frame-section::after {
+    display: none !important;
+  }
+  .wrap {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .grid-12 {
+    display: block !important;
+  }
+  .col-right,
+  .paper-prose {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.5 !important;
+    color: #1c1c1a !important;
+  }
+  .paper-prose p + p {
+    margin-top: 8pt !important;
+  }
+  .paper-prose ul,
+  .paper-prose ol {
+    margin: 8pt 0 10pt !important;
+    padding-left: 16pt !important;
+  }
+  .paper-prose li + li {
+    margin-top: 4pt !important;
+  }
+  .paper-title {
+    max-width: none !important;
+    font-size: 18pt !important;
+    line-height: 1.18 !important;
+    margin: 0 0 6pt !important;
+    color: #111110 !important;
+  }
+  .paper-print-author {
+    display: block !important;
+    font-size: 9pt !important;
+    color: #4a4a47 !important;
+    margin: 0 0 10pt !important;
+    letter-spacing: 0.01em;
+  }
+  .paper-meta-bar {
+    display: grid !important;
+    grid-template-columns: auto 1.45fr auto 1.15fr !important;
+    margin: 0 0 14pt !important;
+    padding: 7pt 0 !important;
+    border-top: 1.2px solid #111110 !important;
+    border-bottom: 1px solid #C8C8C4 !important;
+    gap: 14pt !important;
+  }
+  .paper-meta-k {
+    font-size: 7pt !important;
+    margin-bottom: 2pt !important;
+  }
+  .paper-meta-v {
+    font-size: 8.5pt !important;
+  }
+  .paper-abstract-box,
+  .theorem-box {
+    background: #F6F6F4 !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  .paper-abstract-box {
+    padding: 10pt 12pt !important;
+    margin-bottom: 14pt !important;
+    font-size: 9pt !important;
+    line-height: 1.46 !important;
+  }
+  .paper-abstract-box .tag,
+  .theorem-box .tag {
+    font-size: 7.5pt !important;
+    margin-bottom: 4pt !important;
+  }
+  .theorem-box {
+    padding: 9pt 12pt !important;
+    margin: 10pt 0 !important;
+  }
+  .eq-block,
+  .code-block {
+    background: #F6F6F4 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .eq-block {
+    padding: 7pt 11pt !important;
+    margin: 9pt 0 !important;
+    overflow: visible !important;
+  }
+  .eq-math {
+    font-size: 10pt !important;
+    line-height: 1.42 !important;
+    white-space: normal !important;
+  }
+  .eq-num {
+    font-size: 8.5pt !important;
+  }
+  .code-block {
+    font-size: 8pt !important;
+    line-height: 1.45 !important;
+    padding: 8pt 10pt !important;
+    margin: 9pt 0 !important;
+  }
+  .paper-prose h2 {
+    margin-top: 16pt !important;
+    margin-bottom: 6pt !important;
+    padding-top: 8pt !important;
+    font-size: 12.5pt !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .paper-prose h3 {
+    margin-top: 11pt !important;
+    margin-bottom: 4pt !important;
+    font-size: 10.5pt !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .data-table-wrap {
+    margin: 9pt 0 !important;
+    overflow: visible !important;
+  }
+  .data-table {
+    font-size: 8.2pt !important;
+  }
+  .data-table th {
+    font-size: 7.2pt !important;
+  }
+  .data-table th,
+  .data-table td {
+    padding: 4.5pt 6pt !important;
+  }
+  .data-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .ref-list {
+    font-size: 8.4pt !important;
+    line-height: 1.42 !important;
+  }
+  .ref-list li + li {
+    margin-top: 4pt !important;
+  }
+}

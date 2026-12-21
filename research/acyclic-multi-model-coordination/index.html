@@ -9,11 +9,66 @@
   <meta name="description" content="A vendor-neutral local coordination architecture over MCP and single-transaction SQLite WAL enforcing acyclic DAG scheduling, ownership isolation, explicit-ack cursors, and keyed post-quantum mutation logs." />
   <meta name="author" content="Damien Rosecraft" />
   <link rel="canonical" href="https://lastelle.ai/research/acyclic-multi-model-coordination/" />
+  <meta name="citation_title" content="Vendor-Neutral Multi-Model Coordination Over Acyclic Work Graphs" />
+  <meta name="citation_author" content="Rosecraft, Damien" />
+  <meta name="citation_publication_date" content="2026/12/20" />
+  <meta name="citation_technical_report_number" content="LST-R-003" />
+  <meta name="citation_technical_report_institution" content="Lastelle AI" />
+  <meta name="citation_fulltext_html_url" content="https://lastelle.ai/research/acyclic-multi-model-coordination/" />
+  <meta name="citation_pdf_url" content="https://lastelle.ai/research/acyclic-multi-model-coordination/LST-R-003.pdf" />
+  <meta name="citation_language" content="en" />
   <meta name="theme-color" content="#F2F2F0" />
   <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
   <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
   <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../../css/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Vendor-Neutral Multi-Model Coordination Over Acyclic Work Graphs",
+  "identifier": "LST-R-003",
+  "datePublished": "2026-12-20",
+  "inLanguage": "en",
+  "description": "A vendor-neutral local coordination architecture over MCP and single-transaction SQLite WAL enforcing acyclic DAG scheduling, ownership isolation, explicit-ack cursors, and keyed post-quantum mutation logs.",
+  "abstract": "Multi-agent engineering frameworks commonly bind coordination state to a single model vendor’s runtime, hand off tasks via unstructured chat transcripts, and omit mechanical invariants for dependency ordering, ownership, or crash-safe message delivery. This specification defines a minimal, vendor-neutral local coordination architecture built on a Model Context Protocol (MCP) bus [1] backed by a single transactional SQLite database in Write-Ahead Logging (WAL) mode [2]. Heterogeneous models from competing providers collaborate over five formally checkable primitives: a shared mission envelope, a cycle-checked Directed Acyclic Graph (DAG) of work nodes, creator-locked ownership authenticated via constant-time capability verification, explicit-acknowledgment unread cursors, and a keyed post-quantum hash-chained mutation ledger (SHA3-512 [4] + KMAC256 [5]) committed inside the same SQLite transaction to eliminate dual-store crash splits.",
+  "url": "https://lastelle.ai/research/acyclic-multi-model-coordination/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lastelle.ai/research/acyclic-multi-model-coordination/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Damien Rosecraft",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Lastelle AI",
+      "url": "https://lastelle.ai/"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/thirdechelon",
+      "https://x.com/clangnosis"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lastelle AI",
+    "url": "https://lastelle.ai/"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://lastelle.ai/research/acyclic-multi-model-coordination/LST-R-003.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "citation": [
+    "Model Context Protocol Specification (JSON-RPC 2.0 Transport & Tool Schema). Open MCP Specification.",
+    "Hipp, D. R. SQLite Write-Ahead Logging (WAL) & Locking Documentation. SQLite Consortium.",
+    "Bray, T. (Ed.) (2017). RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format; Rundgren, A., Jordan, B., & Erdtman, S. (2020). RFC 8785: JSON Canonicalization Scheme (JCS). IETF.",
+    "NIST (2015). FIPS PUB 202: SHA-3 Standard. National Institute of Standards and Technology.",
+    "Kelsey, J., Chang, S., & Perlner, R. (2016). NIST SP 800-185: SHA-3 Derived Functions: cSHAKE, KMAC, TupleHash and ParallelHash. NIST."
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -63,6 +118,7 @@
       <div class="wrap">
         <a href="../" class="paper-back">&larr; Research index</a>
         <h1 class="paper-title">Vendor-Neutral Multi-Model Coordination Over Acyclic Work Graphs</h1>
+        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; https://lastelle.ai/research/acyclic-multi-model-coordination/</p>
         <div class="paper-meta-bar">
           <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-R-003</p></div>
           <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Distributed Agent Systems</p></div>
@@ -85,6 +141,7 @@
                 <li><a href="#sec-4">4. Verification Methodology &amp; Non-Goals</a></li>
                 <li><a href="#sec-refs">References</a></li>
               </ol>
+              <a href="LST-R-003.pdf" class="paper-pdf-link" download>Download PDF &darr;</a>
             </div>
           </aside>
 

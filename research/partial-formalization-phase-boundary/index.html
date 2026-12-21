@@ -9,11 +9,68 @@
   <meta name="description" content="Exact closed-form phase boundaries, single-veto non-monotonic panel collapse, Condorcet escape floors, and compute-allocation thresholds between incomplete formal specifications and correlated judge panels." />
   <meta name="author" content="Damien Rosecraft" />
   <link rel="canonical" href="https://lastelle.ai/research/partial-formalization-phase-boundary/" />
+  <meta name="citation_title" content="The Partial-Formalization Phase Boundary: Exact Compute-Allocation Thresholds Between Incomplete Formal Specifications and Correlated Judge Panels" />
+  <meta name="citation_author" content="Rosecraft, Damien" />
+  <meta name="citation_publication_date" content="2026/12/21" />
+  <meta name="citation_technical_report_number" content="LST-R-004" />
+  <meta name="citation_technical_report_institution" content="Lastelle AI" />
+  <meta name="citation_fulltext_html_url" content="https://lastelle.ai/research/partial-formalization-phase-boundary/" />
+  <meta name="citation_pdf_url" content="https://lastelle.ai/research/partial-formalization-phase-boundary/LST-R-004.pdf" />
+  <meta name="citation_language" content="en" />
   <meta name="theme-color" content="#F2F2F0" />
   <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
   <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
   <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../../css/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The Partial-Formalization Phase Boundary: Exact Compute-Allocation Thresholds Between Incomplete Formal Specifications and Correlated Judge Panels",
+  "identifier": "LST-R-004",
+  "datePublished": "2026-12-21",
+  "inLanguage": "en",
+  "description": "Exact closed-form phase boundaries, single-veto non-monotonic panel collapse, Condorcet escape floors, and compute-allocation thresholds between incomplete formal specifications and correlated judge panels.",
+  "abstract": "Recent theoretical and empirical studies of multi-step LLM verification occupy two extremes: diagnosing correlated error collapse inside stochastic LLM-as-a-judge panels [1, 2, 7] or proposing end-to-end compilation of natural-language intent into complete formal specifications [5, 6]. Real-world software and hardware engineering operates almost exclusively in the hybrid interior, where sound deterministic checks (type systems, static analyzers, SMT solvers, theorem provers, or conservation-law invariants) cover only a partial fraction φ ∈ (0, 1) of defect modes while the remaining 1 − φ semantic space relies on a panel of M ≥ 1 correlated stochastic reviewers. This paper establishes exact closed-form phase boundaries governing that hybrid interior across two canonical correlation models: a hard common-mode blind-spot mixture (exact bijection (e1, ρ) ↔ (γ, ϵ0)) and a continuous Beta-Binomial latent difficulty model [7]. We prove four results: (1) substituting Kish’s variance-based effective panel size Meff [3] as an escape-rate exponent e1Meff systematically understates asymptotic tail escape risk by up to two orders of magnitude; (2) under single-veto aggregation with any non-zero false-rejection rate αJ > 0, even infinite-retry pipeline reliability is strictly non-monotonic in panel size M, peaking at a finite optimum M* and collapsing to 0 as M → ∞ in both correlation models; (3) under majority voting, continuous latent correlation imposes a permanent Condorcet escape floor P(U > 1/2) = I1/2(b, a) > 0 even without a point-mass blind spot; and (4) an exact Partial-Formalization Phase Boundary φ∞* = 1 − (1 − αJ)(e∞ / e1) and feasibility surface φfeas(n, Rtarget) specify precisely when formalizing a small defect slice with a single reviewer strictly dominates an infinite panel of correlated judges for every pipeline horizon n ≥ 1.",
+  "url": "https://lastelle.ai/research/partial-formalization-phase-boundary/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lastelle.ai/research/partial-formalization-phase-boundary/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Damien Rosecraft",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Lastelle AI",
+      "url": "https://lastelle.ai/"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/thirdechelon",
+      "https://x.com/clangnosis"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lastelle AI",
+    "url": "https://lastelle.ai/"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://lastelle.ai/research/partial-formalization-phase-boundary/LST-R-004.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "citation": [
+    "Knight, J. C., & Leveson, N. G. (1986). An experimental evaluation of the assumption of independence in multiversion programming. IEEE Transactions on Software Engineering, SE-12(1), 96–109.",
+    "Littlewood, B., & Miller, D. R. (1989). Conceptual modeling of coincident failures in multiversion software. IEEE Transactions on Software Engineering, SE-15(12), 1596–1614.",
+    "Kish, L. (1965). Survey Sampling. John Wiley & Sons.",
+    "Dawid, A. P., & Skene, A. M. (1979). Maximum likelihood estimation of observer error-rates using the EM algorithm. Journal of the Royal Statistical Society: Series C (Applied Statistics), 28(1), 20–28.",
+    "Dantas, P., Cordeiro, L., Sun, Y., & Junior, W. (2025). The 4/δ bound: Designing predictable LLM-verifier systems for formal method guarantee. arXiv:2512.02080.",
+    "Zhou, J., Sheng, Y., Lou, H., Yang, Y., & Fu, J. (2026). FormalJudge: A neuro-symbolic paradigm for agentic oversight. arXiv:2602.11136.",
+    "Han, J. (2026). Partially correlated verifier cascades in LLM harnesses: Concave log-odds, polynomial reliability, and blind-spot ceilings. arXiv:2607.13918."
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -64,6 +121,7 @@
       <div class="wrap">
         <a href="../" class="paper-back">&larr; Research index</a>
         <h1 class="paper-title">The Partial-Formalization Phase Boundary: Exact Compute-Allocation Thresholds Between Incomplete Formal Specifications and Correlated Judge Panels</h1>
+        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; https://lastelle.ai/research/partial-formalization-phase-boundary/</p>
         <div class="paper-meta-bar">
           <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-R-004</p></div>
           <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Formal Systems &amp; Reliability</p></div>
@@ -88,6 +146,7 @@
                 <li><a href="#sec-6">6. Scope &amp; Design Laws</a></li>
                 <li><a href="#sec-refs">References</a></li>
               </ol>
+              <a href="LST-R-004.pdf" class="paper-pdf-link" download>Download PDF &darr;</a>
             </div>
           </aside>
 

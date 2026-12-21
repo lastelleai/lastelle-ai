@@ -9,11 +9,65 @@
   <meta name="description" content="A normative standard for blind cross-model verification, orthogonal audit roles, deterministic counterexample adjudication, and graded verification evidence." />
   <meta name="author" content="Damien Rosecraft" />
   <link rel="canonical" href="https://lastelle.ai/research/blind-cross-model-verification/" />
+  <meta name="citation_title" content="Blind Cross-Model Verification and Experiment-Settled Defect Adjudication" />
+  <meta name="citation_author" content="Rosecraft, Damien" />
+  <meta name="citation_publication_date" content="2026/12/20" />
+  <meta name="citation_technical_report_number" content="LST-R-002" />
+  <meta name="citation_technical_report_institution" content="Lastelle AI" />
+  <meta name="citation_fulltext_html_url" content="https://lastelle.ai/research/blind-cross-model-verification/" />
+  <meta name="citation_pdf_url" content="https://lastelle.ai/research/blind-cross-model-verification/LST-R-002.pdf" />
+  <meta name="citation_language" content="en" />
   <meta name="theme-color" content="#F2F2F0" />
   <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
   <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
   <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../../css/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Blind Cross-Model Verification and Experiment-Settled Defect Adjudication",
+  "identifier": "LST-R-002",
+  "datePublished": "2026-12-20",
+  "inLanguage": "en",
+  "description": "A normative standard for blind cross-model verification, orthogonal audit roles, deterministic counterexample adjudication, and graded verification evidence.",
+  "abstract": "As engineering teams adopt large language models to author and audit production software, a pervasive anti-pattern has emerged: asking the same model family — or a second model primed with the author’s summary — to approve a change. That workflow collapses into correlated self-attestation. Moreover, classic multiversion software experiments demonstrate that independent implementations and reviewers still exhibit statistically correlated failures [1], meaning simple majority voting between models is insufficient. This normative specification defines REV-STD-001, a vendor-neutral verification standard built on six mechanical rules: immutable cryptographic subject freezing with blinded authorship, rotating orthogonal audit roles, deterministic experiment-settled adjudication, strict separation of review commentary from release authority, narrow reopening on dependency drift, and non-inheritance of scratch prototypes into production.",
+  "url": "https://lastelle.ai/research/blind-cross-model-verification/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lastelle.ai/research/blind-cross-model-verification/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Damien Rosecraft",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Lastelle AI",
+      "url": "https://lastelle.ai/"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/thirdechelon",
+      "https://x.com/clangnosis"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lastelle AI",
+    "url": "https://lastelle.ai/"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://lastelle.ai/research/blind-cross-model-verification/LST-R-002.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "citation": [
+    "Knight, J. C., & Leveson, N. G. (1986). An experimental evaluation of the assumption of independence in multiversion programming. IEEE Transactions on Software Engineering, SE-12(1), 96–109.",
+    "Klein, G., et al. (2009). seL4: Formal verification of an OS kernel. Proceedings of the ACM SIGOPS 22nd Symposium on Operating Systems Principles (SOSP), 207–220.",
+    "NIST (2015). FIPS PUB 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. National Institute of Standards and Technology.",
+    "Fagan, M. E. (1976). Design and code inspections to reduce errors in program development. IBM Systems Journal, 15(3), 182–211."
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -63,6 +117,7 @@
       <div class="wrap">
         <a href="../" class="paper-back">&larr; Research index</a>
         <h1 class="paper-title">Blind Cross-Model Verification and Experiment-Settled Defect Adjudication</h1>
+        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; https://lastelle.ai/research/blind-cross-model-verification/</p>
         <div class="paper-meta-bar">
           <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-R-002</p></div>
           <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Verification Standard</p></div>
@@ -86,6 +141,7 @@
                 <li><a href="#sec-5">5. Explicit Protocol Limits</a></li>
                 <li><a href="#sec-refs">References</a></li>
               </ol>
+              <a href="LST-R-002.pdf" class="paper-pdf-link" download>Download PDF &darr;</a>
             </div>
           </aside>
 

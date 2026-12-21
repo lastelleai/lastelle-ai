@@ -9,11 +9,82 @@
   <meta name="description" content="Machine-checked causal inference-delay stabilizability, delayed-ZOH sampled-data passivity, Le Cam metrological nullspaces, Painlevé and Stribeck contact boundaries, quantized pre-commit energy tanks, and the 6-regime phase diagram for learned world models in physical control." />
   <meta name="author" content="Damien Rosecraft" />
   <link rel="canonical" href="https://lastelle.ai/research/physical-parity-boundary/" />
+  <meta name="citation_title" content="The Physical Parity Boundary: Causal Delay, Metrological Nullspaces, and Sampled-Data Passivity Limits of World-Model Control" />
+  <meta name="citation_author" content="Rosecraft, Damien" />
+  <meta name="citation_publication_date" content="2026/12/21" />
+  <meta name="citation_technical_report_number" content="LST-R-005" />
+  <meta name="citation_technical_report_institution" content="Lastelle AI" />
+  <meta name="citation_fulltext_html_url" content="https://lastelle.ai/research/physical-parity-boundary/" />
+  <meta name="citation_pdf_url" content="https://lastelle.ai/research/physical-parity-boundary/LST-R-005.pdf" />
+  <meta name="citation_language" content="en" />
   <meta name="theme-color" content="#F2F2F0" />
   <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
   <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
   <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../../css/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The Physical Parity Boundary: Causal Delay, Metrological Nullspaces, and Sampled-Data Passivity Limits of World-Model Control",
+  "identifier": "LST-R-005",
+  "datePublished": "2026-12-21",
+  "inLanguage": "en",
+  "description": "Machine-checked causal inference-delay stabilizability, delayed-ZOH sampled-data passivity, Le Cam metrological nullspaces, Painlevé and Stribeck contact boundaries, quantized pre-commit energy tanks, and the 6-regime phase diagram for learned world models in physical control.",
+  "abstract": "Contemporary embodied-AI and robotics pipelines largely treat the sim-to-real gap as a prediction-scaling problem — training larger video or latent world models and running faster multibody physics engines on the implicit premise that driving one-step prediction error ϵwm → 0 converges to closed-loop physical mastery. This paper proves from first principles that closed-loop physical parity is not a curve-fitting ceiling, but the intersection of five independent physical invariants governed by causality, sampled-data energy conservation, estimation/observability geometry, non-smooth contact mechanics, and contraction rate. We establish six exact algebraic theorems — every core identity and real-arithmetic inequality machine-checked in standalone Lean 4.16.0 (17 audited theorems, standard kernel axioms only, zero admitted goals) and native Z3 4.13.3 QF_NRA (13 universal nonlinear real-arithmetic proofs plus a positive Corridor-VI feasibility witness): (1) an exact non-asymptotic causal delay–saturation iff bound (ū ≥ ρd+1w̄) and minimax tracking ceiling across arbitrary nonlinear/neural causal policies; (2) a trigonometry-free finite-horizon telescoping extension of Colgate–Schenkel sampled-data passivity to d-step world-model inference latency (τ = dTs), including the virtual-damping-independent stiffness ceiling K ≤ 2b / (τ + Ts); (3) a two-point Le Cam minimax floor closing the pretrained-prior loophole over projective mass-scale and free-space contact nullspaces; (4) exact algebraic Painlevé bifurcation (κ2μ2 > 4(1 + κ)) and zero-calculus degree-8 bivariate Stribeck monotonicity (64vS2bv2 ≥ 27fN2(μs − μk)2) boundaries; (5) exact open-loop vs. contracting H-step autoregressive rollout bounds; and (6) falsification and exact hardware-coupled repair of dual-rate energy-tank + empirical-residual wrappers via the Scalar Tank Deadlock-vs-Shatter Impossibility (2keffWtask > Fsafe2), a Quantized Pre-Commit ZOH Tank Gate (Tfu2 / (4αBres) + 2|u|Δq ≤ Tk) eliminating both intra-sample ZOH overdrafts and encoder-quantization leaks, and an arbitrary-nonlinear-contact series-compliance rescue law (kseries ≤ Fsafe2 / (meffvpeak2)). Five polynomial feasibility predicates (C1–C5) partition closed-loop world-model control into six mutually exclusive regimes — demonstrating that for any fixed hardware and inner-loop architecture, scaling offline world-model accuracy only moves one of the five failure regimes while increasing inference latency df degrades three of the others.",
+  "url": "https://lastelle.ai/research/physical-parity-boundary/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lastelle.ai/research/physical-parity-boundary/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Damien Rosecraft",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Lastelle AI",
+      "url": "https://lastelle.ai/"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/thirdechelon",
+      "https://x.com/clangnosis"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lastelle AI",
+    "url": "https://lastelle.ai/"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://lastelle.ai/research/physical-parity-boundary/LST-R-005.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "citation": [
+    "Bode, H. W. (1945). Network Analysis and Feedback Amplifier Design. D. Van Nostrand Company, New York.",
+    "Freudenberg, J. S., & Looze, D. P. (1985). Right half plane poles and zeros and design tradeoffs in feedback systems. IEEE Transactions on Automatic Control, 30(6), 555–565.",
+    "Willems, J. C. (1972). Dissipative dynamical systems, Part I: General theory. Archive for Rational Mechanics and Analysis, 45(5), 321–351.",
+    "Colgate, J. E., & Schenkel, G. G. (1997). Passivity of a class of sampled-data systems: Application to haptic interfaces. Journal of Robotic Systems, 14(1), 37–47.",
+    "Abbott, J. J., & Okamura, A. M. (2005). Effects of position quantization and sampling rate on virtual-wall passivity. IEEE Transactions on Robotics, 21(5), 952–964.",
+    "Diolaiti, N., Niemeyer, G., Barbagli, F., & Salisbury, J. K. (2006). Stability of haptic rendering: Discretization, quantization, time delay, and Coulomb effects. IEEE Transactions on Robotics, 22(2), 256–268.",
+    "Stramigioli, S., Secchi, C., van der Schaft, A. J., & Fantuzzi, C. (2005). Sampled data systems passivity and discrete port-Hamiltonian systems. IEEE Transactions on Robotics, 21(4), 574–587.",
+    "Ferraguti, F., Secchi, C., & Fantuzzi, C. (2013). A tank-based approach to impedance control with variable stiffness. Proceedings of the IEEE International Conference on Robotics and Automation (ICRA), 4948–4953.",
+    "Shahriari, E., Johannsmeier, L., Jensen, E. R., & Haddadin, S. (2020). Power flow regulation, adaptation, and learning for intrinsically robust virtual energy tanks. IEEE Robotics and Automation Letters, 5(1), 211–218.",
+    "Benzi, F., Ferraguti, F., & Secchi, C. (2023). Energy tank-based control framework for satisfying the ISO/TS 15066 constraint. arXiv:2304.14059 (IFAC-PapersOnLine, 2023).",
+    "Le Cam, L. M. (1973). Convergence of estimates under dimensionality restrictions. The Annals of Statistics, 1(1), 38–53.",
+    "Atkeson, C. G., An, C. H., & Hollerbach, J. M. (1986). Estimation of inertial parameters of manipulator loads and links. The International Journal of Robotics Research, 5(3), 101–119.",
+    "Gautier, M., & Khalil, W. (1990). Direct calculation of minimum set of inertial parameters of serial robots. IEEE Transactions on Robotics and Automation, 6(3), 368–373.",
+    "Painlevé, P. (1895). Sur les lois du frottement de glissement. Comptes Rendus Hebdomadaires des Séances de l’Académie des Sciences, 121, 112–115.",
+    "Génot, F., & Brogliato, B. (1999). New results on Painlevé paradoxes. European Journal of Mechanics – A/Solids, 18(4), 653–677.",
+    "Stewart, D. E. (2000). Rigid-body dynamics with friction and impact. SIAM Review, 42(1), 3–39.",
+    "Nordmark, A. B., Dankowicz, H., & Champneys, A. R. (2011). Friction-induced reverse chatter in rigid-body mechanisms with impacts. IMA Journal of Applied Mathematics, 76(1), 85–119.",
+    "Brogliato, B. (2016). Nonsmooth Mechanics: Models, Dynamics and Control (3rd ed.). Springer International Publishing.",
+    "Sontag, E. D. (1989). Smooth stabilization implies coprime factorization. IEEE Transactions on Automatic Control, 34(4), 435–443.",
+    "Lohmiller, W., & Slotine, J.-J. E. (1998). On contraction analysis for non-linear systems. Automatica, 34(6), 683–696.",
+    "Khalil, H. K. (2002). Nonlinear Systems (3rd ed.). Prentice Hall, Upper Saddle River, NJ."
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -66,6 +137,7 @@
       <div class="wrap">
         <a href="../" class="paper-back">&larr; Research index</a>
         <h1 class="paper-title">The Physical Parity Boundary: Causal Delay, Metrological Nullspaces, and Sampled-Data Passivity Limits of World-Model Control</h1>
+        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; https://lastelle.ai/research/physical-parity-boundary/</p>
         <div class="paper-meta-bar">
           <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-R-005</p></div>
           <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Control Theory, Mechanics &amp; Formal Verification</p></div>
@@ -93,6 +165,7 @@
                 <li><a href="#sec-9">9. Scope Boundaries</a></li>
                 <li><a href="#sec-refs">References</a></li>
               </ol>
+              <a href="LST-R-005.pdf" class="paper-pdf-link" download>Download PDF &darr;</a>
             </div>
           </aside>
 

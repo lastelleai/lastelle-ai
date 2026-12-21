@@ -9,11 +9,64 @@
   <meta name="description" content="Absorbing-state Markov bounds, verifier soundness ceilings, and Jensen concavity reversals in multi-step agentic systems." />
   <meta name="author" content="Damien Rosecraft" />
   <link rel="canonical" href="https://lastelle.ai/research/compound-reliability/" />
+  <meta name="citation_title" content="Against the Naive pn Fallacy: Absorbing-State Bounds, Verifier Soundness, and Failure Correlation in Multi-Step Agentic Systems" />
+  <meta name="citation_author" content="Rosecraft, Damien" />
+  <meta name="citation_publication_date" content="2026/12/20" />
+  <meta name="citation_technical_report_number" content="LST-R-001" />
+  <meta name="citation_technical_report_institution" content="Lastelle AI" />
+  <meta name="citation_fulltext_html_url" content="https://lastelle.ai/research/compound-reliability/" />
+  <meta name="citation_pdf_url" content="https://lastelle.ai/research/compound-reliability/LST-R-001.pdf" />
+  <meta name="citation_language" content="en" />
   <meta name="theme-color" content="#F2F2F0" />
   <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
   <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
   <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../../css/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Against the Naive pn Fallacy: Absorbing-State Bounds, Verifier Soundness, and Failure Correlation in Multi-Step Agentic Systems",
+  "identifier": "LST-R-001",
+  "datePublished": "2026-12-20",
+  "inLanguage": "en",
+  "description": "Absorbing-state Markov bounds, verifier soundness ceilings, and Jensen concavity reversals in multi-step agentic systems.",
+  "abstract": "A widely repeated heuristic in AI systems engineering asserts that an agent with per-step accuracy p = 0.95 achieves only p5 = 77.38% end-to-end reliability across 5 steps and p20 = 35.85% across 20 steps. While algebraically exact for open-loop, independent and identically distributed (i.i.d.) Bernoulli trials, this model mischaracterizes engineered multi-step systems in two opposite ways. First, introducing localized deterministic verification gates with bounded retries transforms open-loop decay into an absorbing-state Markov process [1] whose clean-completion probability rises from 35.85% to 99.75% at n = 20, k = 3 under a sound and complete verifier. Second, relaxing verifier soundness exposes a hard ceiling that naive retry optimism misses: any non-zero undetected escape rate e = 1 − d > 0 bounds asymptotic per-step clean reliability at p(1 − α) / [p(1 − α) + (1 − p)e] even as k → ∞. Finally, we analyze latent task-difficulty correlation via a Beta-Binomial model and prove a structural Jensen reversal [2]: positive trajectory correlation raises open-loop (k = 1) success via convexity of θn, yet degrades gated (k ≥ 2) reliability because (1 − (1 − θ)k)n is concave near θ = 1.",
+  "url": "https://lastelle.ai/research/compound-reliability/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lastelle.ai/research/compound-reliability/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Damien Rosecraft",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Lastelle AI",
+      "url": "https://lastelle.ai/"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/thirdechelon",
+      "https://x.com/clangnosis"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lastelle AI",
+    "url": "https://lastelle.ai/"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://lastelle.ai/research/compound-reliability/LST-R-001.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "citation": [
+    "Feller, W. (1968). An Introduction to Probability Theory and Its Applications, Vol. 1 (3rd ed.). John Wiley & Sons.",
+    "Jensen, J. L. W. V. (1906). Sur les fonctions convexes et les inégalités entre les valeurs moyennes. Acta Mathematica, 30(1), 175–193.",
+    "Avižienis, A., Laprie, J.-C., Randell, B., & Landwehr, C. (2004). Basic concepts and taxonomy of dependable and secure computing. IEEE Transactions on Dependable and Secure Computing, 1(1), 11–33."
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -63,6 +116,7 @@
       <div class="wrap">
         <a href="../" class="paper-back">&larr; Research index</a>
         <h1 class="paper-title">Against the Naive <em>p<sup>n</sup></em> Fallacy: Absorbing-State Bounds, Verifier Soundness, and Failure Correlation in Multi-Step Agentic Systems</h1>
+        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; https://lastelle.ai/research/compound-reliability/</p>
         <div class="paper-meta-bar">
           <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-R-001</p></div>
           <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Formal Systems &amp; Reliability</p></div>
@@ -86,6 +140,7 @@
                 <li><a href="#sec-5">5. Architectural Design Laws</a></li>
                 <li><a href="#sec-refs">References</a></li>
               </ol>
+              <a href="LST-R-001.pdf" class="paper-pdf-link" download>Download PDF &darr;</a>
             </div>
           </aside>
 

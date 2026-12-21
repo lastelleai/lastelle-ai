@@ -9,11 +9,64 @@
   <meta name="description" content="Analytical memory accounting for Per-Layer Embedding (PLE) transformers on 8 GiB Unified Memory Architecture edge devices." />
   <meta name="author" content="Damien Rosecraft" />
   <link rel="canonical" href="https://lastelle.ai/research/ple-edge-memory-accounting/" />
+  <meta name="citation_title" content="Per-Layer Embedding (PLE) Memory Accounting on 8 GiB-Class Unified-Memory Edge Silicon" />
+  <meta name="citation_author" content="Rosecraft, Damien" />
+  <meta name="citation_publication_date" content="2026/12/20" />
+  <meta name="citation_technical_report_number" content="LST-N-002" />
+  <meta name="citation_technical_report_institution" content="Lastelle AI" />
+  <meta name="citation_fulltext_html_url" content="https://lastelle.ai/research/ple-edge-memory-accounting/" />
+  <meta name="citation_pdf_url" content="https://lastelle.ai/research/ple-edge-memory-accounting/LST-N-002.pdf" />
+  <meta name="citation_language" content="en" />
   <meta name="theme-color" content="#F2F2F0" />
   <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
   <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
   <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../../css/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Per-Layer Embedding (PLE) Memory Accounting on 8 GiB-Class Unified-Memory Edge Silicon",
+  "identifier": "LST-N-002",
+  "datePublished": "2026-12-20",
+  "inLanguage": "en",
+  "description": "Analytical memory accounting for Per-Layer Embedding (PLE) transformers on 8 GiB Unified Memory Architecture edge devices.",
+  "abstract": "Edge-optimized transformer families such as Google’s Gemma 4 E-series introduce Per-Layer Embeddings (PLE) [1] to expand representational capacity without increasing active matrix-multiplication FLOPs. Because PLE tensors are accessed via table gathers rather than dense GEMMs, model names report effective parameter counts (E2B: 2.3B effective; E4B: 4.5B effective) rather than total resident weights (5.1B and 8.0B). On discrete-VRAM workstations, Roofline arithmetic intensity [3] favors offloading lookup tables to abundant host DRAM. On 8 GiB Unified Memory Architecture (UMA) edge silicon, however, CPU and accelerator share one physical LPDDR pool — so host offload reclaims zero physical bytes. All memory footprints in this note are analytical derivations from published Gemma 4 specifications [1, 2] and illustrative nominal reserves, not live board RSS measurements.",
+  "url": "https://lastelle.ai/research/ple-edge-memory-accounting/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lastelle.ai/research/ple-edge-memory-accounting/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Damien Rosecraft",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Lastelle AI",
+      "url": "https://lastelle.ai/"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/thirdechelon",
+      "https://x.com/clangnosis"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lastelle AI",
+    "url": "https://lastelle.ai/"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://lastelle.ai/research/ple-edge-memory-accounting/LST-N-002.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "citation": [
+    "Google DeepMind (2026). Gemma 4 Model Architecture & Technical Specifications (E2B / E4B Per-Layer Embeddings, hidden_size_per_layer_input, 262,144 vocabulary).",
+    "Hugging Face transformers Gemma 4 Modeling & Configuration Reference (embed_tokens_per_layer, per_layer_model_projection).",
+    "Williams, S., Waterman, A., & Patterson, D. (2009). Roofline: An insightful visual performance model for multicore architectures. Communications of the ACM, 52(4), 65–76."
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -63,6 +116,7 @@
       <div class="wrap">
         <a href="../" class="paper-back">&larr; Research index</a>
         <h1 class="paper-title">Per-Layer Embedding (PLE) Memory Accounting on 8 GiB-Class Unified-Memory Edge Silicon</h1>
+        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; https://lastelle.ai/research/ple-edge-memory-accounting/</p>
         <div class="paper-meta-bar">
           <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-N-002</p></div>
           <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Edge AI &amp; Memory</p></div>
@@ -85,6 +139,7 @@
                 <li><a href="#sec-4">4. Hardware Qualification Checklist</a></li>
                 <li><a href="#sec-refs">References</a></li>
               </ol>
+              <a href="LST-N-002.pdf" class="paper-pdf-link" download>Download PDF &darr;</a>
             </div>
           </aside>
 
