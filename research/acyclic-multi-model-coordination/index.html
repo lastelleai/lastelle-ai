@@ -16,6 +16,7 @@
   <meta name="citation_technical_report_institution" content="Lastelle AI" />
   <meta name="citation_fulltext_html_url" content="https://lastelle.ai/research/acyclic-multi-model-coordination/" />
   <meta name="citation_pdf_url" content="https://lastelle.ai/research/acyclic-multi-model-coordination/LST-R-003.pdf" />
+  <meta name="citation_doi" content="10.5281/zenodo.25487443" />
   <meta name="citation_language" content="en" />
   <meta name="theme-color" content="#F2F2F0" />
   <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
@@ -33,6 +34,7 @@
   "description": "A vendor-neutral local coordination architecture over MCP and single-transaction SQLite WAL enforcing acyclic DAG scheduling, ownership isolation, explicit-ack cursors, and keyed post-quantum mutation logs.",
   "abstract": "Multi-agent engineering frameworks commonly bind coordination state to a single model vendor’s runtime, hand off tasks via unstructured chat transcripts, and omit mechanical invariants for dependency ordering, ownership, or crash-safe message delivery. This specification defines a minimal, vendor-neutral local coordination architecture built on a Model Context Protocol (MCP) bus [1] backed by a single transactional SQLite database in Write-Ahead Logging (WAL) mode [2]. Heterogeneous models from competing providers collaborate over five formally checkable primitives: a shared mission envelope, a cycle-checked Directed Acyclic Graph (DAG) of work nodes, creator-locked ownership authenticated via constant-time capability verification, explicit-acknowledgment unread cursors, and a keyed post-quantum hash-chained mutation ledger (SHA3-512 [4] + KMAC256 [5]) committed inside the same SQLite transaction to eliminate dual-store crash splits.",
   "url": "https://lastelle.ai/research/acyclic-multi-model-coordination/",
+  "sameAs": "https://doi.org/10.5281/zenodo.25487443",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://lastelle.ai/research/acyclic-multi-model-coordination/"
@@ -63,6 +65,7 @@
     "encodingFormat": "application/pdf"
   },
   "codeRepository": "https://github.com/lastelleai/lastelle-research-proofs/blob/main/lean/LastelleResearch/LSTR003.lean",
+  "isBasedOn": "https://doi.org/10.5281/zenodo.25486293",
   "citation": [
     "Model Context Protocol Specification (JSON-RPC 2.0 Transport & Tool Schema). Open MCP Specification.",
     "Hipp, D. R. SQLite Write-Ahead Logging (WAL) & Locking Documentation. SQLite Consortium.",
@@ -121,7 +124,7 @@
       <div class="wrap">
         <a href="../" class="paper-back">&larr; Research index</a>
         <h1 class="paper-title">Vendor-Neutral Multi-Model Coordination Over Acyclic Work Graphs</h1>
-        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; https://lastelle.ai/research/acyclic-multi-model-coordination/</p>
+        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; ORCID 0009-0002-8980-0241 &middot; DOI: 10.5281/zenodo.25487443</p>
         <div class="paper-meta-bar">
           <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-R-003</p></div>
           <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Distributed Agent Systems</p></div>
@@ -299,6 +302,7 @@
   number      = {LST-R-003},
   year        = {2026},
   month       = dec,
+  doi         = {10.5281/zenodo.25487443},
   url         = {https://lastelle.ai/research/acyclic-multi-model-coordination/}
 }</pre>
             </details>

@@ -16,6 +16,7 @@
   <meta name="citation_technical_report_institution" content="Lastelle AI" />
   <meta name="citation_fulltext_html_url" content="https://lastelle.ai/research/ple-edge-memory-accounting/" />
   <meta name="citation_pdf_url" content="https://lastelle.ai/research/ple-edge-memory-accounting/LST-N-002.pdf" />
+  <meta name="citation_doi" content="10.5281/zenodo.25487727" />
   <meta name="citation_language" content="en" />
   <meta name="theme-color" content="#F2F2F0" />
   <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
@@ -33,6 +34,7 @@
   "description": "Analytical memory accounting for Per-Layer Embedding (PLE) transformers on 8 GiB Unified Memory Architecture edge devices.",
   "abstract": "Edge-optimized transformer families such as Google’s Gemma 4 E-series introduce Per-Layer Embeddings (PLE) [1] to expand representational capacity without increasing active matrix-multiplication FLOPs. Because PLE tensors are accessed via table gathers rather than dense GEMMs, model names report effective parameter counts (E2B: 2.3B effective; E4B: 4.5B effective) rather than total resident weights (5.1B and 8.0B). On discrete-VRAM workstations, Roofline arithmetic intensity [3] favors offloading lookup tables to abundant host DRAM. On 8 GiB Unified Memory Architecture (UMA) edge silicon, however, CPU and accelerator share one physical LPDDR pool — so host offload reclaims zero physical bytes. All memory footprints in this note are analytical derivations from published Gemma 4 specifications [1, 2] and illustrative nominal reserves, not live board RSS measurements.",
   "url": "https://lastelle.ai/research/ple-edge-memory-accounting/",
+  "sameAs": "https://doi.org/10.5281/zenodo.25487727",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://lastelle.ai/research/ple-edge-memory-accounting/"
@@ -63,6 +65,7 @@
     "encodingFormat": "application/pdf"
   },
   "codeRepository": "https://github.com/lastelleai/lastelle-research-proofs/blob/main/lean/LastelleResearch/LSTN002.lean",
+  "isBasedOn": "https://doi.org/10.5281/zenodo.25486293",
   "citation": [
     "Google DeepMind (2026). Gemma 4 Model Architecture & Technical Specifications (E2B / E4B Per-Layer Embeddings, hidden_size_per_layer_input, 262,144 vocabulary).",
     "Hugging Face transformers Gemma 4 Modeling & Configuration Reference (embed_tokens_per_layer, per_layer_model_projection).",
@@ -119,7 +122,7 @@
       <div class="wrap">
         <a href="../" class="paper-back">&larr; Research index</a>
         <h1 class="paper-title">Per-Layer Embedding (PLE) Memory Accounting on 8 GiB-Class Unified-Memory Edge Silicon</h1>
-        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; https://lastelle.ai/research/ple-edge-memory-accounting/</p>
+        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; ORCID 0009-0002-8980-0241 &middot; DOI: 10.5281/zenodo.25487727</p>
         <div class="paper-meta-bar">
           <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-N-002</p></div>
           <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Edge AI &amp; Memory</p></div>
@@ -302,6 +305,7 @@
   number      = {LST-N-002},
   year        = {2026},
   month       = dec,
+  doi         = {10.5281/zenodo.25487727},
   url         = {https://lastelle.ai/research/ple-edge-memory-accounting/}
 }</pre>
             </details>

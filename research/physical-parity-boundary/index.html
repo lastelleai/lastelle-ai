@@ -16,6 +16,7 @@
   <meta name="citation_technical_report_institution" content="Lastelle AI" />
   <meta name="citation_fulltext_html_url" content="https://lastelle.ai/research/physical-parity-boundary/" />
   <meta name="citation_pdf_url" content="https://lastelle.ai/research/physical-parity-boundary/LST-R-005.pdf" />
+  <meta name="citation_doi" content="10.5281/zenodo.25487573" />
   <meta name="citation_language" content="en" />
   <meta name="theme-color" content="#F2F2F0" />
   <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
@@ -33,6 +34,7 @@
   "description": "Machine-checked causal inference-delay stabilizability, delayed-ZOH sampled-data passivity, Le Cam metrological nullspaces, Painlevé and Stribeck contact boundaries, quantized pre-commit energy tanks, and the 6-regime phase diagram for learned world models in physical control.",
   "abstract": "Contemporary embodied-AI and robotics pipelines largely treat the sim-to-real gap as a prediction-scaling problem — training larger video or latent world models and running faster multibody physics engines on the implicit premise that driving one-step prediction error ϵwm → 0 converges to closed-loop physical mastery. This paper proves from first principles that closed-loop physical parity is not a curve-fitting ceiling, but the intersection of five independent physical invariants governed by causality, sampled-data energy conservation, estimation/observability geometry, non-smooth contact mechanics, and contraction rate. We establish six exact algebraic theorems — every core identity and real-arithmetic inequality machine-checked in standalone Lean 4.16.0 (17 audited theorems, standard kernel axioms only, zero admitted goals) and native Z3 4.13.3 QF_NRA (13 universal nonlinear real-arithmetic proofs plus a positive Corridor-VI feasibility witness): (1) an exact non-asymptotic causal delay–saturation iff bound (ū ≥ ρd+1w̄) and minimax tracking ceiling across arbitrary nonlinear/neural causal policies; (2) a trigonometry-free finite-horizon telescoping extension of Colgate–Schenkel sampled-data passivity to d-step world-model inference latency (τ = dTs), including the virtual-damping-independent stiffness ceiling K ≤ 2b / (τ + Ts); (3) a two-point Le Cam minimax floor closing the pretrained-prior loophole over projective mass-scale and free-space contact nullspaces; (4) exact algebraic Painlevé bifurcation (κ2μ2 > 4(1 + κ)) and zero-calculus degree-8 bivariate Stribeck monotonicity (64vS2bv2 ≥ 27fN2(μs − μk)2) boundaries; (5) exact open-loop vs. contracting H-step autoregressive rollout bounds; and (6) falsification and exact hardware-coupled repair of dual-rate energy-tank + empirical-residual wrappers via the Scalar Tank Deadlock-vs-Shatter Impossibility (2keffWtask > Fsafe2), a Quantized Pre-Commit ZOH Tank Gate (Tfu2 / (4αBres) + 2|u|Δq ≤ Tk) eliminating both intra-sample ZOH overdrafts and encoder-quantization leaks, and an arbitrary-nonlinear-contact series-compliance rescue law (kseries ≤ Fsafe2 / (meffvpeak2)). Five polynomial feasibility predicates (C1–C5) partition closed-loop world-model control into six mutually exclusive regimes — demonstrating that for any fixed hardware and inner-loop architecture, scaling offline world-model accuracy only moves one of the five failure regimes while increasing inference latency df degrades three of the others.",
   "url": "https://lastelle.ai/research/physical-parity-boundary/",
+  "sameAs": "https://doi.org/10.5281/zenodo.25487573",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://lastelle.ai/research/physical-parity-boundary/"
@@ -63,6 +65,7 @@
     "encodingFormat": "application/pdf"
   },
   "codeRepository": "https://github.com/lastelleai/lastelle-research-proofs/blob/main/lean/LastelleResearch/LSTR005.lean",
+  "isBasedOn": "https://doi.org/10.5281/zenodo.25486293",
   "citation": [
     "Bode, H. W. (1945). Network Analysis and Feedback Amplifier Design. D. Van Nostrand Company, New York.",
     "Freudenberg, J. S., & Looze, D. P. (1985). Right half plane poles and zeros and design tradeoffs in feedback systems. IEEE Transactions on Automatic Control, 30(6), 555–565.",
@@ -140,7 +143,7 @@
       <div class="wrap">
         <a href="../" class="paper-back">&larr; Research index</a>
         <h1 class="paper-title">The Physical Parity Boundary: Causal Delay, Metrological Nullspaces, and Sampled-Data Passivity Limits of World-Model Control</h1>
-        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; https://lastelle.ai/research/physical-parity-boundary/</p>
+        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; ORCID 0009-0002-8980-0241 &middot; DOI: 10.5281/zenodo.25487573</p>
         <div class="paper-meta-bar">
           <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-R-005</p></div>
           <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Control Theory, Mechanics &amp; Formal Verification</p></div>
@@ -623,6 +626,7 @@
   number      = {LST-R-005},
   year        = {2026},
   month       = dec,
+  doi         = {10.5281/zenodo.25487573},
   url         = {https://lastelle.ai/research/physical-parity-boundary/}
 }</pre>
             </details>

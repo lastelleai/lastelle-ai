@@ -16,6 +16,7 @@
   <meta name="citation_technical_report_institution" content="Lastelle AI" />
   <meta name="citation_fulltext_html_url" content="https://lastelle.ai/research/multibody-contact-conditioning/" />
   <meta name="citation_pdf_url" content="https://lastelle.ai/research/multibody-contact-conditioning/LST-N-001.pdf" />
+  <meta name="citation_doi" content="10.5281/zenodo.25487663" />
   <meta name="citation_language" content="en" />
   <meta name="theme-color" content="#F2F2F0" />
   <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
@@ -33,6 +34,7 @@
   "description": "Delassus-operator conditioning under 10,000:1 mass ratios, explicit ODE stability limits, Project Chrono ADMM saddle-point solves vs. HHT-alpha, soft-constraint limits, and cross-platform solver qualification.",
   "abstract": "Precision mechanisms routinely couple lightweight fasteners, retaining rings, shims, or flexure elements (m ~ 10−4 kg) directly against heavy structural frames or rotors (m ~ 100 kg), producing translational mass ratios of 104:1 and rotational inertia ratios exceeding 106:1 alongside mixed metallic–polymer contact stiffnesses (E ∈ [2, 210] GPa). Under these regimes, two common robotics simulation defaults break down: explicit time integration collapses under stiff ODE spectral stability limits (Δtcrit ~ 10−6 s), and first-order splitting solvers (PGS/Jacobi) or soft-constraint approximations introduce unphysical interpenetration and clearance drift. This note analyzes the Delassus-operator conditioning mechanisms, contrasts Non-Smooth Contact (NSC + ADMM KKT saddle-point factorization [1]) against Smooth Contact (SMC + implicit HHT-α [3]), defines the boundary where soft-convex robotics engines (MuJoCo [4]) lose precision on hard-contact clearance checks, and documents cross-platform linear-solver constraints following Intel oneAPI MKL’s 2024 macOS discontinuation [5] and MIT Drake’s Intel macOS sunset [6].",
   "url": "https://lastelle.ai/research/multibody-contact-conditioning/",
+  "sameAs": "https://doi.org/10.5281/zenodo.25487663",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://lastelle.ai/research/multibody-contact-conditioning/"
@@ -63,6 +65,7 @@
     "encodingFormat": "application/pdf"
   },
   "codeRepository": "https://github.com/lastelleai/lastelle-research-proofs/blob/main/lean/LastelleResearch/LSTN001.lean",
+  "isBasedOn": "https://doi.org/10.5281/zenodo.25486293",
   "citation": [
     "Tasora, A., Mangoni, D., Benatti, S., & Garziera, R. (2021). Solving variational inequalities and cone complementarity problems in nonsmooth dynamics using the alternating direction method of multipliers. International Journal for Numerical Methods in Engineering, 122(16), 4093–4113.",
     "Anitescu, M., & Tasora, A. (2010). An iterative approach for cone complementarity problems for nonsmooth dynamics. Computational Optimization and Applications, 47(2), 207–235.",
@@ -122,7 +125,7 @@
       <div class="wrap">
         <a href="../" class="paper-back">&larr; Research index</a>
         <h1 class="paper-title">Hard-Contact Multibody Solver Conditioning Under Extreme Mass Ratios (10,000:1)</h1>
-        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; https://lastelle.ai/research/multibody-contact-conditioning/</p>
+        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; ORCID 0009-0002-8980-0241 &middot; DOI: 10.5281/zenodo.25487663</p>
         <div class="paper-meta-bar">
           <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-N-001</p></div>
           <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Computational Physics</p></div>
@@ -291,6 +294,7 @@
   number      = {LST-N-001},
   year        = {2026},
   month       = dec,
+  doi         = {10.5281/zenodo.25487663},
   url         = {https://lastelle.ai/research/multibody-contact-conditioning/}
 }</pre>
             </details>
