@@ -43,6 +43,7 @@ Open technical publications available at https://lastelle.ai/research/ (separate
 - **LST-R-002** — *REV-STD-001: Blind Cross-Model Verification and Experiment-Settled Defect Adjudication* (https://lastelle.ai/research/blind-cross-model-verification/)
 - **LST-R-003** — *Vendor-Neutral Multi-Model Coordination Over Acyclic Work Graphs* (https://lastelle.ai/research/acyclic-multi-model-coordination/)
 - **LST-R-004** — *The Partial-Formalization Phase Boundary: Exact Compute-Allocation Thresholds Between Incomplete Formal Specifications and Correlated Judge Panels* (https://lastelle.ai/research/partial-formalization-phase-boundary/)
+- **LST-R-005** — *The Physical Parity Boundary: Causal Delay, Metrological Nullspaces, and Sampled-Data Passivity Limits of World-Model Control* (https://lastelle.ai/research/physical-parity-boundary/)
 - **LST-N-001** — *Hard-Contact Multibody Solver Conditioning Under Extreme Mass Ratios (10,000:1)* (https://lastelle.ai/research/multibody-contact-conditioning/)
 - **LST-N-002** — *Per-Layer Embedding (PLE) Memory Accounting on 8 GiB-Class Unified-Memory Edge Silicon* (https://lastelle.ai/research/ple-edge-memory-accounting/)
 - **LST-N-003** — *Clean-Room Copyleft Isolation and Permissive Post-Quantum Cryptographic Hygiene for Hardware–Software Systems* (https://lastelle.ai/research/clean-room-copyleft-pqc-hygiene/)

@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LST-R-005: The Physical Parity Boundary | Lastelle AI Research</title>
+  <meta name="description" content="Machine-checked causal inference-delay stabilizability, delayed-ZOH sampled-data passivity, Le Cam metrological nullspaces, Painlevé and Stribeck contact boundaries, quantized pre-commit energy tanks, and the 6-regime phase diagram for learned world models in physical control." />
+  <meta name="author" content="Damien Rosecraft" />
+  <link rel="canonical" href="https://lastelle.ai/research/physical-parity-boundary/" />
+  <meta name="theme-color" content="#F2F2F0" />
+  <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
+  <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../css/site.css" />
+</head>
+<body>
+
+  <header class="topbar" id="masthead">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <a href="../../" class="brand" id="masthead-brand" aria-label="Lastelle AI Home">
+          <img src="../../lastelle-wordmark-logo-black-4096.png" alt="Lastelle AI" class="brand-img" />
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../#works" class="nav-link">Works</a>
+        <a href="../" class="nav-link" data-active="true">Research</a>
+        <a href="../../#mission" class="nav-link">Mission</a>
+        <a href="../../#about" class="nav-link">About</a>
+        <a href="../../#index" class="nav-link">FAQ</a>
+        <a href="../../#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="star-transit" class="star-transit" aria-hidden="true">
+    <div class="star-carrier"><span class="star-tail"></span><span class="star-carrier-mark"></span></div>
+  </div>
+
+  <div id="star-nav" class="star-nav" data-visible="false" data-open="false">
+    <button type="button" id="star-tab" class="star-trigger" aria-expanded="false" aria-controls="star-menu" aria-label="Open paper navigation">
+      <span class="star-trigger-mark" aria-hidden="true"></span>
+    </button>
+    <nav id="star-menu" class="star-menu" aria-label="Paper navigation">
+      <div class="star-menu-head">
+        <span>LST-R-005</span>
+        <a href="#top" class="star-menu-top" data-star-link>Top &uarr;</a>
+      </div>
+      <div class="star-menu-list">
+        <a href="../" class="star-menu-link" data-star-link><span>Research Index</span><span class="star-menu-idx">&larr;</span></a>
+        <a href="#sec-1" class="star-menu-link" data-star-link><span>Multi-Invariant Parity</span><span class="star-menu-idx">01</span></a>
+        <a href="#sec-2" class="star-menu-link" data-star-link><span>Causal Delay Ceiling</span><span class="star-menu-idx">02</span></a>
+        <a href="#sec-3" class="star-menu-link" data-star-link><span>Delayed-ZOH Passivity</span><span class="star-menu-idx">03</span></a>
+        <a href="#sec-4" class="star-menu-link" data-star-link><span>Metrology Nullspaces</span><span class="star-menu-idx">04</span></a>
+        <a href="#sec-5" class="star-menu-link" data-star-link><span>Painlev&eacute; &amp; Stribeck</span><span class="star-menu-idx">05</span></a>
+        <a href="#sec-7" class="star-menu-link" data-star-link><span>Quantized Tanks</span><span class="star-menu-idx">07</span></a>
+        <a href="#sec-8" class="star-menu-link" data-star-link><span>6-Regime Phase Diagram</span><span class="star-menu-idx">08</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="frame-section paper-head">
+      <div class="wrap">
+        <a href="../" class="paper-back">&larr; Research index</a>
+        <h1 class="paper-title">The Physical Parity Boundary: Causal Delay, Metrological Nullspaces, and Sampled-Data Passivity Limits of World-Model Control</h1>
+        <div class="paper-meta-bar">
+          <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-R-005</p></div>
+          <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Control Theory, Mechanics &amp; Formal Verification</p></div>
+          <div><p class="paper-meta-k">Published</p><p class="paper-meta-v mono">2026-12-21</p></div>
+          <div><p class="paper-meta-k">Scope</p><p class="paper-meta-v">Lean 4.16.0 &amp; Z3 QF_NRA &middot; Public</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-section paper-body-section">
+      <div class="wrap">
+        <div class="grid-12">
+          <aside class="span-4 col-left paper-rail">
+            <div class="paper-rail-inner">
+              <p class="tag">Contents</p>
+              <ol class="toc-list">
+                <li><a href="#sec-1">1. Multi-Invariant Physical Parity</a></li>
+                <li><a href="#sec-2">2. Causal Delay Stabilizability</a></li>
+                <li><a href="#sec-3">3. Delayed-ZOH Passivity Ceiling</a></li>
+                <li><a href="#sec-4">4. Metrological Nullspace Floor</a></li>
+                <li><a href="#sec-5">5. Painlev&eacute; &amp; Stribeck Boundaries</a></li>
+                <li><a href="#sec-6">6. Rollout Drift vs. Contraction</a></li>
+                <li><a href="#sec-7">7. Quantized Energy-Tank Gating</a></li>
+                <li><a href="#sec-8">8. 6-Regime Phase Diagram</a></li>
+                <li><a href="#sec-9">9. Scope Boundaries</a></li>
+                <li><a href="#sec-refs">References</a></li>
+              </ol>
+            </div>
+          </aside>
+
+          <article class="span-8 col-right paper-prose">
+            <div class="paper-abstract-box">
+              <span class="tag">Abstract</span>
+              <p>
+                Contemporary embodied-AI and robotics pipelines largely treat the sim-to-real gap as a prediction-scaling problem &mdash; training larger video or latent world models and running faster multibody physics engines on the implicit premise that driving one-step prediction error &varepsilon;<sub>wm</sub> &rarr; 0 converges to closed-loop physical mastery. This paper proves from first principles that <strong>closed-loop physical parity is not a curve-fitting ceiling, but the intersection of five independent physical invariants</strong> governed by causality, sampled-data energy conservation, estimation/observability geometry, non-smooth contact mechanics, and contraction rate. We establish six exact algebraic theorems &mdash; every core identity and real-arithmetic inequality machine-checked in standalone <strong>Lean 4.16.0</strong> (17 audited theorems, standard kernel axioms only, zero admitted goals) and native <strong>Z3 4.13.3 <code>QF_NRA</code></strong> (13 universal nonlinear real-arithmetic proofs plus a positive Corridor-VI feasibility witness): (1) an exact non-asymptotic causal delay&ndash;saturation <em>iff</em> bound (<em>u&#x0304;</em> &ge; &rho;<sup><em>d</em>+1</sup><em>w&#x0304;</em>) and minimax tracking ceiling across arbitrary nonlinear/neural causal policies; (2) a trigonometry-free finite-horizon telescoping extension of Colgate&ndash;Schenkel sampled-data passivity to <em>d</em>-step world-model inference latency (&tau; = <em>dT<sub>s</sub></em>), including the virtual-damping-independent stiffness ceiling <em>K</em> &le; 2<em>b</em> / (&tau; + <em>T<sub>s</sub></em>); (3) a two-point Le Cam minimax floor closing the pretrained-prior loophole over projective mass-scale and free-space contact nullspaces; (4) exact algebraic Painlev&eacute; bifurcation (&kappa;<sup>2</sup>&mu;<sup>2</sup> &gt; 4(1 + &kappa;)) and zero-calculus degree-8 bivariate Stribeck monotonicity (64<em>v<sub>S</sub></em><sup>2</sup><em>b<sub>v</sub></em><sup>2</sup> &ge; 27<em>f<sub>N</sub></em><sup>2</sup>(&mu;<sub><em>s</em></sub> &minus; &mu;<sub><em>k</em></sub>)<sup>2</sup>) boundaries; (5) exact open-loop vs. contracting <em>H</em>-step autoregressive rollout bounds; and (6) falsification and exact hardware-coupled repair of dual-rate energy-tank + empirical-residual wrappers via the <strong>Scalar Tank Deadlock-vs-Shatter Impossibility</strong> (2<em>k</em><sub>eff</sub><em>W</em><sub>task</sub> &gt; <em>F</em><sub>safe</sub><sup>2</sup>), a <strong>Quantized Pre-Commit ZOH Tank Gate</strong> (<em>T<sub>f</sub>u</em><sup>2</sup> / (4&alpha;<em>B</em><sub>res</sub>) + 2|<em>u</em>|&Delta;<sub><em>q</em></sub> &le; <em>T<sub>k</sub></em>) eliminating both intra-sample ZOH overdrafts and encoder-quantization leaks, and an <strong>arbitrary-nonlinear-contact series-compliance rescue law</strong> (<em>k</em><sub>series</sub> &le; <em>F</em><sub>safe</sub><sup>2</sup> / (<em>m</em><sub>eff</sub><em>v</em><sub>peak</sub><sup>2</sup>)). Five polynomial feasibility predicates (<em>C</em><sub>1</sub>&ndash;<em>C</em><sub>5</sub>) partition closed-loop world-model control into six mutually exclusive regimes &mdash; demonstrating that for any fixed hardware and inner-loop architecture, scaling offline world-model accuracy only moves <strong>one of the five failure regimes</strong> while increasing inference latency <em>d<sub>f</sub></em> degrades three of the others.
+              </p>
+            </div>
+
+            <h2 id="sec-1">1. Closed-Loop Physical Parity as a Multi-Invariant Intersection</h2>
+            <p>
+              Consider a physical mechanical plant governed by continuous-time rigid/compliant multibody dynamics with unilateral frictional contact,
+            </p>
+            <div class="eq-block">
+              <span class="eq-math"><var>M</var>(<var>q</var>; &theta;<sub>dyn</sub>)<var>q&#x0308;</var> + <var>C</var>(<var>q</var>, <var>q&#x0307;</var>; &theta;<sub>dyn</sub>)<var>q&#x0307;</var> + <var>D</var>(<var>q&#x0307;</var>; &theta;<sub>fric</sub>) + <var>g</var>(<var>q</var>; &theta;<sub>dyn</sub>) = &tau;<sub>act</sub> + <var>J<sub>c</sub></var>(<var>q</var>)<sup>&top;</sup>&lambda;<sub><em>c</em></sub>(<var>q</var>, <var>q&#x0307;</var>; &theta;<sub>contact</sub>) + <var>f</var><sub>ext</sub></span>
+              <span class="eq-num">(1)</span>
+            </div>
+            <p>
+              interconnected through a digital Zero-Order Hold (ZOH) of fast inner-loop period <em>T<sub>f</sub></em> &gt; 0, integer sensing-inference-actuation latency <em>d<sub>f</sub></em> &isin; &#x2115; (&tau;<sub><em>f</em></sub> = <em>d<sub>f</sub>T<sub>f</sub></em>), quantized position/state metrology (worst-case increment error &Delta;<sub><em>q</em></sub> &ge; 0, sensor covariance &Sigma;<sub><em>y</em></sub> &succ; 0), and a slower learned world-model planner operating at period <em>T<sub>w</sub></em> = <em>M</em><sub>rate</sub><em>T<sub>f</sub></em> over autoregressive horizon <em>H</em> &ge; 1 with one-step prediction mismatch &varepsilon;<sub>wm</sub> &ge; 0.
+            </p>
+            <p>
+              Classical literature addresses individual facets of Equation (1) in distinct subfields: frequency-domain feedback sensitivity limits [1, 2], continuous-time dissipativity [3], sampled-data haptic virtual-wall passivity [4, 5, 6], discrete port-Hamiltonian systems and virtual energy tanks [7, 8, 9, 10], statistical minimax estimation and inertial parameter identification [11, 12, 13], nonsmooth frictional contact mechanics [14, 15, 16, 17, 18], and nonlinear contraction / input-to-state stability [19, 20, 21]. The goal of <code>LST-R-005</code> is to unify these foundations into a single <strong>algebraically closed, machine-checked theory of closed-loop physical parity</strong> &mdash; explicitly crediting every classical precursor while closing the exact hardware-faithfulness gaps (inference latency, encoder quantization, nonlinear contact, and energy-tank deadlock-vs-shatter) where naive learned-world-model wrappers fail on real machines.
+            </p>
+
+            <h2 id="sec-2">2. Theorem 1: Causal Inference-Delay Stabilizability &amp; Minimax Tracking Ceiling</h2>
+            <p>
+              In continuous time, pure loop delay <em>e</em><sup>&minus;<em>s</em>&tau;</sup> does not alter the unweighted Bode sensitivity integral when loop relative degree is &ge; 2 [1, 2], yet by the Maximum Modulus Principle applied to <em>T&#x0303;</em>(<em>s</em>) = <em>e</em><sup><em>s</em>&tau;</sup><em>T</em>(<em>s</em>) on Re(<em>s</em>) &ge; 0, any open-loop unstable pole <em>p</em> (Re(<em>p</em>) &gt; 0) forces &#x2016;<em>T</em>&#x2016;<sub>&infin;</sub> &ge; <em>e</em><sup>Re(<em>p</em>)&tau;</sup> and &#x2016;<em>S</em>&#x2016;<sub>&infin;</sub> &ge; <em>e</em><sup>Re(<em>p</em>)&tau;</sup> &minus; 1 for every stabilizing LTI controller. Extending causality directly to <strong>arbitrary nonlinear or neural world-model policies</strong> under actuator saturation yields an exact discrete-time <em>iff</em> ceiling.
+            </p>
+            <div class="theorem-box">
+              <span class="tag">Theorem 1 &middot; Causal Inference-Delay Stabilizability &amp; Minimax Ceiling</span>
+              <p>
+                Consider an unstable scalar discrete plant mode (or the left-eigenvector projection <em>w<sub>L</sub></em><sup>&top;</sup><em>A</em> = &rho;<em>w<sub>L</sub></em><sup>&top;</sup> of a multi-DOF unstable eigenmode):
+              </p>
+              <div class="eq-block">
+                <span class="eq-math"><var>x</var><sub><var>k</var>+1</sub> = &rho;<var>x<sub>k</sub></var> + <var>u<sub>k</sub></var> + <var>w<sub>k</sub></var>, &nbsp;&nbsp; <var>x</var><sub>0</sub> = 0, &nbsp;&nbsp; &rho; &gt; 1, &nbsp;&nbsp; |<var>u<sub>k</sub></var>| &le; <var>u&#x0304;</var>, &nbsp;&nbsp; |<var>w<sub>k</sub></var>| &le; <var>w&#x0304;</var></span>
+                <span class="eq-num">(2)</span>
+              </div>
+              <p>
+                with integer causal latency <em>d</em> &isin; &#x2115; such that <em>u<sub>k</sub></em> = &pi;<sub><em>k</em></sub>(<em>x</em><sub>0</sub>, &hellip;, <em>x</em><sub><em>k</em>&minus;<em>d</em></sub>) is any deterministic function of measurements up to step <em>k</em> &minus; <em>d</em> (empty argument for <em>k</em> &lt; <em>d</em>). Define the causal predictor <em>z<sub>k</sub></em> := &rho;<sup><em>d</em></sup><em>x</em><sub><em>k</em>&minus;<em>d</em></sub> + &sum;<sub><em>i</em>=1</sub><sup><em>d</em></sup> &rho;<sup><em>i</em>&minus;1</sup><em>u</em><sub><em>k</em>&minus;<em>i</em></sub> for <em>k</em> &ge; <em>d</em>. Then:
+              </p>
+              <ol>
+                <li>
+                  <strong>Exact Predictor Reduction (All <em>d</em>, <em>k</em> &ge; <em>d</em>, All Policies &pi;):</strong>
+                  <div class="eq-block">
+                    <span class="eq-math"><var>x<sub>k</sub></var> &minus; <var>z<sub>k</sub></var> = &sum;<sub><var>i</var>=1</sub><sup><var>d</var></sup> &rho;<sup><var>i</var>&minus;1</sup><var>w</var><sub><var>k</var>&minus;<var>i</var></sub>, &nbsp;&nbsp;&nbsp; <var>z</var><sub><var>k</var>+1</sub> = &rho;<var>z<sub>k</sub></var> + <var>u<sub>k</sub></var> + &rho;<sup><var>d</var></sup><var>w</var><sub><var>k</var>&minus;<var>d</var></sub></span>
+                    <span class="eq-num">(3)</span>
+                  </div>
+                </li>
+                <li>
+                  <strong>Necessary &amp; Sufficient Causal Stabilizability (<em>iff</em>):</strong> There exists a causal policy &pi; keeping sup<sub><em>k</em>&ge;0</sub> sup<sub>&#x2016;<em>w</em>&#x2016;<sub>&infin;</sub>&le;<em>w&#x0304;</em></sub> |<em>x<sub>k</sub></em>| &lt; &infin; <strong>if and only if</strong>
+                  <div class="eq-block">
+                    <span class="eq-math"><var>u&#x0304;</var> &ge; &rho;<sup><var>d</var>+1</sup><var>w&#x0304;</var></span>
+                    <span class="eq-num">(4)</span>
+                  </div>
+                  Whenever <em>u&#x0304;</em> &lt; &rho;<sup><em>d</em>+1</sup><em>w&#x0304;</em>, setting &delta; := &rho;<sup><em>d</em>+1</sup><em>w&#x0304;</em> &minus; <em>u&#x0304;</em> &gt; 0, every causal policy admits an admissible disturbance sequence forcing exponential divergence |<em>z</em><sub><em>d</em>+1+<em>N</em></sub>| &ge; &rho;<sup><em>d</em></sup><em>w&#x0304;</em> + &delta;(&rho;<sup><em>N</em></sup> &minus; 1) / (&rho; &minus; 1) &rarr; +&infin;.
+                </li>
+                <li>
+                  <strong>Exact Minimax Tracking Floor:</strong> Whenever <em>u&#x0304;</em> &ge; &rho;<sup><em>d</em>+1</sup><em>w&#x0304;</em>,
+                  <div class="eq-block">
+                    <span class="eq-math">inf<sub>&pi; causal</sub> sup<sub><var>k</var>&ge;<var>d</var>+1</sub> sup<sub>&#x2016;<var>w</var>&#x2016;<sub>&infin;</sub>&le;<var>w&#x0304;</var></sub> |<var>x<sub>k</sub></var>| = <var>w&#x0304;</var>&thinsp;(&rho;<sup><var>d</var>+1</sup> &minus; 1) / (&rho; &minus; 1)</span>
+                    <span class="eq-num">(5)</span>
+                  </div>
+                  attained with exact equality by <em>u<sub>k</sub></em> = 0 (<em>k</em> &lt; <em>d</em>) and deadbeat predictor control <em>u<sub>k</sub></em> = &minus;&rho;<em>z<sub>k</sub></em> (<em>k</em> &ge; <em>d</em>).
+                </li>
+              </ol>
+            </div>
+            <p>
+              <em>Machine-checked proof:</em> <code>predictor_error_exact</code>, <code>predictor_recursion_exact</code>, <code>causal_divergence_step</code>, and <code>deadbeat_predictor_invariant</code> in <code>LSTR005.lean</code>; universal real-arithmetic divergence step in Z3 <code>QF_NRA</code> Query 14.
+            </p>
+            <p>
+              Evaluating Equations (4)&ndash;(5) on a representative unstable attitude/inverted-pendulum mode (<em>a</em> = 10 rad/s, loop period <em>T<sub>f</sub></em> = 5 ms, &rho; = <em>e</em><sup>0.05</sup> &approx; 1.051271) demonstrates how adding inference latency <em>d</em> collapses stabilizable margin exponentially &mdash; even for an <strong>oracle world model</strong> with &varepsilon;<sub>wm</sub> = 0:
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Inference Delay <em>d</em> (at 200 Hz)</th>
+                    <th>Total Causal Latency &tau; = <em>dT<sub>f</sub></em></th>
+                    <th>Min Authority <em>u&#x0304;</em>/<em>w&#x0304;</em> &ge; &rho;<sup><em>d</em>+1</sup></th>
+                    <th>Exact Minimax Floor sup|<em>x<sub>k</sub></em>|/<em>w&#x0304;</em></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><em>d</em> = 0</td><td>0.0 ms</td><td>1.0513</td><td>1.000</td></tr>
+                  <tr><td><em>d</em> = 1</td><td>5.0 ms</td><td>1.1052</td><td>2.051</td></tr>
+                  <tr><td><em>d</em> = 2</td><td>10.0 ms</td><td>1.1618</td><td>3.156</td></tr>
+                  <tr><td><em>d</em> = 5</td><td>25.0 ms</td><td>1.3499</td><td>6.824</td></tr>
+                  <tr><td><em>d</em> = 10</td><td>50.0 ms</td><td>1.7333</td><td>14.301</td></tr>
+                  <tr><td><em>d</em> = 20</td><td>100.0 ms</td><td>2.8577</td><td>36.232</td></tr>
+                  <tr><td><em>d</em> = 40</td><td>200.0 ms</td><td><strong>7.7679</strong></td><td><strong>132.002</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <em>Physical scope note:</em> Under time-varying inference jitter <em>d</em>(<em>k</em>) &isin; [<em>d</em><sub>min</sub>, <em>d</em><sub>max</sub>], fixed-delay buffering to <em>d</em><sub>max</sub> restores Theorem 1 with <em>d</em> = <em>d</em><sub>max</sub>. In multi-DOF non-normal systems (<em>A</em><sup>&top;</sup><em>A</em> &ne; <em>AA</em><sup>&top;</sup>), finite-horizon transient amplification &#x2016;<em>A<sup>k</sup></em>&#x2016; &gg; &rho;(<em>A</em>)<sup><em>k</em></sup> can still exceed &Delta;<sub>tol</sub> even when all eigenvalues satisfy |&rho;| &lt; 1.
+            </p>
+
+            <h2 id="sec-3">3. Theorem 2: Delayed-ZOH Passivity Ceiling (Trigonometry-Free Extension of Colgate&ndash;Schenkel)</h2>
+            <p>
+              Even when a mechanical plant is open-loop passive (&rho; &le; 1), Zero-Order Hold discretization converts a purely passive virtual spring <em>K</em> &gt; 0 into an active mechanical energy generator unless continuous-time physical viscous damping <em>b</em> &ge; 0 absorbs the discrete-time energy leak &mdash; the classical Colgate&ndash;Schenkel virtual-wall boundary <em>b</em> &gt; <em>KT<sub>s</sub></em>/2 + |<em>B</em>| [4], later extended for quantization, Coulomb friction, and delay in haptic rendering [5, 6]. Here we derive an exact, <strong>trigonometry-free finite-horizon polynomial telescoping identity</strong> extending ZOH passivity to arbitrary <em>d</em>-step world-model latency &tau; = <em>dT<sub>s</sub></em>, together with an exact virtual-damping-independent stiffness ceiling.
+            </p>
+            <p>
+              Consider a 1-DOF continuous mechanical port <em>mv&#x0307;</em>(<em>t</em>) + <em>bv</em>(<em>t</em>) = <em>f</em><sub>ext</sub>(<em>t</em>) &minus; <em>u<sub>k</sub></em> (<em>t</em> &isin; [<em>kT<sub>s</sub></em>, (<em>k</em>+1)<em>T<sub>s</sub></em>), <em>x<sub>j</sub></em> = 0 for <em>j</em> &le; 0) with ZOH impedance <em>u<sub>k</sub></em> = <em>Kx</em><sub><em>k</em>&minus;<em>d</em></sub> + (<em>B</em>/<em>T<sub>s</sub></em>)&Delta;<em>x</em><sub><em>k</em>&minus;<em>d</em>&minus;1</sub> (&Delta;<em>x<sub>k</sub></em> := <em>x</em><sub><em>k</em>+1</sub> &minus; <em>x<sub>k</sub></em>). By Cauchy&ndash;Schwarz, &int;<sub><em>kT<sub>s</sub></em></sub><sup>(<em>k</em>+1)<em>T<sub>s</sub></em></sup> <em>bv</em>(<em>t</em>)<sup>2</sup><em>dt</em> &ge; (<em>b</em>/<em>T<sub>s</sub></em>)(&Delta;<em>x<sub>k</sub></em>)<sup>2</sup> (tight for piecewise-constant velocity), so passivity from rest is equivalent to <em>W<sub>N</sub></em>(<em>b</em>, <em>K</em>, <em>B</em>, <em>d</em>) &ge; 0 for all <em>N</em> &ge; 1 and all {&Delta;<em>x<sub>k</sub></em>}, where:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math"><var>W<sub>N</sub></var>(<var>b</var>, <var>K</var>, <var>B</var>, <var>d</var>) := &sum;<sub><var>k</var>=0</sub><sup><var>N</var>&minus;1</sup> [ (<var>b</var>/<var>T<sub>s</sub></var>)(&Delta;<var>x<sub>k</sub></var>)<sup>2</sup> + (<var>Kx</var><sub><var>k</var>&minus;<var>d</var></sub> + (<var>B</var>/<var>T<sub>s</sub></var>)&Delta;<var>x</var><sub><var>k</var>&minus;<var>d</var>&minus;1</sub>)&Delta;<var>x<sub>k</sub></var> ]</span>
+              <span class="eq-num">(6)</span>
+            </div>
+            <div class="theorem-box">
+              <span class="tag">Theorem 2 &middot; Exact Delayed-ZOH Telescoping &amp; Absolute Stiffness Ceiling</span>
+              <p>Let <em>T<sub>s</sub></em> &gt; 0, <em>K</em> &gt; 0, <em>b</em> &ge; 0, <em>B</em> &isin; &#x211D;, and <em>d</em> &isin; &#x2115; (&tau; := <em>dT<sub>s</sub></em>).</p>
+              <ol>
+                <li>
+                  <strong>Exact Finite-Horizon Telescoping Identity (<em>B</em> = 0):</strong> For every <em>N</em> &ge; 1, <em>d</em> &isin; &#x2115;, and causal sequence {&Delta;<em>x<sub>k</sub></em>} (&Delta;<em>x<sub>j</sub></em> = 0 for <em>j</em> &lt; 0):
+                  <div class="eq-block">
+                    <span class="eq-math"><var>W<sub>N</sub></var>(<var>b</var>, <var>K</var>, 0, <var>d</var>) = <var>V<sub>N</sub></var> + &sum;<sub><var>k</var>=0</sub><sup><var>N</var>&minus;1</sup> [<var>b</var>/<var>T<sub>s</sub></var> &minus; <var>K</var>(<var>d</var> + 1/2)](&Delta;<var>x<sub>k</sub></var>)<sup>2</sup> + (<var>K</var>/2)&sum;<sub><var>m</var>=1</sub><sup><var>d</var></sup>&sum;<sub><var>k</var>=0</sub><sup><var>N</var>&minus;1</sup>(&Delta;<var>x<sub>k</sub></var> &minus; &Delta;<var>x</var><sub><var>k</var>&minus;<var>m</var></sub>)<sup>2</sup></span>
+                    <span class="eq-num">(7)</span>
+                  </div>
+                  with strictly non-negative composite potential + discrete delay-buffer storage <em>V<sub>N</sub></em> := (<em>K</em>/2)<em>x<sub>N</sub></em><sup>2</sup> + (<em>K</em>/2)&sum;<sub><em>m</em>=1</sub><sup><em>d</em></sup>&sum;<sub><em>j</em>=max(0, <em>N</em>&minus;<em>m</em>)</sub><sup><em>N</em>&minus;1</sup>(&Delta;<em>x<sub>j</sub></em>)<sup>2</sup> &ge; 0.
+                </li>
+                <li>
+                  <strong>Exact Delayed-Stiffness Passivity Threshold (<em>B</em> = 0, <em>iff</em>):</strong> <em>W<sub>N</sub></em>(<em>b</em>, <em>K</em>, 0, <em>d</em>) &ge; 0 holds for all <em>N</em>, {&Delta;<em>x<sub>k</sub></em>} <strong>if and only if</strong>
+                  <div class="eq-block">
+                    <span class="eq-math"><var>b</var> &ge; <var>KT<sub>s</sub></var>(<var>d</var> + 1/2) = <var>K</var>(&tau; + <var>T<sub>s</sub></var>/2)</span>
+                    <span class="eq-num">(8)</span>
+                  </div>
+                  Whenever <em>b</em> &lt; <em>K</em>(&tau; + <em>T<sub>s</sub></em>/2), the closed rational triangle wave of half-period <em>L</em> &gt; <em>d</em> (&Delta;<em>x<sub>k</sub></em> = +1 for 0 &le; <em>k</em> &lt; <em>L</em>, &minus;1 for <em>L</em> &le; <em>k</em> &lt; 2<em>L</em>) yields <em>W</em><sub>2<em>L</em></sub> = 2<em>L</em>[<em>b</em>/<em>T<sub>s</sub></em> &minus; <em>K</em>(<em>d</em> + 1/2)] + (3/2)<em>Kd</em>(<em>d</em> + 1) &lt; 0 for all sufficiently large <em>L</em>.
+                </li>
+                <li>
+                  <strong>Universal Virtual-Damping-Independent Stiffness Ceiling (&forall;<em>B</em> &isin; &#x211D;):</strong> Evaluating <em>W<sub>N</sub></em> on the long triangle wave (<em>L</em> &rarr; &infin;) requires <em>b</em> + <em>B</em> &ge; <em>KT<sub>s</sub></em>(<em>d</em> + 1/2), while repeating the periodic square-increment wave of half-period <em>L</em> = <em>d</em> + 1 cancels all <em>d</em> stiffness-lag cross-sums identically by exact antisymmetry (&sum;<sub><em>m</em>=1</sub><sup><em>d</em></sup> [(<em>d</em>+1) &minus; 2<em>m</em>] = 0) and inverts the virtual-damping sign, requiring <em>b</em> &minus; <em>B</em> &ge; <em>KT<sub>s</sub></em>/2. Adding both inequalities eliminates <em>B</em> identically:
+                  <div class="eq-block">
+                    <span class="eq-math"><var>K</var> &le; 2<var>b</var> / (<var>T<sub>s</sub></var>(<var>d</var> + 1)) = 2<var>b</var> / (&tau; + <var>T<sub>s</sub></var>)</span>
+                    <span class="eq-num">(9)</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <p>
+              <em>Machine-checked proof:</em> <code>posExt_lag_diff</code>, <code>zoh_delay_telescoping_exact</code>, <code>antisymmetric_lag_sum_zero</code>, and <code>zoh_b_independent_stiffness_ceiling</code> in <code>LSTR005.lean</code>; universal real-arithmetic elimination in Z3 <code>QF_NRA</code> Query 15.
+            </p>
+            <p>
+              At a 1 kHz loop (<em>T<sub>s</sub></em> = 1 ms) with <em>b</em> = 2.0 N&middot;s/m, adding 10 ms of world-model latency (<em>d</em> = 10) collapses the absolute passive stiffness ceiling by <strong>11&times;</strong>:
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Latency Steps <em>d</em> (<em>T<sub>s</sub></em> = 1 ms, <em>b</em> = 2.0 N&middot;s/m)</th>
+                    <th>Delay &tau;</th>
+                    <th>Max Stiffness <em>K</em><sub>max</sub> (<em>B</em> = 0)</th>
+                    <th>Absolute Ceiling <em>K</em><sub>abs</sub> (Any <em>B</em> &isin; &#x211D;)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><em>d</em> = 0 <em>(Colgate&ndash;Schenkel limit)</em></td><td>0.0 ms</td><td>4000.0 N/m</td><td>4000.0 N/m</td></tr>
+                  <tr><td><em>d</em> = 1</td><td>1.0 ms</td><td>1333.3 N/m</td><td>2000.0 N/m</td></tr>
+                  <tr><td><em>d</em> = 2</td><td>2.0 ms</td><td>800.0 N/m</td><td>1333.3 N/m</td></tr>
+                  <tr><td><em>d</em> = 5</td><td>5.0 ms</td><td>363.6 N/m</td><td>666.7 N/m</td></tr>
+                  <tr><td><em>d</em> = 10</td><td>10.0 ms</td><td>190.5 N/m</td><td>363.6 N/m</td></tr>
+                  <tr><td><em>d</em> = 20</td><td>20.0 ms</td><td><strong>97.6 N/m</strong></td><td><strong>190.5 N/m</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <em>Physical scope note:</em> Equation (9) assumes a rigid 1-DOF mechanical port without flexible structural resonances above Nyquist &pi;/<em>T<sub>s</sub></em> and fixed integer delay <em>d</em>; unbuffered variable delay jitter breaks the lag-cancellation identity in Equation (7) and requires fixed-delay buffering to <em>d</em><sub>max</sub>.
+            </p>
+
+            <h2 id="sec-4">4. Theorem 3: Metrological Minimax Floor &amp; Free-Space Observability Nullspace</h2>
+            <p>
+              A recurring premise in learned world models is that strong pretrained priors or biased neural estimators bypass classical Cram&eacute;r&ndash;Rao unbiased variance bounds. Applying Le Cam&rsquo;s two-point minimax method [11] to multibody parameter identification [12, 13] refutes that premise whenever admissible physical parameters lie inside the trajectory observability nullspace.
+            </p>
+            <div class="theorem-box">
+              <span class="tag">Theorem 3 &middot; Two-Point Minimax Metrology Floor &amp; Nullspace Impossibility</span>
+              <p>
+                Let &Theta; &sube; &#x211D;<sup><em>p</em></sup> be the admissible physical parameter set, &tau;<sub>task</sub>(&theta;) = <em>Y</em><sub>task</sub>&theta; &isin; &#x211D;<sup><em>m</em></sup> the target closed-loop inverse-dynamics or contact-force vector, and <em>y<sub>k</sub></em> = <em>h<sub>k</sub></em>(&theta;) + &eta;<sub><em>k</em></sub> (<em>k</em> = 1, &hellip;, <em>N</em>) with &eta;<sub><em>k</em></sub> ~ &#x1D4A9;(0, &Sigma;<sub><em>y</em></sub>) i.i.d. (&Sigma;<sub><em>y</em></sub> &succ; 0). Define <em>D<sub>N</sub></em>(&theta;<sub>1</sub>, &theta;<sub>2</sub>) := (&sum;<sub><em>k</em>=1</sub><sup><em>N</em></sup> (<em>h<sub>k</sub></em>(&theta;<sub>1</sub>) &minus; <em>h<sub>k</sub></em>(&theta;<sub>2</sub>))<sup>&top;</sup>&Sigma;<sub><em>y</em></sub><sup>&minus;1</sup>(<em>h<sub>k</sub></em>(&theta;<sub>1</sub>) &minus; <em>h<sub>k</sub></em>(&theta;<sub>2</sub>)))<sup>1/2</sup>. Then:
+              </p>
+              <ol>
+                <li>
+                  <strong>Pointwise Parallelogram Lower Bound:</strong> For any &tau;&#x0302; &isin; &#x211D;<sup><em>m</em></sup> and &theta;<sub>1</sub>, &theta;<sub>2</sub> &isin; &Theta;,
+                  <div class="eq-block">
+                    <span class="eq-math">&#x2016;&tau;&#x0302; &minus; <var>Y</var><sub>task</sub>&theta;<sub>1</sub>&#x2016;<sub>2</sub><sup>2</sup> + &#x2016;&tau;&#x0302; &minus; <var>Y</var><sub>task</sub>&theta;<sub>2</sub>&#x2016;<sub>2</sub><sup>2</sup> &ge; (1/2)&#x2016;<var>Y</var><sub>task</sub>(&theta;<sub>1</sub> &minus; &theta;<sub>2</sub>)&#x2016;<sub>2</sub><sup>2</sup></span>
+                    <span class="eq-num">(10)</span>
+                  </div>
+                </li>
+                <li>
+                  <strong>Universal Minimax Floor (Biased, Bayesian, or Pretrained Estimators):</strong> For every measurable estimator &tau;&#x0302;(<em>y</em><sub>1:<em>N</em></sub>),
+                  <div class="eq-block">
+                    <span class="eq-math">max<sub>&theta;&isin;{&theta;<sub>1</sub>,&theta;<sub>2</sub>}</sub> E<sub>&theta;</sub>[&#x2016;&tau;&#x0302;(<var>y</var><sub>1:<var>N</var></sub>) &minus; <var>Y</var><sub>task</sub>&theta;&#x2016;<sub>2</sub><sup>2</sup>] &ge; (1/4)&#x2016;<var>Y</var><sub>task</sub>(&theta;<sub>1</sub> &minus; &theta;<sub>2</sub>)&#x2016;<sub>2</sub><sup>2</sup> max(0, 1 &minus; <var>D<sub>N</sub></var>(&theta;<sub>1</sub>, &theta;<sub>2</sub>)/2)</span>
+                    <span class="eq-num">(11)</span>
+                  </div>
+                </li>
+                <li>
+                  <strong>Nullspace Impossibility (<em>D<sub>N</sub></em> = 0):</strong> Whenever <em>h<sub>k</sub></em>(&theta;<sub>1</sub>) = <em>h<sub>k</sub></em>(&theta;<sub>2</sub>) for all <em>k</em> = 1, &hellip;, <em>N</em>, minimax closed-loop torque MSE is permanently bounded below by (1/4)&#x2016;<em>Y</em><sub>task</sub>(&theta;<sub>1</sub> &minus; &theta;<sub>2</sub>)&#x2016;<sub>2</sub><sup>2</sup> independently of sample count <em>N</em> &rarr; &infin; and model capacity. Three physical mechanisms enforce <em>D<sub>N</sub></em> = 0 identically:
+                  <ul>
+                    <li><em>Force-uncalibrated video / kinematic pretraining:</em> Euler&ndash;Lagrange inertial and gravitational terms are homogeneous of degree 1 in (<em>m<sub>i</sub></em>, <em>I<sub>i</sub></em>); scaling (<em>m<sub>i</sub></em>, <em>I<sub>i</sub></em>, <em>b<sub>v</sub></em>, <em>k<sub>c</sub></em>, &tau;<sub>act</sub>) &mapsto; &alpha;(<em>m<sub>i</sub></em>, <em>I<sub>i</sub></em>, <em>b<sub>v</sub></em>, <em>k<sub>c</sub></em>, &tau;<sub>act</sub>) for any &alpha; &gt; 0 produces the exact identical trajectory <em>q</em>(<em>t</em>) even with known <em>g</em><sub>0</sub> and metric cameras.</li>
+                    <li><em>Free-space flight (&phi;<sub>c</sub>(q(t)) &gt; 0):</em> Contact force vanishes identically (&lambda;<sub><em>c</em></sub> &equiv; 0), leaving contact stiffness <em>k<sub>c</sub></em>, damping <em>b<sub>c</sub></em>, restitution <em>e<sub>r</sub></em>, and friction (&mu;<sub><em>s</em></sub>, &mu;<sub><em>k</em></sub>, <em>v<sub>S</sub></em>) identically in ker &#x2110;<sub><em>N</em></sub> even with calibrated joint torque sensors.</li>
+                    <li><em>Unexcited inertial &amp; backlash modes:</em> Structural nullspace ker<sub>struct</sub><em>Y</em> [12, 13], quasi-static motion, and unidirectional torque (&tau;<sub><em>m</em></sub>(<em>t</em>) &gt; 0, keeping gear teeth on one flank) hide inertia tensors and backlash deadzone width &delta;<sub><em>b</em></sub> until excitation or torque reversal occurs.</li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>Schur / CRLB Floor:</strong> For linear observations <em>h<sub>k</sub></em>(&theta;) = <em>Y<sub>k</sub></em>&theta; with SPD Fisher matrix &#x2110;<sub><em>N</em></sub> = &sum;<sub><em>k</em>=1</sub><sup><em>N</em></sup> <em>Y<sub>k</sub></em><sup>&top;</sup>&Sigma;<sub><em>y</em></sub><sup>&minus;1</sup><em>Y<sub>k</sub></em> &succ; 0, every unbiased estimator satisfies (<em>v</em><sup>&top;</sup>&#x2110;<sub><em>N</em></sub><em>v</em>)(<em>v</em><sup>&top;</sup>Cov<sub>&theta;</sub>(&theta;&#x0302;)<em>v</em>) &ge; &#x2016;<em>v</em>&#x2016;<sub>2</sub><sup>4</sup> for all <em>v</em> &isin; &#x211D;<sup><em>p</em></sup>.
+                </li>
+              </ol>
+            </div>
+            <p>
+              <em>Machine-checked proof:</em> <code>twopoint_parallelogram_minimax</code> in <code>LSTR005.lean</code>; &#x211D;<sup>2</sup> parallelogram and 2&times;2 SPD Schur/CRLB floor in Z3 <code>QF_NRA</code> Queries 16&ndash;17. Under un-dithered uniform ADC quantization &Delta;<sub><em>q</em></sub>, pairs with max<sub><em>k</em></sub>&#x2016;<em>h<sub>k</sub></em>(&theta;<sub>1</sub>) &minus; <em>h<sub>k</sub></em>(&theta;<sub>2</sub>)&#x2016;<sub>&infin;</sub> &lt; &Delta;<sub><em>q</em></sub> additionally produce bit-identical observations for all <em>N</em> &rarr; &infin;.
+            </p>
+
+            <h2 id="sec-5">5. Theorem 4: Painlev&eacute; Jamming &amp; Stribeck Incremental Passivity Breakdown</h2>
+            <p>
+              Smooth latent ODE world models and local linearization assume Lipschitz state-transition maps. Unilateral impacts violate Lipschitz continuity outright (<em>L</em> = +&infin;: infinitesimal initial offset &delta; across an impact separates post-impact velocities by (1 + <em>e<sub>r</sub></em>)<em>v</em><sub>0</sub>, giving slope (1 + <em>e<sub>r</sub></em>)<em>v</em><sub>0</sub>/&delta; &rarr; +&infin;). Even during persistent sliding without impact, dry friction triggers two exact algebraic failure boundaries.
+            </p>
+            <div class="theorem-box">
+              <span class="tag">Theorem 4 &middot; Painlev&eacute; Bifurcation &amp; Stribeck Incremental Passivity Dichotomy</span>
+              <ol>
+                <li>
+                  <strong>Painlev&eacute; Frictional Delassus Sign Threshold (Rigid-Body LCP [14, 15, 16, 18]):</strong> For a planar rigid link of mass <em>m</em> &gt; 0, centroidal inertia <em>J</em> &gt; 0, lever arm &ell; &gt; 0 (&kappa; := <em>m</em>&ell;<sup>2</sup>/<em>J</em> &gt; 0), acute tilt &alpha; &isin; (0, &pi;/2) (<em>t</em> := tan &alpha; &gt; 0), and Coulomb friction &mu; &ge; 0 leaning backward into forward tip sliding, the acceleration LCP 0 &le; <em>b</em><sub>free</sub> + <em>A</em>(<em>t</em>, &kappa;, &mu;)<em>f<sub>N</sub></em> &perp; <em>f<sub>N</sub></em> &ge; 0 has frictional Delassus scalar <em>A</em>(<em>t</em>, &kappa;, &mu;) = (<em>t</em><sup>2</sup> &minus; &kappa;&mu;<em>t</em> + 1 + &kappa;) / [<em>m</em>(1 + <em>t</em><sup>2</sup>)]. There exists <em>t</em> &gt; 0 with <em>A</em>(<em>t</em>, &kappa;, &mu;) &lt; 0 <strong>if and only if</strong>
+                  <div class="eq-block">
+                    <span class="eq-math">&kappa;<sup>2</sup>&mu;<sup>2</sup> &gt; 4(1 + &kappa;) &nbsp;&hArr;&nbsp; &mu; &gt; &mu;<sub>crit</sub>(&kappa;) = 2&radic;(1 + &kappa;) / &kappa;</span>
+                    <span class="eq-num">(12)</span>
+                  </div>
+                  When <em>A</em> &lt; 0: if <em>b</em><sub>free</sub> &lt; 0, no finite-force rigid-body solution exists; if <em>b</em><sub>free</sub> &gt; 0, two distinct exact solutions coexist (<em>f<sub>N</sub></em> = 0 liftoff and <em>f<sub>N</sub></em> = &minus;<em>b</em><sub>free</sub>/<em>A</em> &gt; 0 wedged sliding).
+                </li>
+                <li>
+                  <strong>Stribeck Zero-State vs. Incremental Passivity Dichotomy (<em>iff</em>):</strong> For <em>f<sub>N</sub></em> &gt; 0, &mu;<sub><em>s</em></sub> &gt; &mu;<sub><em>k</em></sub> &gt; 0, <em>v<sub>S</sub></em> &gt; 0, <em>b<sub>v</sub></em> &ge; 0, and <em>v</em> &gt; 0, let <em>F</em>(<em>v</em>) := <em>f<sub>N</sub></em>[&mu;<sub><em>k</em></sub> + (&mu;<sub><em>s</em></sub> &minus; &mu;<sub><em>k</em></sub>)/(1 + (<em>v</em>/<em>v<sub>S</sub></em>)<sup>2</sup>)] + <em>b<sub>v</sub>v</em>. Then strict zero-state passivity <em>F</em>(<em>v</em>)<em>v</em> &gt; 0 holds everywhere, while incremental passivity (monotonicity (<em>F</em>(<em>v</em><sub>2</sub>) &minus; <em>F</em>(<em>v</em><sub>1</sub>))(<em>v</em><sub>2</sub> &minus; <em>v</em><sub>1</sub>) &ge; 0 for all <em>v</em><sub>1</sub>, <em>v</em><sub>2</sub> &gt; 0) holds <strong>if and only if</strong>
+                  <div class="eq-block">
+                    <span class="eq-math">64<var>v<sub>S</sub></var><sup>2</sup><var>b<sub>v</sub></var><sup>2</sup> &ge; 27<var>f<sub>N</sub></var><sup>2</sup>(&mu;<sub><var>s</var></sub> &minus; &mu;<sub><var>k</var></sub>)<sup>2</sup> &nbsp;&hArr;&nbsp; <var>b<sub>v</sub></var> &ge; (3&radic;3 / 8)&thinsp;<var>f<sub>N</sub></var>(&mu;<sub><var>s</var></sub> &minus; &mu;<sub><var>k</var></sub>) / <var>v<sub>S</sub></var></span>
+                    <span class="eq-num">(13)</span>
+                  </div>
+                  backed by the exact integer sum-of-squares certificate 27(1 + <em>s</em><sup>2</sup>)<sup>4</sup> &minus; 256<em>s</em><sup>2</sup> = (3<em>s</em><sup>2</sup> &minus; 1)<sup>2</sup>(3<em>s</em><sup>4</sup> + 14<em>s</em><sup>2</sup> + 27) &ge; 0 and the zero-calculus bivariate polynomial bound 27(1 + <em>s</em><sub>1</sub><sup>2</sup>)<sup>2</sup>(1 + <em>s</em><sub>2</sub><sup>2</sup>)<sup>2</sup> &ge; 64(<em>s</em><sub>1</sub> + <em>s</em><sub>2</sub>)<sup>2</sup> over all <em>s</em><sub>1</sub>, <em>s</em><sub>2</sub> &ge; 0.
+                </li>
+              </ol>
+            </div>
+            <p>
+              <em>Machine-checked proof:</em> <code>painleve_negative_witness</code> and <code>stribeck_sos_exact</code> in <code>LSTR005.lean</code>; universal Painlev&eacute; bifurcation, Stribeck derivative <em>iff</em>, and degree-8 bivariate difference-quotient bound in Z3 <code>QF_NRA</code> Queries 18&ndash;20.
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Planar Link Geometry (&kappa; = <em>m</em>&ell;<sup>2</sup>/<em>J</em>)</th>
+                    <th>Exact Painlev&eacute; Threshold &mu;<sub>crit</sub></th>
+                    <th>Critical Tilt &alpha;<sup>*</sup> = arctan&radic;(1 + &kappa;)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Point-mass / rim hoop (&kappa; = 1)</td><td>2.8284</td><td>54.74&deg;</td></tr>
+                  <tr><td>Uniform slender rod (&kappa; = 3)</td><td>1.3333</td><td>63.43&deg;</td></tr>
+                  <tr><td>Motor-weighted link (&kappa; = 8)</td><td><strong>0.7500</strong></td><td>71.57&deg;</td></tr>
+                  <tr><td>End-heavy tool link (&kappa; = 15)</td><td><strong>0.5333</strong></td><td>75.96&deg;</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              For Stribeck friction with <em>f<sub>N</sub></em> = 20 N, &mu;<sub><em>s</em></sub> &minus; &mu;<sub><em>k</em></sub> = 0.15, and <em>v<sub>S</sub></em> = 0.05 m/s, Equation (13) requires viscous damping <em>b<sub>v</sub></em> &ge; 38.9711 N&middot;s/m to prevent negative incremental damping and stick-slip limit cycles around <em>v</em><sup>*</sup> = <em>v<sub>S</sub></em>/&radic;3.
+            </p>
+            <p>
+              <em>Physical faithfulness distinction (rigid simulator vs. real compliant hardware):</em> Real physical contacts possess finite stiffness <em>k<sub>c</sub></em> &lt; &infin;, so physical reality does not lack a dynamical solution; rather, as <em>k<sub>c</sub></em> &rarr; &infin;, compliance regularizes Painlev&eacute; non-existence into ultrafast tangential wedging and friction-induced reverse chattering [15, 17]. Equation (12) thus simultaneously marks rigid-body simulator breakdown and the compliant-hardware onset of high-frequency impact chattering that destroys smooth world-model linearization.
+            </p>
+
+            <h2 id="sec-6">6. Theorem 5: Autoregressive <em>H</em>-Step Rollout Drift vs. Prestabilized Contraction</h2>
+            <div class="theorem-box">
+              <span class="tag">Theorem 5 &middot; Autoregressive Rollout Compounding vs. Contracting Horizon Invariance [19, 20, 21]</span>
+              <p>Let <em>e<sub>j</sub></em> := &#x2016;<em>x&#x0302;<sub>j</sub></em> &minus; <em>x<sub>j</sub></em>&#x2016; (<em>j</em> = 0, &hellip;, <em>H</em>) satisfy <em>e</em><sub>0</sub> &le; &varepsilon;<sub>metro</sub> and <em>e</em><sub><em>j</em>+1</sub> &le; <em>Le<sub>j</sub></em> + &varepsilon;<sub>wm</sub> at outer-loop step <em>T<sub>w</sub></em> &gt; 0.</p>
+              <ol>
+                <li><strong>Open-Loop Unstable Rollout (<em>L</em> = &rho;<sub><em>w</em></sub> &gt; 1):</strong> <em>e<sub>H</sub></em> &le; &rho;<sub><em>w</em></sub><sup><em>H</em></sup>&varepsilon;<sub>metro</sub> + &varepsilon;<sub>wm</sub>(&rho;<sub><em>w</em></sub><sup><em>H</em></sup> &minus; 1)/(&rho;<sub><em>w</em></sub> &minus; 1) (exact equality on linear modes), imposing the exact horizon ceiling &rho;<sub><em>w</em></sub><sup><em>H</em></sup>[(&rho;<sub><em>w</em></sub> &minus; 1)&varepsilon;<sub>metro</sub> + &varepsilon;<sub>wm</sub>] &le; (&rho;<sub><em>w</em></sub> &minus; 1)&Delta;<sub>tol</sub> + &varepsilon;<sub>wm</sub>.</li>
+                <li><strong>Marginally Stable Double Integrator:</strong> Under ZOH discretization <em>q</em><sub><em>j</em>+1</sub> = <em>q<sub>j</sub></em> + <em>T<sub>w</sub>v<sub>j</sub></em> + (1/2)<em>T<sub>w</sub></em><sup>2</sup>(<em>a<sub>j</sub></em> + &delta;<sub><em>a,j</em></sub>), position error grows quadratically as |<em>e<sub>q,H</sub></em>| &le; &varepsilon;<sub><em>q</em></sub> + <em>HT<sub>w</sub></em>&varepsilon;<sub><em>v</em></sub> + (1/2)<em>H</em><sup>2</sup><em>T<sub>w</sub></em><sup>2</sup>&varepsilon;<sub><em>a</em></sub> (exact equality under constant bias &delta;<sub><em>a,j</em></sub> &equiv; &varepsilon;<sub><em>a</em></sub>, via &sum;<sub><em>j</em>=0</sub><sup><em>H</em>&minus;1</sup>(2<em>j</em> + 1) = <em>H</em><sup>2</sup>).</li>
+                <li><strong>Contracting Inner-Loop Uniform Parity (<em>L</em> = &gamma;<sub><em>w</em></sub> &isin; (0, 1)):</strong> When the fast inner loop prestabilizes the outer step to contraction &gamma;<sub><em>w</em></sub> &isin; (0, 1), <em>e<sub>H</sub></em> &le; &Delta;<sub>tol</sub> holds <strong>uniformly for every horizon <em>H</em> &isin; &#x2115;</strong> whenever &varepsilon;<sub>metro</sub> &le; &Delta;<sub>tol</sub> and &varepsilon;<sub>wm</sub> &le; (1 &minus; &gamma;<sub><em>w</em></sub>)&Delta;<sub>tol</sub>.</li>
+              </ol>
+            </div>
+            <p>
+              <em>Machine-checked proof:</em> <code>double_integrator_odd_sum_exact</code> and <code>contracting_rollout_uniform_bound</code> in <code>LSTR005.lean</code>; exact equivalence and uniform bound in Z3 <code>QF_NRA</code> Query 21.
+            </p>
+
+            <h2 id="sec-7">7. Theorem 6: Falsification &amp; Hardware-Coupled Repair of Dual-Rate Energy-Tank Gating</h2>
+            <p>
+              A widely studied safety wrapper couples a fast passive inner loop with a slow learned outer planner via a <strong>scalar virtual energy tank</strong> <em>T<sub>k</sub></em> &isin; [0, <em>T</em><sub>max</sub>] [7, 8, 9, 10] and an empirical prediction-residual monitor &#x2016;&Delta;<sub>meas</sub>&#x2016; &le; &Delta;&#x0304;. First-principles inspection exposes <strong>four distinct failure modes</strong> in naive implementations &mdash; and yields their exact algebraic repairs:
+            </p>
+            <ol>
+              <li><strong>Sampled-velocity tank bookkeeping leaks unbounded ZOH energy:</strong> Updating <em>T</em><sub><em>k</em>+1</sub><sup>book</sup> = <em>T<sub>k</sub></em><sup>book</sup> &minus; <em>T<sub>f</sub>u<sub>k</sub></em><sup>&top;</sup><em>q&#x0307;<sub>k</sub></em> from rest (<em>q&#x0307;</em><sub>0</sub> = 0) records zero drain while injecting physical kinetic energy <em>u</em><sub>0</sub><sup>2</sup><em>T<sub>f</sub></em><sup>2</sup>/(2<em>m</em>).</li>
+              <li><strong>Even true-increment bookkeeping (<em>u<sub>k</sub></em><sup>&top;</sup>&Delta;<em>q<sub>k</sub></em>) allows intra-sample overdrafts and encoder-quantization leaks:</strong> Because <em>u<sub>k</sub></em> is committed <em>before</em> &Delta;<em>q<sub>k</sub></em> is realized, clamping <em>T</em><sub><em>k</em>+1</sub> &larr; max(0, <em>T</em><sub><em>k</em>+1</sub>) erases overdraft debt; and under real quantized encoders (|&Delta;<em>q&#x0302;<sub>k</sub></em> &minus; &Delta;<em>q<sub>k</sub></em>| &le; &Delta;<sub><em>q</em></sub>), raw harvesting can fabricate phantom dissipation energy at rest while under-counting physical work by |<em>u<sub>k</sub></em>|&Delta;<sub><em>q</em></sub>.</li>
+              <li><strong>A posteriori blindness of empirical residual gates:</strong> Throughout free-space approach (&phi;<sub><em>c</em></sub> &gt; 0) or static stiction, a world model with 1000&times; wrong contact stiffness exhibits &#x2016;&Delta;<sub>meas</sub>&#x2016; = 0; the monitor trips only <em>after</em> sub-millisecond impact fracture.</li>
+              <li><strong>Scalar Tank Deadlock-vs-Shatter Impossibility:</strong> Passivity bounds total energy, never peak contact force.</li>
+            </ol>
+            <div class="theorem-box">
+              <span class="tag">Theorem 6 &middot; Deadlock-vs-Shatter, Quantized Pre-Commit Tank Gate &amp; Nonlinear-Contact Rescue</span>
+              <p>
+                Consider a mechanical port with fast ZOH period <em>T<sub>f</sub></em> &gt; 0, certified lower-bound physical viscous damping <em>B</em><sub>phys,min</sub> yielding residual dissipation <em>B</em><sub>res</sub> := <em>B</em><sub>phys,min</sub> &minus; <em>K</em><sub>in</sub>(&tau;<sub><em>f</em></sub> + <em>T<sub>f</sub></em>/2) &gt; 0, harvest fraction &alpha; &isin; (0, 1], conservative task work <em>W</em><sub>task</sub> &gt; 0, and contact fracture limit <em>F</em><sub>safe</sub> &gt; 0.
+              </p>
+              <ol>
+                <li>
+                  <strong>Scalar Energy-Tank Deadlock-vs-Shatter Impossibility:</strong> Under effective linear contact stiffness <em>k</em><sub>eff</sub> = <em>k</em><sub>series</sub><em>k<sub>c</sub></em> / (<em>k</em><sub>series</sub> + <em>k<sub>c</sub></em>) &gt; 0, whenever
+                  <div class="eq-block">
+                    <span class="eq-math">2<var>k</var><sub>eff</sub><var>W</var><sub>task</sub> &gt; <var>F</var><sub>safe</sub><sup>2</sup></span>
+                    <span class="eq-num">(14)</span>
+                  </div>
+                  no scalar tank cap <em>T</em><sub>max</sub> &gt; 0 can simultaneously permit task completion (<em>T</em><sub>max</sub> &ge; <em>W</em><sub>task</sub>) and certify impact force safety from energy conservation alone (2<em>k</em><sub>eff</sub><em>T</em><sub>max</sub> &le; <em>F</em><sub>safe</sub><sup>2</sup>).
+                </li>
+                <li>
+                  <strong>Exact Ideal &amp; Quantized Pre-Commit ZOH Tank Gate (Zero Overdraft, Zero Phantom Harvesting):</strong> Let &Delta;<em>q&#x0302;<sub>k</sub></em> be the quantized encoder increment satisfying |&Delta;<em>q&#x0302;<sub>k</sub></em> &minus; &Delta;<em>q<sub>k</sub></em>| &le; &Delta;<sub><em>q</em></sub> (&Delta;<sub><em>q</em></sub> &ge; 0), define deadzone-shrunk magnitude <em>r<sub>k</sub></em> := [|&Delta;<em>q&#x0302;<sub>k</sub></em>| &minus; &Delta;<sub><em>q</em></sub>]<sub>+</sub> &ge; 0, and update
+                  <div class="eq-block">
+                    <span class="eq-math"><var>T</var><sub><var>k</var>+1</sub> = <var>T<sub>k</sub></var> + (&alpha;<var>B</var><sub>res</sub> / <var>T<sub>f</sub></var>)&thinsp;<var>r<sub>k</sub></var><sup>2</sup> &minus; <var>u</var><sub>wm,<var>k</var></sub>&Delta;<var>q&#x0302;<sub>k</sub></var> &minus; |<var>u</var><sub>wm,<var>k</var></sub>|&Delta;<sub><var>q</var></sub></span>
+                    <span class="eq-num">(15)</span>
+                  </div>
+                  Then <em>r<sub>k</sub></em> &le; |&Delta;<em>q<sub>k</sub></em>| always (zero phantom dissipation harvesting), and enforcing the causal pre-commit gate
+                  <div class="eq-block">
+                    <span class="eq-math"><var>T<sub>f</sub>u</var><sub>wm,<var>k</var></sub><sup>2</sup> / (4&alpha;<var>B</var><sub>res</sub>) + 2|<var>u</var><sub>wm,<var>k</var></sub>|&Delta;<sub><var>q</var></sub> &le; <var>T<sub>k</sub></var></span>
+                    <span class="eq-num">(16)</span>
+                  </div>
+                  (which reduces to the exact <em>iff</em> square-completion gate <em>T<sub>f</sub>u</em><sub>wm,<em>k</em></sub><sup>&top;</sup><em>B</em><sub>res</sub><sup>&minus;1</sup><em>u</em><sub>wm,<em>k</em></sub> &le; 4&alpha;<em>T<sub>k</sub></em> at &Delta;<sub><em>q</em></sub> = 0) guarantees <strong>both</strong> <em>T</em><sub><em>k</em>+1</sub> &ge; 0 for all realized &Delta;<em>q&#x0302;<sub>k</sub></em> &isin; &#x211D; <strong>and</strong> strict continuous-time sampled-data physical passivity for composite storage <em>V<sub>N</sub></em> = <em>E</em><sub>mech</sub>(<em>NT<sub>f</sub></em>) + (<em>K</em><sub>in</sub>/2)&sum;<sub><em>m</em>=1</sub><sup><em>d<sub>f</sub></em></sup>&sum;<sub><em>j</em>=max(0,<em>N</em>&minus;<em>m</em>)</sub><sup><em>N</em>&minus;1</sup>&#x2016;&Delta;<em>q<sub>j</sub></em>&#x2016;<sub>2</sub><sup>2</sup> + <em>T<sub>N</sub></em>.
+                </li>
+                <li>
+                  <strong>Metrological Contact-Velocity Barrier &amp; Arbitrary-Nonlinear-Contact Series-Compliance Rescue:</strong> Let <em>m</em><sub>eff</sub> = (<em>n</em><sup>&top;</sup>&Lambda;(<em>q</em>)<sup>&minus;1</sup><em>n</em>)<sup>&minus;1</sup> &gt; 0 be operational-space reflected inertia along the contact normal (including geared rotor inertia), &tau;<sub>react</sub> = (<em>d<sub>f</sub></em> + 1)<em>T<sub>f</sub></em>, <em>v</em><sub>peak,<em>k</em></sub> := <em>v&#x0302;</em><sub>in,<em>k</em></sub> + &varepsilon;<sub><em>v</em>,metro</sub> + <em>a</em><sub>max</sub>&tau;<sub>react</sub>, &phi;<sub>rem,<em>k</em></sub> := [&phi;&#x0302;<sub>low,<em>k</em></sub> &minus; (<em>v&#x0302;</em><sub>in,<em>k</em></sub> + &varepsilon;<sub><em>v</em>,metro</sub>)&tau;<sub>react</sub> &minus; (1/2)<em>a</em><sub>max</sub>&tau;<sub>react</sub><sup>2</sup>]<sub>+</sub>, and <em>F</em><sub>brake</sub> &ge; 0 certified normal braking force net of inward gravity/drive bias during compression. Enforcing
+                  <div class="eq-block">
+                    <span class="eq-math"><var>m</var><sub>eff</sub><var>v</var><sub>peak,<var>k</var></sub><sup>2</sup> &le; <var>F</var><sub>safe</sub><sup>2</sup> / <var>k</var><sub>eff</sub> + 2<var>F</var><sub>brake</sub>&phi;<sub>rem,<var>k</var></sub></span>
+                    <span class="eq-num">(17)</span>
+                  </div>
+                  certifies <em>F</em><sub>peak</sub> &le; <em>F</em><sub>safe</sub> independently of <em>T</em><sub>max</sub> &ge; <em>W</em><sub>task</sub>. Moreover, even when environment contact is <strong>arbitrarily nonlinear</strong> (e.g., Hertzian <em>F</em> &prop; &delta;<sup>3/2</sup> with any strain energy <em>E<sub>c</sub></em> &ge; 0) or infinitely stiff (<em>k<sub>c</sub></em> &rarr; &infin;) in the free-space observability nullspace (Theorem 3) with &phi;<sub>rem,<em>k</em></sub> = 0, hardware series compliance satisfying
+                  <div class="eq-block">
+                    <span class="eq-math"><var>k</var><sub>series</sub> &le; <var>F</var><sub>safe</sub><sup>2</sup> / (<var>m</var><sub>eff</sub><var>v</var><sub>peak,<var>k</var></sub><sup>2</sup>)</span>
+                    <span class="eq-num">(18)</span>
+                  </div>
+                  certifies <em>F</em><sub>peak</sub> &le; <em>F</em><sub>safe</sub> unconditionally.
+                </li>
+              </ol>
+            </div>
+            <p>
+              <em>Machine-checked proof:</em> <code>deadlock_vs_shatter_impossibility</code>, <code>precommit_tank_square_completion</code>, and <code>quantized_precommit_tank_nonneg</code> in <code>LSTR005.lean</code>; ideal &amp; quantized physical passivity, contact-velocity barrier, and arbitrary-nonlinear-contact series-compliance rescue in Z3 <code>QF_NRA</code> Queries 22&ndash;26.
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Contact Regime (<em>W</em><sub>task</sub> = 5.0 J, <em>F</em><sub>safe</sub> = 200 N)</th>
+                    <th>Peak Force <em>F</em><sub>peak</sub>(5 J)</th>
+                    <th>Safe Scalar Tank Cap <em>T</em><sub>safe</sub></th>
+                    <th>Deadlock-vs-Shatter Conflict?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Rigid steel workpiece (<em>k</em><sub>eff</sub> = 10<sup>7</sup> N/m)</td><td><strong>10,000.0 N</strong> (50&times;)</td><td>0.0020 J</td><td><strong>Yes</strong></td></tr>
+                  <tr><td>Stiff aluminum fixture (<em>k</em><sub>eff</sub> = 10<sup>6</sup> N/m)</td><td><strong>3,162.3 N</strong> (15.8&times;)</td><td>0.0200 J</td><td><strong>Yes</strong></td></tr>
+                  <tr><td>Compliant polymer pad (<em>k</em><sub>eff</sub> = 10<sup>5</sup> N/m)</td><td><strong>1,000.0 N</strong> (5.0&times;)</td><td>0.2000 J</td><td><strong>Yes</strong></td></tr>
+                  <tr><td>Series elastic actuator (<em>k</em><sub>eff</sub> = 4&times;10<sup>3</sup> N/m)</td><td><strong>200.0 N</strong> (1.0&times;)</td><td>5.0000 J</td><td><strong>No</strong> <em>(boundary)</em></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Increment Quantization &Delta;<sub><em>q</em></sub> (<em>T<sub>f</sub></em> = 1 ms, <em>B</em><sub>res</sub> = 4.25, &alpha; = 0.8)</th>
+                    <th>Quadratic Term (<em>u</em> = 40 N)</th>
+                    <th>Linear Reserve 2|<em>u</em>|&Delta;<sub><em>q</em></sub></th>
+                    <th>Total Reserve (<em>u</em> = 40 N)</th>
+                    <th>Max Command <em>u</em><sub>max</sub> (<em>T<sub>k</sub></em> = 0.5 J)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>&Delta;<sub><em>q</em></sub> = 0.0 mm <em>(ideal)</em></td><td>0.1176 J</td><td>0.0000 J</td><td>0.1176 J</td><td>82.46 N</td></tr>
+                  <tr><td>&Delta;<sub><em>q</em></sub> = 0.1 mm</td><td>0.1176 J</td><td>0.0080 J</td><td>0.1256 J</td><td>81.11 N</td></tr>
+                  <tr><td>&Delta;<sub><em>q</em></sub> = 0.5 mm</td><td>0.1176 J</td><td>0.0400 J</td><td>0.1576 J</td><td>75.94 N</td></tr>
+                  <tr><td>&Delta;<sub><em>q</em></sub> = 1.0 mm</td><td>0.1176 J</td><td>0.0800 J</td><td>0.1976 J</td><td>69.98 N</td></tr>
+                  <tr><td>&Delta;<sub><em>q</em></sub> = 2.0 mm</td><td>0.1176 J</td><td>0.1600 J</td><td>0.2776 J</td><td><strong>59.63 N</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="sec-8">8. The 6-Regime Physical Parity Phase Diagram</h2>
+            <p>
+              Collecting Theorems 1&ndash;6 yields five atomic polynomial feasibility predicates over the hardware-and-controller specification tuple:
+            </p>
+            <ul>
+              <li><strong><em>C</em><sub>1</sub> (Sampled-Delay &amp; ZOH Passivity &mdash; Theorems 1 &amp; 2):</strong> (&rho;<sub><em>f</em></sub> &le; 1 &or; [<em>u&#x0304;</em> &ge; &rho;<sub><em>f</em></sub><sup><em>d<sub>f</sub></em>+1</sup><em>w&#x0304;</em> &and; <em>w&#x0304;</em>(&rho;<sub><em>f</em></sub><sup><em>d<sub>f</sub></em>+1</sup> &minus; 1) &le; (&rho;<sub><em>f</em></sub> &minus; 1)&Delta;<sub>tol</sub>]) &and; (2<em>b</em><sub>phys,min</sub> &gt; <em>K</em><sub>in</sub><em>T<sub>f</sub></em>(2<em>d<sub>f</sub></em> + 1)).</li>
+              <li><strong><em>C</em><sub>2</sub> (Intrinsic Metrology &amp; Blind-Touchdown Floor &mdash; Theorems 3 &amp; 6):</strong> (&varepsilon;<sub>metro,min</sub> &le; &Delta;<sub>tol</sub>) &and; (<em>m</em><sub>eff</sub>(&varepsilon;<sub><em>v</em>,metro</sub> + <em>a</em><sub>max</sub>(<em>d<sub>f</sub></em> + 1)<em>T<sub>f</sub></em>)<sup>2</sup> &le; <em>F</em><sub>safe</sub><sup>2</sup>/<em>k</em><sub>eff</sub>).</li>
+              <li><strong><em>C</em><sub>3</sub> (Persistent-Excitation Identifiability at Margin <em>k</em><sub>&sigma;</sub> &mdash; Theorem 3):</strong> &lambda;<sub>obs</sub> &gt; 0 &and; <em>k</em><sub>&sigma;</sub><sup>2</sup>&sigma;<sub><em>y</em></sub><sup>2</sup>&#x2016;<em>Y</em><sub>task</sub>&#x2016;<sub>2</sub><sup>2</sup> &le; &lambda;<sub>obs</sub>&Delta;<sub>tol</sub><sup>2</sup>.</li>
+              <li><strong><em>C</em><sub>4</sub> (Non-Smooth Contact Regularity &amp; Braking-Barrier Safety &mdash; Theorems 4 &amp; 6):</strong> (&kappa;<sup>2</sup>&mu;<sup>2</sup> &le; 4(1 + &kappa;) &or; <em>t</em><sup>2</sup> &minus; &kappa;&mu;<em>t</em> + 1 + &kappa; &gt; 0) &and; (64<em>v<sub>S</sub></em><sup>2</sup><em>b<sub>v</sub></em><sup>2</sup> &ge; 27<em>f<sub>N</sub></em><sup>2</sup>(&mu;<sub><em>s</em></sub> &minus; &mu;<sub><em>k</em></sub>)<sup>2</sup>) &and; (<em>m</em><sub>eff</sub><em>v</em><sub>peak,<em>k</em></sub><sup>2</sup> &le; <em>F</em><sub>safe</sub><sup>2</sup>/<em>k</em><sub>eff</sub> + 2<em>F</em><sub>brake</sub>&phi;<sub>rem,<em>k</em></sub>).</li>
+              <li><strong><em>C</em><sub>5</sub> (World-Model Rollout Contraction &amp; Quantized Pre-Commit Tank Fidelity &mdash; Theorems 5 &amp; 6):</strong> (&varepsilon;<sub>metro</sub> &le; &Delta;<sub>tol</sub> &and; &varepsilon;<sub>wm</sub> &le; (1 &minus; &gamma;<sub><em>w</em></sub>)&Delta;<sub>tol</sub>) &and; (<em>T<sub>f</sub>u</em><sub>wm,<em>k</em></sub><sup>2</sup>/(4&alpha;<em>B</em><sub>res</sub>) + 2|<em>u</em><sub>wm,<em>k</em></sub>|&Delta;<sub><em>q</em></sub> &le; <em>T<sub>k</sub></em>).</li>
+            </ul>
+            <p>
+              These five predicates induce a provably <strong>mutually exclusive and collectively exhaustive 6-regime partition</strong> (<code>six_regime_partition_exact</code> in <code>LSTR005.lean</code>; positive non-vacuity of Regime VI certified by Z3 <code>QF_NRA</code> Query 27 on a 1 kHz compliant actuator):
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Regime</th>
+                    <th>Predicate</th>
+                    <th>Governing Bottleneck</th>
+                    <th>Does Scaling Offline &varepsilon;<sub>wm</sub> &rarr; 0 Alone Fix It?</th>
+                    <th>Required Remedy</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>I. Sampled-Delay / Passivity-Collapsed</strong></td><td>&not;<em>C</em><sub>1</sub></td><td>Latency <em>d<sub>f</sub>T<sub>f</sub></em> exceeds divergence horizon or ZOH pumps active energy.</td><td><strong>No</strong> <em>(higher d<sub>f</sub> worsens C<sub>1</sub>)</em></td><td>Faster inner loop (<em>T<sub>f</sub></em>, <em>d<sub>f</sub></em> &darr;), higher <em>b</em><sub>phys,min</sub> or authority <em>u&#x0304;</em>.</td></tr>
+                  <tr><td><strong>II. Metrology-Limited</strong></td><td><em>C</em><sub>1</sub> &and; &not;<em>C</em><sub>2</sub></td><td>Sensor noise/quantization exceeds &Delta;<sub>tol</sub> or blind touchdown shatters contact at <em>v&#x0302;</em><sub>in</sub> = 0.</td><td><strong>No</strong> <em>(higher d<sub>f</sub> worsens C<sub>2</sub>)</em></td><td>Lower sensor noise/quantization, lower &tau;<sub>react</sub>, or series compliance <em>k</em><sub>series</sub>.</td></tr>
+                  <tr><td><strong>III. Excitation-Nullspace-Limited</strong></td><td><em>C</em><sub>1</sub> &and; <em>C</em><sub>2</sub> &and; &not;<em>C</em><sub>3</sub></td><td>Passive/free-space data leaves mass scale, stiffness, friction, or backlash in ker &#x2110;<sub><em>N</em></sub>.</td><td><strong>No</strong> <em>(passive scale cannot invert singular &#x2110;<sub>N</sub>)</em></td><td><strong>Active</strong> closed-loop persistent-excitation &amp; guarded contact probing.</td></tr>
+                  <tr><td><strong>IV. Non-Smooth Contact / Jamming-Limited</strong></td><td><em>C</em><sub>1</sub> &and; <em>C</em><sub>2</sub> &and; <em>C</em><sub>3</sub> &and; &not;<em>C</em><sub>4</sub></td><td>Painlev&eacute; wedging/chatter, Stribeck negative damping, or unsafe impact speed.</td><td><strong>No</strong> <em>(higher d<sub>f</sub> shrinks &phi;<sub>rem</sub>)</em></td><td>Re-orient contact geometry, add viscous damping, enforce contact barrier.</td></tr>
+                  <tr><td><strong>V. Rollout-Drift / Tank-Overdraft-Limited</strong></td><td><em>C</em><sub>1</sub> &and; <em>C</em><sub>2</sub> &and; <em>C</em><sub>3</sub> &and; <em>C</em><sub>4</sub> &and; &not;<em>C</em><sub>5</sub></td><td>Hardware &amp; metrology viable, but &varepsilon;<sub>wm</sub> &gt; (1 &minus; &gamma;<sub><em>w</em></sub>)&Delta;<sub>tol</sub> or quantized tank fails.</td><td><strong>Yes &mdash; uniquely here</strong> <em>(at bounded d<sub>f</sub>)</em></td><td>Lower &varepsilon;<sub>wm</sub> without raising <em>d<sub>f</sub></em>, tighten &gamma;<sub><em>w</em></sub>, enforce quantized tank gate.</td></tr>
+                  <tr><td><strong>VI. Certified Physical Parity Corridor</strong></td><td><em>C</em><sub>1</sub> &and; <em>C</em><sub>2</sub> &and; <em>C</em><sub>3</sub> &and; <em>C</em><sub>4</sub> &and; <em>C</em><sub>5</sub></td><td>All five algebraic invariants hold simultaneously.</td><td><strong>Parity Certified</strong></td><td>Maintain online invariants via probing + quantized tank &amp; velocity barriers.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <em>Exact coupling nuance:</em> For any fixed hardware and inner-loop architecture, predicates <em>C</em><sub>1</sub>&ndash;<em>C</em><sub>4</sub> contain zero dependence on offline prediction error &varepsilon;<sub>wm</sub>. A better world model can indirectly trade across boundaries in narrow, tightly bounded ways: (1) accurate feedforward may allow lowering inner stiffness <em>K</em><sub>in</sub> (relaxing <em>C</em><sub>1</sub>), but lowering <em>K</em><sub>in</sub> weakens inner-loop contraction &gamma;<sub><em>w</em></sub> &rarr; 1 and tightens <em>C</em><sub>5</sub>&rsquo;s budget &varepsilon;<sub>wm</sub> &le; (1 &minus; &gamma;<sub><em>w</em></sub>)&Delta;<sub>tol</sub>; (2) planning an active probing policy can lift &lambda;<sub>obs</sub> out of Regime III, but only via physical excitation subject to <em>C</em><sub>2</sub> and <em>C</em><sub>4</sub> &mdash; never via passive dataset scaling alone; and (3) slowing approach speed <em>v&#x0302;</em><sub>in,<em>k</em></sub> relaxes <em>C</em><sub>4</sub> only down to the zero-commanded-velocity blind-touchdown floor inside <em>C</em><sub>2</sub>.
+            </p>
+
+            <h2 id="sec-9">9. Explicit Scope Boundary (Outside Closed-Form Proof)</h2>
+            <ol>
+              <li><strong>Infinite-Dimensional Continuum &amp; Fluid-Structure PDEs:</strong> Deformable elastodynamics, granular/soft-matter flows, cable/cloth buckling, and unsteady aerodynamics introduce modal truncation residuals and high-frequency spillover above Nyquist &pi;/<em>T<sub>f</sub></em>.</li>
+              <li><strong>Non-Stationary Microscopic Tribology &amp; Thermal Drift:</strong> Flash heating, wear, surface oxidation, lubricant viscosity drift (<em>b</em><sub>phys</sub>(<em>T</em><sub>temp</sub>)), and state-and-rate friction laws drift over operation and require conservative lower bounds (<em>b</em><sub>phys,min</sub>) plus recurrent online re-certification.</li>
+              <li><strong>Heavy-Tailed Structured Perception Failures:</strong> Specular reflections, transparent surfaces, motion blur, and occlusions violate i.i.d. Gaussian noise (&Sigma;<sub><em>y</em></sub>) and certified depth bounds (&phi;&#x0302;<sub>low,<em>k</em></sub>); when perception fails outside its certified envelope, only passive mechanical series compliance <em>k</em><sub>series</sub> (Equation 18) and hardware current/torque fuses provide physical fault containment.</li>
+              <li><strong>High-Dimensional Simultaneous 3D Multi-Contact Coupling:</strong> Theorem 4(1) analyzes exact planar single-contact Painlev&eacute; bifurcation; verifying whether an <em>m</em>-point 3D frictional Delassus matrix is a <em>P</em>-matrix (unique LCP solution for all <em>b</em><sub>free</sub> &isin; &#x211D;<sup><em>m</em></sup>) is co-NP-complete in general dimension <em>m</em> and must be checked per contact configuration or regularized physically via contact compliance.</li>
+            </ol>
+
+            <h2 id="sec-refs">References</h2>
+            <ol class="ref-list">
+              <li>Bode, H. W. (1945). <em>Network Analysis and Feedback Amplifier Design</em>. D. Van Nostrand Company, New York.</li>
+              <li>Freudenberg, J. S., &amp; Looze, D. P. (1985). Right half plane poles and zeros and design tradeoffs in feedback systems. <em>IEEE Transactions on Automatic Control</em>, 30(6), 555&ndash;565.</li>
+              <li>Willems, J. C. (1972). Dissipative dynamical systems, Part I: General theory. <em>Archive for Rational Mechanics and Analysis</em>, 45(5), 321&ndash;351.</li>
+              <li>Colgate, J. E., &amp; Schenkel, G. G. (1997). Passivity of a class of sampled-data systems: Application to haptic interfaces. <em>Journal of Robotic Systems</em>, 14(1), 37&ndash;47.</li>
+              <li>Abbott, J. J., &amp; Okamura, A. M. (2005). Effects of position quantization and sampling rate on virtual-wall passivity. <em>IEEE Transactions on Robotics</em>, 21(5), 952&ndash;964.</li>
+              <li>Diolaiti, N., Niemeyer, G., Barbagli, F., &amp; Salisbury, J. K. (2006). Stability of haptic rendering: Discretization, quantization, time delay, and Coulomb effects. <em>IEEE Transactions on Robotics</em>, 22(2), 256&ndash;268.</li>
+              <li>Stramigioli, S., Secchi, C., van der Schaft, A. J., &amp; Fantuzzi, C. (2005). Sampled data systems passivity and discrete port-Hamiltonian systems. <em>IEEE Transactions on Robotics</em>, 21(4), 574&ndash;587.</li>
+              <li>Ferraguti, F., Secchi, C., &amp; Fantuzzi, C. (2013). A tank-based approach to impedance control with variable stiffness. <em>Proceedings of the IEEE International Conference on Robotics and Automation (ICRA)</em>, 4948&ndash;4953.</li>
+              <li>Shahriari, E., Johannsmeier, L., Jensen, E. R., &amp; Haddadin, S. (2020). Power flow regulation, adaptation, and learning for intrinsically robust virtual energy tanks. <em>IEEE Robotics and Automation Letters</em>, 5(1), 211&ndash;218.</li>
+              <li>Benzi, F., Ferraguti, F., &amp; Secchi, C. (2023). Energy tank-based control framework for satisfying the ISO/TS 15066 constraint. <em>arXiv:2304.14059</em> (<em>IFAC-PapersOnLine</em>, 2023).</li>
+              <li>Le Cam, L. M. (1973). Convergence of estimates under dimensionality restrictions. <em>The Annals of Statistics</em>, 1(1), 38&ndash;53.</li>
+              <li>Atkeson, C. G., An, C. H., &amp; Hollerbach, J. M. (1986). Estimation of inertial parameters of manipulator loads and links. <em>The International Journal of Robotics Research</em>, 5(3), 101&ndash;119.</li>
+              <li>Gautier, M., &amp; Khalil, W. (1990). Direct calculation of minimum set of inertial parameters of serial robots. <em>IEEE Transactions on Robotics and Automation</em>, 6(3), 368&ndash;373.</li>
+              <li>Painlev&eacute;, P. (1895). Sur les lois du frottement de glissement. <em>Comptes Rendus Hebdomadaires des S&eacute;ances de l&rsquo;Acad&eacute;mie des Sciences</em>, 121, 112&ndash;115.</li>
+              <li>G&eacute;not, F., &amp; Brogliato, B. (1999). New results on Painlev&eacute; paradoxes. <em>European Journal of Mechanics &ndash; A/Solids</em>, 18(4), 653&ndash;677.</li>
+              <li>Stewart, D. E. (2000). Rigid-body dynamics with friction and impact. <em>SIAM Review</em>, 42(1), 3&ndash;39.</li>
+              <li>Nordmark, A. B., Dankowicz, H., &amp; Champneys, A. R. (2011). Friction-induced reverse chatter in rigid-body mechanisms with impacts. <em>IMA Journal of Applied Mathematics</em>, 76(1), 85&ndash;119.</li>
+              <li>Brogliato, B. (2016). <em>Nonsmooth Mechanics: Models, Dynamics and Control</em> (3rd ed.). Springer International Publishing.</li>
+              <li>Sontag, E. D. (1989). Smooth stabilization implies coprime factorization. <em>IEEE Transactions on Automatic Control</em>, 34(4), 435&ndash;443.</li>
+              <li>Lohmiller, W., &amp; Slotine, J.-J. E. (1998). On contraction analysis for non-linear systems. <em>Automatica</em>, 34(6), 683&ndash;696.</li>
+              <li>Khalil, H. K. (2002). <em>Nonlinear Systems</em> (3rd ed.). Prentice Hall, Upper Saddle River, NJ.</li>
+            </ol>
+
+            <details class="cite-disclosure">
+              <summary>Cite (BibTeX)</summary>
+              <pre class="code-block">@techreport{rosecraft2026_lstr005,
+  title       = {The Physical Parity Boundary: Causal Delay, Metrological Nullspaces, and Sampled-Data Passivity Limits of World-Model Control},
+  author      = {Rosecraft, Damien},
+  institution = {Lastelle AI},
+  number      = {LST-R-005},
+  year        = {2026},
+  month       = dec,
+  url         = {https://lastelle.ai/research/physical-parity-boundary/}
+}</pre>
+            </details>
+
+            <nav class="paper-pager" aria-label="Adjacent papers">
+              <a href="../partial-formalization-phase-boundary/">&larr; Prev: LST-R-004</a>
+              <a href="../multibody-contact-conditioning/">Next: LST-N-001 &rarr;</a>
+            </nav>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="foot-brand"><span>&copy; <span id="y">2026</span> Lastelle AI Corporation</span></div>
+      <div class="foot-motto">CAELVM &middot; SVSPICE &middot; STELLIS &middot; DVCIBVS</div>
+      <details class="foot-privacy"><summary>Privacy</summary><p>Zero Data Retention.</p></details>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+</body>
+</html>
