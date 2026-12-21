@@ -13,10 +13,10 @@
   <meta name="citation_author" content="Rosecraft, Damien" />
   <meta name="citation_publication_date" content="2026/12/20" />
   <meta name="citation_technical_report_number" content="LST-N-003" />
+  <meta name="citation_doi" content="10.5281/zenodo.25487782" />
   <meta name="citation_technical_report_institution" content="Lastelle AI" />
   <meta name="citation_fulltext_html_url" content="https://lastelle.ai/research/clean-room-copyleft-pqc-hygiene/" />
   <meta name="citation_pdf_url" content="https://lastelle.ai/research/clean-room-copyleft-pqc-hygiene/LST-N-003.pdf" />
-  <meta name="citation_doi" content="10.5281/zenodo.25487782" />
   <meta name="citation_language" content="en" />
   <meta name="theme-color" content="#F2F2F0" />
   <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
@@ -59,11 +59,19 @@
     "name": "Lastelle AI",
     "url": "https://lastelle.ai/"
   },
-  "encoding": {
-    "@type": "MediaObject",
-    "contentUrl": "https://lastelle.ai/research/clean-room-copyleft-pqc-hygiene/LST-N-003.pdf",
-    "encodingFormat": "application/pdf"
-  },
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://lastelle.ai/research/clean-room-copyleft-pqc-hygiene/releases/1.0.0/LST-N-003.pdf",
+      "encodingFormat": "application/pdf"
+    },
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://lastelle.ai/research/clean-room-copyleft-pqc-hygiene/releases/1.0.0/manifest.json",
+      "encodingFormat": "application/json",
+      "description": "SHA3-512 artifact manifest signed with NIST FIPS 204 ML-DSA-87"
+    }
+  ],
   "codeRepository": "https://github.com/lastelleai/lastelle-research-proofs/blob/main/lean/LastelleResearch/LSTN003.lean",
   "isBasedOn": "https://doi.org/10.5281/zenodo.25486293",
   "citation": [
@@ -73,7 +81,10 @@
     "Linux Foundation Post-Quantum Cryptography Alliance (PQCA). mldsa-native and mlkem-native Portable C90 Specifications.",
     "NIST (2024). FIPS PUB 203 (ML-KEM), FIPS PUB 204 (ML-DSA), and FIPS PUB 205 (SLH-DSA). National Institute of Standards and Technology.",
     "OpenSSL Foundation (2025). OpenSSL 3.5.4 FIPS 140-3 Provider Submission to NIST CMVP (Cryptographic Module Validation Program)."
-  ]
+  ],
+  "version": "1.0.0",
+  "dateModified": "2026-12-21",
+  "creativeWorkStatus": "Published"
 }
   </script>
 </head>
@@ -125,12 +136,12 @@
       <div class="wrap">
         <a href="../" class="paper-back">&larr; Research index</a>
         <h1 class="paper-title">Clean-Room Copyleft Isolation and Permissive Post-Quantum Cryptographic Hygiene for Hardware&ndash;Software Systems</h1>
-        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; ORCID 0009-0002-8980-0241 &middot; DOI: 10.5281/zenodo.25487782</p>
+        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; v1.0.0 &middot; DOI: 10.5281/zenodo.25487782 &middot; https://lastelle.ai/research/clean-room-copyleft-pqc-hygiene/</p>
         <div class="paper-meta-bar">
-          <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-N-003</p></div>
+          <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-N-003 &middot; v1.0.0</p></div>
           <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Licensing &amp; Cryptography</p></div>
-          <div><p class="paper-meta-k">Published</p><p class="paper-meta-v mono">2026-12-20</p></div>
-          <div><p class="paper-meta-k">Scope</p><p class="paper-meta-v">Engineering Note &middot; Public</p></div>
+          <div><p class="paper-meta-k">Published &amp; DOI</p><p class="paper-meta-v mono">2026-12-20 &middot; <a href="https://doi.org/10.5281/zenodo.25487782" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25487782</a></p></div>
+          <div><p class="paper-meta-k">Scope</p><p class="paper-meta-v">Lean 4.16.0 (6 thms) &middot; Public</p></div>
         </div>
       </div>
     </section>
@@ -150,7 +161,8 @@
               </ol>
               <div class="paper-rail-actions">
                 <a href="LST-N-003.pdf" class="paper-pdf-link" download>Download PDF &darr;</a>
-                <a href="https://github.com/lastelleai/lastelle-research-proofs/blob/main/lean/LastelleResearch/LSTN003.lean" class="paper-pdf-link paper-proof-link" target="_blank" rel="noopener noreferrer">Lean 4 Proofs &nearr;</a>
+                <a href="https://github.com/lastelleai/lastelle-research-proofs/blob/v2026.12.1/lean/LastelleResearch/LSTN003.lean" class="paper-pdf-link paper-proof-link" target="_blank" rel="noopener noreferrer">Lean 4 &amp; Z3 Proofs &nearr;</a>
+                <a href="releases/1.0.0/manifest.json" class="paper-pdf-link">PQC Manifest (ML-DSA-87) &rarr;</a>
               </div>
             </div>
           </aside>
@@ -291,12 +303,34 @@
   author      = {Rosecraft, Damien},
   institution = {Lastelle AI},
   number      = {LST-N-003},
+  version     = {1.0.0},
   year        = {2026},
   month       = dec,
   doi         = {10.5281/zenodo.25487782},
   url         = {https://lastelle.ai/research/clean-room-copyleft-pqc-hygiene/}
 }</pre>
             </details>
+
+            <!-- PQC_PROVENANCE_START -->
+            <details class="cite-disclosure">
+              <summary>Provenance &amp; Revision History (ML-DSA-87)</summary>
+              <pre class="code-block">Publication ID : LST-N-003
+Version        : 1.0.0 (Current)
+Released       : 2026-12-21
+Zenodo DOI     : https://doi.org/10.5281/zenodo.25487782
+Proof Suite    : v2026.12.1 (https://doi.org/10.5281/zenodo.25486293)
+Digest / Sig   : SHA3-512 (FIPS 202) + Pure ML-DSA-87 (FIPS 204)
+Release Bundle : releases/1.0.0/manifest.json (.sig)
+History        : v1.0.0 (2026-12-21) — Initial PQC-authenticated immutable release.</pre>
+              <p class="paper-prov-links">
+                <a href="releases/1.0.0/manifest.json">manifest.json</a> &middot;
+                <a href="releases/1.0.0/manifest.json.sig" download>manifest.json.sig</a> &middot;
+                <a href="releases/1.0.0/proofs.bundle.json">proofs.bundle.json</a> &middot;
+                <a href="releases/1.0.0/citation.bib" download>citation.bib</a> &middot;
+                <a href="../verify/">Verify independently &rarr;</a>
+              </p>
+            </details>
+            <!-- PQC_PROVENANCE_END -->
 
             <nav class="paper-pager" aria-label="Adjacent papers">
               <a href="../ple-edge-memory-accounting/">&larr; Prev: LST-N-002</a>

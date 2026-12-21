@@ -13,10 +13,10 @@
   <meta name="citation_author" content="Rosecraft, Damien" />
   <meta name="citation_publication_date" content="2026/12/21" />
   <meta name="citation_technical_report_number" content="LST-R-005" />
+  <meta name="citation_doi" content="10.5281/zenodo.25487573" />
   <meta name="citation_technical_report_institution" content="Lastelle AI" />
   <meta name="citation_fulltext_html_url" content="https://lastelle.ai/research/physical-parity-boundary/" />
   <meta name="citation_pdf_url" content="https://lastelle.ai/research/physical-parity-boundary/LST-R-005.pdf" />
-  <meta name="citation_doi" content="10.5281/zenodo.25487573" />
   <meta name="citation_language" content="en" />
   <meta name="theme-color" content="#F2F2F0" />
   <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
@@ -59,11 +59,19 @@
     "name": "Lastelle AI",
     "url": "https://lastelle.ai/"
   },
-  "encoding": {
-    "@type": "MediaObject",
-    "contentUrl": "https://lastelle.ai/research/physical-parity-boundary/LST-R-005.pdf",
-    "encodingFormat": "application/pdf"
-  },
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://lastelle.ai/research/physical-parity-boundary/releases/1.0.0/LST-R-005.pdf",
+      "encodingFormat": "application/pdf"
+    },
+    {
+      "@type": "MediaObject",
+      "contentUrl": "https://lastelle.ai/research/physical-parity-boundary/releases/1.0.0/manifest.json",
+      "encodingFormat": "application/json",
+      "description": "SHA3-512 artifact manifest signed with NIST FIPS 204 ML-DSA-87"
+    }
+  ],
   "codeRepository": "https://github.com/lastelleai/lastelle-research-proofs/blob/main/lean/LastelleResearch/LSTR005.lean",
   "isBasedOn": "https://doi.org/10.5281/zenodo.25486293",
   "citation": [
@@ -88,7 +96,10 @@
     "Sontag, E. D. (1989). Smooth stabilization implies coprime factorization. IEEE Transactions on Automatic Control, 34(4), 435–443.",
     "Lohmiller, W., & Slotine, J.-J. E. (1998). On contraction analysis for non-linear systems. Automatica, 34(6), 683–696.",
     "Khalil, H. K. (2002). Nonlinear Systems (3rd ed.). Prentice Hall, Upper Saddle River, NJ."
-  ]
+  ],
+  "version": "1.0.0",
+  "dateModified": "2026-12-21",
+  "creativeWorkStatus": "Published"
 }
   </script>
 </head>
@@ -143,12 +154,12 @@
       <div class="wrap">
         <a href="../" class="paper-back">&larr; Research index</a>
         <h1 class="paper-title">The Physical Parity Boundary: Causal Delay, Metrological Nullspaces, and Sampled-Data Passivity Limits of World-Model Control</h1>
-        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; ORCID 0009-0002-8980-0241 &middot; DOI: 10.5281/zenodo.25487573</p>
+        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; v1.0.0 &middot; DOI: 10.5281/zenodo.25487573 &middot; https://lastelle.ai/research/physical-parity-boundary/</p>
         <div class="paper-meta-bar">
-          <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-R-005</p></div>
+          <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-R-005 &middot; v1.0.0</p></div>
           <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Control Theory, Mechanics &amp; Formal Verification</p></div>
-          <div><p class="paper-meta-k">Published</p><p class="paper-meta-v mono">2026-12-21</p></div>
-          <div><p class="paper-meta-k">Scope</p><p class="paper-meta-v">Lean 4.16.0 &amp; Z3 QF_NRA &middot; Public</p></div>
+          <div><p class="paper-meta-k">Published &amp; DOI</p><p class="paper-meta-v mono">2026-12-21 &middot; <a href="https://doi.org/10.5281/zenodo.25487573" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25487573</a></p></div>
+          <div><p class="paper-meta-k">Scope</p><p class="paper-meta-v">Lean 4.16.0 (17 thms) &middot; Z3 QF_NRA (13) &middot; Public</p></div>
         </div>
       </div>
     </section>
@@ -173,7 +184,8 @@
               </ol>
               <div class="paper-rail-actions">
                 <a href="LST-R-005.pdf" class="paper-pdf-link" download>Download PDF &darr;</a>
-                <a href="https://github.com/lastelleai/lastelle-research-proofs/blob/main/lean/LastelleResearch/LSTR005.lean" class="paper-pdf-link paper-proof-link" target="_blank" rel="noopener noreferrer">Lean 4 &amp; Z3 Proofs &nearr;</a>
+                <a href="https://github.com/lastelleai/lastelle-research-proofs/blob/v2026.12.1/lean/LastelleResearch/LSTR005.lean" class="paper-pdf-link paper-proof-link" target="_blank" rel="noopener noreferrer">Lean 4 &amp; Z3 Proofs &nearr;</a>
+                <a href="releases/1.0.0/manifest.json" class="paper-pdf-link">PQC Manifest (ML-DSA-87) &rarr;</a>
               </div>
             </div>
           </aside>
@@ -624,12 +636,34 @@
   author      = {Rosecraft, Damien},
   institution = {Lastelle AI},
   number      = {LST-R-005},
+  version     = {1.0.0},
   year        = {2026},
   month       = dec,
   doi         = {10.5281/zenodo.25487573},
   url         = {https://lastelle.ai/research/physical-parity-boundary/}
 }</pre>
             </details>
+
+            <!-- PQC_PROVENANCE_START -->
+            <details class="cite-disclosure">
+              <summary>Provenance &amp; Revision History (ML-DSA-87)</summary>
+              <pre class="code-block">Publication ID : LST-R-005
+Version        : 1.0.0 (Current)
+Released       : 2026-12-21
+Zenodo DOI     : https://doi.org/10.5281/zenodo.25487573
+Proof Suite    : v2026.12.1 (https://doi.org/10.5281/zenodo.25486293)
+Digest / Sig   : SHA3-512 (FIPS 202) + Pure ML-DSA-87 (FIPS 204)
+Release Bundle : releases/1.0.0/manifest.json (.sig)
+History        : v1.0.0 (2026-12-21) — Initial PQC-authenticated immutable release.</pre>
+              <p class="paper-prov-links">
+                <a href="releases/1.0.0/manifest.json">manifest.json</a> &middot;
+                <a href="releases/1.0.0/manifest.json.sig" download>manifest.json.sig</a> &middot;
+                <a href="releases/1.0.0/proofs.bundle.json">proofs.bundle.json</a> &middot;
+                <a href="releases/1.0.0/citation.bib" download>citation.bib</a> &middot;
+                <a href="../verify/">Verify independently &rarr;</a>
+              </p>
+            </details>
+            <!-- PQC_PROVENANCE_END -->
 
             <nav class="paper-pager" aria-label="Adjacent papers">
               <a href="../partial-formalization-phase-boundary/">&larr; Prev: LST-R-004</a>

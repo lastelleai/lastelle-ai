@@ -15,3 +15,13 @@
 
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+/research/catalog.json
+  Cache-Control: public, max-age=60, must-revalidate
+
+/research/catalog.json.sig
+  Cache-Control: public, max-age=60, must-revalidate
+  Content-Type: application/octet-stream
+
+/research/keys/*
+  Cache-Control: public, max-age=300, must-revalidate

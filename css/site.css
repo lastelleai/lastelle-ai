@@ -1710,6 +1710,21 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   margin-top: 14px;
   margin-bottom: 0;
 }
+.paper-prov-links {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.paper-prov-links a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.paper-prov-links a:hover {
+  color: var(--accent);
+}
 
 .paper-pager {
   margin-top: 52px;

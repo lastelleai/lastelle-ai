@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Post-Quantum Publication Verification &amp; Provenance | Lastelle AI Research</title>
+  <meta name="description" content="Independent NIST FIPS 202 (SHA3-512) and NIST FIPS 204 (ML-DSA-87) verification instructions, out-of-band public key pinning, and versioning, errata, and retraction policy for Lastelle AI publications." />
+  <meta name="author" content="Damien Rosecraft" />
+  <link rel="canonical" href="https://lastelle.ai/research/verify/" />
+  <meta name="theme-color" content="#F2F2F0" />
+  <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
+  <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../css/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Post-Quantum Publication Verification & Provenance | Lastelle AI Research",
+  "url": "https://lastelle.ai/research/verify/",
+  "description": "Independent SHA3-512 and ML-DSA-87 verification protocol, out-of-band key pinning, and scientific correction policy for Lastelle AI publications.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lastelle AI",
+    "url": "https://lastelle.ai/"
+  }
+}
+  </script>
+</head>
+<body>
+
+  <header class="topbar" id="masthead">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <a href="../../" class="brand" id="masthead-brand" aria-label="Lastelle AI Home">
+          <img src="../../lastelle-wordmark-logo-black-4096.png" alt="Lastelle AI" class="brand-img" />
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../#works" class="nav-link">Works</a>
+        <a href="../" class="nav-link" data-active="true">Research</a>
+        <a href="../../#mission" class="nav-link">Mission</a>
+        <a href="../../#about" class="nav-link">About</a>
+        <a href="../../#index" class="nav-link">FAQ</a>
+        <a href="../../#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="star-transit" class="star-transit" aria-hidden="true">
+    <div class="star-carrier"><span class="star-tail"></span><span class="star-carrier-mark"></span></div>
+  </div>
+
+  <div id="star-nav" class="star-nav" data-visible="false" data-open="false">
+    <button type="button" id="star-tab" class="star-trigger" aria-expanded="false" aria-controls="star-menu" aria-label="Open verification navigation">
+      <span class="star-trigger-mark" aria-hidden="true"></span>
+    </button>
+    <nav id="star-menu" class="star-menu" aria-label="Verification navigation">
+      <div class="star-menu-head">
+        <span>Verification</span>
+        <a href="#top" class="star-menu-top" data-star-link>Top &uarr;</a>
+      </div>
+      <div class="star-menu-list">
+        <a href="../" class="star-menu-link" data-star-link><span>Research Index</span><span class="star-menu-idx">&larr;</span></a>
+        <a href="#sec-1" class="star-menu-link" data-star-link><span>Cryptographic Spec</span><span class="star-menu-idx">01</span></a>
+        <a href="#sec-2" class="star-menu-link" data-star-link><span>Key Pinning</span><span class="star-menu-idx">02</span></a>
+        <a href="#sec-3" class="star-menu-link" data-star-link><span>Verify Locally</span><span class="star-menu-idx">03</span></a>
+        <a href="#sec-4" class="star-menu-link" data-star-link><span>Boundaries</span><span class="star-menu-idx">04</span></a>
+        <a href="#sec-5" class="star-menu-link" data-star-link><span>Versioning &amp; Errata</span><span class="star-menu-idx">05</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="frame-section paper-head">
+      <div class="wrap">
+        <a href="../" class="paper-back">&larr; Research index</a>
+        <h1 class="paper-title">Post-Quantum Publication Verification, Provenance &amp; Correction Policy</h1>
+        <div class="paper-meta-bar">
+          <div><p class="paper-meta-k">Standards</p><p class="paper-meta-v mono">FIPS 202 &middot; FIPS 204</p></div>
+          <div><p class="paper-meta-k">Primitives</p><p class="paper-meta-v mono">SHA3-512 &middot; ML-DSA-87</p></div>
+          <div><p class="paper-meta-k">Proof Suite</p><p class="paper-meta-v mono">v2026.12.1 &middot; <a href="https://doi.org/10.5281/zenodo.25486293" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25486293</a></p></div>
+          <div><p class="paper-meta-k">Verifier</p><p class="paper-meta-v">Stock OpenSSL &ge; 3.5 / 4.x</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-section paper-body-section">
+      <div class="wrap">
+        <div class="grid-12">
+          <aside class="span-4 col-left paper-rail">
+            <div class="paper-rail-inner">
+              <p class="tag">Contents</p>
+              <ol class="toc-list">
+                <li><a href="#sec-1">1. Cryptographic Provenance Model</a></li>
+                <li><a href="#sec-2">2. Public Key &amp; Out-of-Band Pinning</a></li>
+                <li><a href="#sec-3">3. Independent Verification Commands</a></li>
+                <li><a href="#sec-4">4. Trust Boundaries &amp; Limitations</a></li>
+                <li><a href="#sec-5">5. Versioning, Errata &amp; Retractions</a></li>
+              </ol>
+              <div class="paper-rail-actions">
+                <a href="../catalog.json" class="paper-pdf-link">Signed Catalog JSON &rarr;</a>
+                <a href="../keys/lastelle-research-2026-mldsa87.pub.pem" class="paper-pdf-link" download>ML-DSA-87 Public Key &darr;</a>
+                <a href="../tools/verify_release.py" class="paper-pdf-link" download>verify_release.py &darr;</a>
+                <a href="https://doi.org/10.5281/zenodo.25486293" class="paper-pdf-link paper-proof-link" target="_blank" rel="noopener noreferrer">Zenodo Proof Suite &nearr;</a>
+              </div>
+            </div>
+          </aside>
+
+          <article class="span-8 col-right paper-prose">
+            <div class="paper-abstract-box">
+              <span class="tag">Summary</span>
+              <p>
+                Every public Lastelle AI research paper and engineering note is frozen as an immutable versioned release bundle authenticated with <strong>SHA3-512</strong> (NIST FIPS 202) artifact digests and a detached pure <strong>ML-DSA-87</strong> (NIST FIPS 204, Security Category 5) digital signature, mirrored identically to Zenodo under a version-specific DOI. Verification requires zero proprietary software and runs directly on stock OpenSSL &ge; 3.5 LTS / 4.x.
+              </p>
+            </div>
+
+            <h2 id="sec-1">1. Cryptographic Provenance Model</h2>
+            <p>
+              Each publication release at <code>/research/&lt;slug&gt;/releases/&lt;version&gt;/</code> contains a closed-world artifact set (<code>LST-X-NNN.pdf</code>, archival <code>LST-X-NNN.md</code>, <code>citation.bib</code>, and <code>proofs.bundle.json</code>) bound by a deterministic canonical JSON manifest (<code>manifest.json</code>) and its detached 4,627-byte FIPS 204 signature (<code>manifest.json.sig</code>).
+            </p>
+            <ul>
+              <li><strong>Artifact digest:</strong> <code>SHA3-512</code> (NIST FIPS 202), lowercase 128-character hexadecimal.</li>
+              <li><strong>Digital signature:</strong> Pure <code>ML-DSA-87</code> (NIST FIPS 204, <code>pk = 2592 B</code>, <code>sig = 4627 B</code>) over the exact manifest bytes with no ad-hoc pre-hashing.</li>
+              <li><strong>Domain separation:</strong> Manifests are signed with FIPS 204 context string <code>lastelle.research.manifest.v1</code>; the top-level freshness index (<code>/research/catalog.json</code> + <code>catalog.json.sig</code>) is signed with context string <code>lastelle.research.catalog.v1</code>.</li>
+              <li><strong>Freshness binding:</strong> <code>catalog.json</code> binds every publication identifier to its authorized <code>current_version</code> and <code>current_manifest_sha3_512</code>, preventing silent replay of superseded historical releases as current.</li>
+            </ul>
+
+            <h2 id="sec-2">2. Public Key &amp; Out-of-Band Pinning</h2>
+            <p>
+              Never trust a public key fetched solely from the same origin serving the paper. Before verifying any signature, confirm the Lastelle Research Release Key fingerprint through at least one independent out-of-band channel:
+            </p>
+            <ul>
+              <li><strong>DNS TXT record:</strong> <code>dig +short TXT _pqc-research.lastelle.ai</code></li>
+              <li><strong>GitHub proof repository:</strong> <a href="https://github.com/lastelleai/lastelle-research-proofs" target="_blank" rel="noopener noreferrer"><code>github.com/lastelleai/lastelle-research-proofs</code></a> (<code>KEYS.md</code>)</li>
+              <li><strong>Zenodo archive record:</strong> <a href="https://doi.org/10.5281/zenodo.25486293" target="_blank" rel="noopener noreferrer"><code>10.5281/zenodo.25486293</code></a></li>
+            </ul>
+            <!-- PQC_KEY_BLOCK_START -->
+            <pre class="code-block">Key ID            : lastelle-research-2026-mldsa87
+Algorithm         : ML-DSA-87 (NIST FIPS 204, OID 2.16.840.1.101.3.4.3.19)
+Public Key PEM    : https://lastelle.ai/research/keys/lastelle-research-2026-mldsa87.pub.pem
+SPKI SHA3-512     : 8da28300a5068046dca5fa9fa3aa90113aba0bad44320d6434eaacdb5a059347c3780c1cd8145e8fc507c9283566dd5296089f74c2047ad4a167f62ecb417c77
+Raw PK SHA3-512   : c2dcb0f4ccf1c65991a7abe62db98b0f92429eb19cd8f944aa6baa5e667b098321e449eb832e2c189538397276874654d4289eb512315c08077de73352e54b68
+DNS TXT Record    : _pqc-research.lastelle.ai
+DNS TXT Value     : v=lastelle-pqc1; alg=ML-DSA-87; key_id=lastelle-research-2026-mldsa87; raw_sha3_512=c2dcb0f4ccf1c65991a7abe62db98b0f92429eb19cd8f944aa6baa5e667b098321e449eb832e2c189538397276874654d4289eb512315c08077de73352e54b68</pre>
+            <!-- PQC_KEY_BLOCK_END -->
+            <p>
+              The signing private key is stored offline as a passphrase-encrypted PKCS#8 PEM outside the website repository and Cloudflare Pages deployment pipeline. Key status, validity dates, and any future rotation or revocation notices are published in <a href="../keys/keyring.json"><code>keys/keyring.json</code></a>.
+            </p>
+
+            <h2 id="sec-3">3. Independent Verification Commands</h2>
+            <h3>3.1 Direct Stock OpenSSL Verification (Zero Lastelle Code)</h3>
+            <p>Requires OpenSSL &ge; 3.5 LTS or 4.x with native FIPS 204 <code>ML-DSA-87</code> support:</p>
+            <pre class="code-block"># 1. Confirm the public key SHA3-512 fingerprint against DNS TXT / GitHub / Zenodo
+dig +short TXT _pqc-research.lastelle.ai
+openssl pkey -pubin -in lastelle-research-2026-mldsa87.pub.pem -outform DER \
+  | openssl dgst -sha3-512
+
+# 2. Verify the detached ML-DSA-87 signature over manifest.json
+openssl pkeyutl -verify -rawin -pubin \
+  -inkey lastelle-research-2026-mldsa87.pub.pem \
+  -in manifest.json \
+  -sigfile manifest.json.sig \
+  -pkeyopt context-string:lastelle.research.manifest.v1
+
+# 3. Verify each artifact's SHA3-512 digest against manifest.json
+openssl dgst -sha3-512 LST-R-001.pdf LST-R-001.md citation.bib proofs.bundle.json</pre>
+
+            <h3>3.2 Automated Strict Verifier (<code>verify_release.py</code>)</h3>
+            <p>
+              Our zero-dependency Python 3 verifier checks the pinned public key fingerprint, verifies both <code>catalog.json.sig</code> and <code>manifest.json.sig</code> via OpenSSL, rejects duplicate JSON keys, path traversal, symlinks, and unlisted files, and enforces catalog freshness:
+            </p>
+            <pre class="code-block">python3 verify_release.py \
+  --release-dir ./compound-reliability/releases/1.0.0 \
+  --pub-key ./lastelle-research-2026-mldsa87.pub.pem \
+  --trusted-key-sha3-512 &lt;OUT_OF_BAND_PINNED_SHA3_512&gt; \
+  --catalog ./catalog.json</pre>
+
+            <h3>3.3 Formal &amp; Numerical Reproduction</h3>
+            <p>
+              All 77 Lean 4.16.0 theorems, 40 Z3 QF_NRA queries, and quantitative table derivations can be reproduced independently from the archived proof suite (<a href="https://doi.org/10.5281/zenodo.25486293" target="_blank" rel="noopener noreferrer"><code>10.5281/zenodo.25486293</code></a>):
+            </p>
+            <pre class="code-block">git clone https://github.com/lastelleai/lastelle-research-proofs.git
+cd lastelle-research-proofs
+python3 verify.py
+python3 reproduce_tables.py</pre>
+
+            <h2 id="sec-4">4. Trust Boundaries &amp; Limitations</h2>
+            <p>
+              Cryptographic provenance, formal proof validity, and empirical physical performance are distinct assurance layers. A valid <code>ML-DSA-87</code> signature confirms only that the exact release bytes were authorized by the holder of the pinned Lastelle signing key and have not been altered since signing. Signatures do <strong>not</strong>:
+            </p>
+            <ul>
+              <li>Establish that a theorem's mathematical assumptions match physical reality or replace independent peer review and hardware qualification.</li>
+              <li>Protect against compromise of the offline signing key itself or pre-signing authoring errors.</li>
+              <li>Make transport/TLS, DNS without DNSSEC, or third-party hosting infrastructure post-quantum secure.</li>
+            </ul>
+
+            <h2 id="sec-5">5. Versioning, Errata &amp; Retractions</h2>
+            <p>
+              Every publication uses semantic release versioning (<code>MAJOR.MINOR.PATCH</code>) with append-only immutable release directories:
+            </p>
+            <ul>
+              <li><strong>MAJOR</strong> (<code>2.0.0</code>): Substantive revision to claims, theorem statements, scope boundaries, or supersession.</li>
+              <li><strong>MINOR</strong> (<code>1.1.0</code>): Additive formal proofs, reproduction scripts, or clarifications that preserve core claims.</li>
+              <li><strong>PATCH</strong> (<code>1.0.1</code>): Typographical, formatting, or non-substantive metadata fixes.</li>
+            </ul>
+            <p>
+              Previously published releases under <code>releases/&lt;version&gt;/</code> are never silently overwritten. Every entry carries an explicit lifecycle status (<code>current</code>, <code>corrected</code>, <code>superseded</code>, or <code>retracted</code>) recorded in both its signed manifest and <code>catalog.json</code>. Retractions remain publicly documented with a clear status record rather than silent deletion.
+            </p>
+            <p>
+              Independent critiques, counterexamples, or reproduction issues may be submitted via <a href="../../#contact">lastelle.ai/#contact</a> or by opening an issue on <a href="https://github.com/lastelleai/lastelle-research-proofs" target="_blank" rel="noopener noreferrer">GitHub</a>. Reproducible findings are tracked, classified, and resolved through a new signed release and Zenodo version deposit linking back to the affected revision.
+            </p>
+
+            <nav class="paper-pager" aria-label="Navigation">
+              <a href="../">&larr; All Research</a>
+              <a href="../compound-reliability/">LST-R-001 &rarr;</a>
+            </nav>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="foot-brand"><span>&copy; <span id="y">2026</span> Lastelle AI Corporation</span></div>
+      <div class="foot-motto">CAELVM &middot; SVSPICE &middot; STELLIS &middot; DVCIBVS</div>
+      <details class="foot-privacy"><summary>Privacy</summary><p>Zero Data Retention.</p></details>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+</body>
+</html>
