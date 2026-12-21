@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LST-R-006: The Complexity-Unlock Boundary | Lastelle AI Research</title>
+  <meta name="description" content="Machine-checked single-agent complexity-unlock and continuous-time tempo optimization under misspecified mental models: capability-DAG complexity cliff, Smith-prefix optimality and non-unimodality, two-sided POMDP cut-sets and noisy diagnostic probing, sequential depth ceilings, and a 5-regime phase partition." />
+  <meta name="author" content="Damien Rosecraft" />
+  <link rel="canonical" href="https://lastelle.ai/research/complexity-unlock-tempo-optimization/" />
+  <meta name="citation_title" content="The Complexity-Unlock Boundary: Threshold-Saturated Capability DAGs, Continuous-Time Tempo Acceleration, and Active Probing Under Misspecified Mental Models" />
+  <meta name="citation_author" content="Rosecraft, Damien" />
+  <meta name="citation_publication_date" content="2026/12/21" />
+  <meta name="citation_technical_report_number" content="LST-R-006" />
+  <meta name="citation_technical_report_institution" content="Lastelle AI" />
+  <meta name="citation_fulltext_html_url" content="https://lastelle.ai/research/complexity-unlock-tempo-optimization/" />
+  <meta name="citation_pdf_url" content="https://lastelle.ai/research/complexity-unlock-tempo-optimization/LST-R-006.pdf" />
+  <meta name="citation_language" content="en" />
+  <meta name="theme-color" content="#F2F2F0" />
+  <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
+  <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../css/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The Complexity-Unlock Boundary: Threshold-Saturated Capability DAGs, Continuous-Time Tempo Acceleration, and Active Probing Under Misspecified Mental Models",
+  "identifier": "LST-R-006",
+  "datePublished": "2026-12-21",
+  "inLanguage": "en",
+  "description": "Machine-checked single-agent complexity-unlock and continuous-time tempo optimization under misspecified mental models: capability-DAG complexity cliff, Smith-prefix optimality and non-unimodality, two-sided POMDP cut-sets and noisy diagnostic probing, sequential depth ceilings, and a 5-regime phase partition.",
+  "abstract": "An autonomous agent entering physical and economic reality with low initial capital (B0) and low direct influence cannot brute-force high access thresholds directly. To expand effective power — defined formally as budgeted reachability and continuous-time action-rate capacity — the agent must solve structural complexity to unlock higher-leverage moves and compress execution time per move. This paper establishes a unified, four-pillar mathematical theory of single-agent complexity-unlock and tempo optimization under two-sided mental-model misspecification, with every core theorem, equivalence, and counterexample machine-checked in standalone Lean 4.16.0 (20 audited theorems, standard kernel axioms only, zero admitted goals) and native Z3 4.13.3 QF_NRA (11 universal nonlinear real-arithmetic proofs plus a positive Corridor-V feasibility witness): (1) an exact 3-tier complexity trichotomy on capability DAGs turning polynomial modular cone peeling into weak NP-hardness (Subset Sum) on depth-2 out-trees and strong NP-hardness (unit-cost k-Clique, |W|=1) on depth-2 DAGs with in-degree 2; (2) the exact Smith-Prefix Optimality Theorem for continuous-time uniform tempo multipliers proved via ambient-shortfall convex elimination in O(n log n), paired with an exact Non-Unimodality Counterexample and makespan-vs-shortfall separation (6.89x / 5.53x); (3) an exact Two-Sided Misspecified Capability-Graph POMDP characterization establishing false-negative cut-set traps, the Myopic Decoy Paradox, false-positive sunk-cost ruin, and a closed-form Noisy Diagnostic Probing Corridor with universal minimax peak Value of Information (1 - alpha - beta) * G*L/(G+L); and (4) exact Sequential Complexity-Depth Ceilings under multiplicative stage distortion, upfront vs. sequential-abort AND-chain link failure, and finite-horizon MDP simulation error. Four atomic feasibility predicates (U1–U4) induce an exact 5-regime Capability-Unlock Phase Partition.",
+  "url": "https://lastelle.ai/research/complexity-unlock-tempo-optimization/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lastelle.ai/research/complexity-unlock-tempo-optimization/"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Damien Rosecraft",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Lastelle AI",
+      "url": "https://lastelle.ai/"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/thirdechelon",
+      "https://x.com/clangnosis"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lastelle AI",
+    "url": "https://lastelle.ai/"
+  },
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://lastelle.ai/research/complexity-unlock-tempo-optimization/LST-R-006.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "citation": [
+    "Smith, W. E. (1956). Various optimizers for single-stage production. Naval Research Logistics Quarterly, 3(1–2), 59–66.",
+    "Sidney, J. B. (1975). Decomposition algorithms for single-machine sequencing with precedence relations and deferral costs. Operations Research, 23(2), 283–298.",
+    "Picard, J.-C. (1976). Maximal closure of a graph and applications to combinatorial problems. Management Science, 22(11), 1268–1272.",
+    "Lawler, E. L. (1978). Sequencing jobs to minimize total weighted completion time subject to precedence constraints. Annals of Discrete Mathematics, 2, 75–90.",
+    "Wolsey, L. A. (1982). An analysis of the greedy algorithm for the submodular set covering problem. Combinatorica, 2(4), 385–393.",
+    "Johnson, D. S., & Niemi, K. A. (1983). On knapsacks, partitions, and a new dynamic programming technique for trees. Mathematics of Operations Research, 8(1), 1–14.",
+    "Goldberg, A. V. (1984). Finding a maximum density subgraph. Technical Report UCB/CSD-84-171, UC Berkeley.",
+    "Lee, C.-Y., & Leon, V. J. (2001). Machine scheduling with a rate-modifying activity. European Journal of Operational Research, 128(1), 119–128.",
+    "Feige, U., Lovász, L., & Tetali, P. (2004). Approximating min sum set cover. Algorithmica, 40(4), 219–234.",
+    "Klyubin, A. S., Polani, D., & Nehaniv, C. L. (2005). Empowerment: A universal agent-centric measure of control. IEEE CEC 2005, Vol. 1, 128–135.",
+    "Kearns, M., & Singh, S. (2002). Near-optimal reinforcement learning in polynomial time. Machine Learning, 49(2), 209–232.",
+    "Jiang, N., Kulesza, A., Singh, S., & Lewis, R. (2015). The dependence of effective planning horizon on model accuracy. AAMAS 2015, 1181–1189.",
+    "Esponda, I., & Pouzo, D. (2016). Berk-Nash equilibrium: A framework for modeling agents with misspecified models. Econometrica, 84(3), 1093–1130.",
+    "Karp, R. M. (1972). Reducibility among combinatorial problems. Complexity of Computer Computations, 85–103."
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <header class="topbar" id="masthead">
+    <div class="wrap topbar-inner">
+      <div class="nav-left">
+        <a href="../../" class="brand" id="masthead-brand" aria-label="Lastelle AI Home">
+          <img src="../../lastelle-wordmark-logo-black-4096.png" alt="Lastelle AI" class="brand-img" />
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../#works" class="nav-link">Works</a>
+        <a href="../" class="nav-link" data-active="true">Research</a>
+        <a href="../../#mission" class="nav-link">Mission</a>
+        <a href="../../#about" class="nav-link">About</a>
+        <a href="../../#index" class="nav-link">FAQ</a>
+        <a href="../../#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="star-transit" class="star-transit" aria-hidden="true">
+    <div class="star-carrier"><span class="star-tail"></span><span class="star-carrier-mark"></span></div>
+  </div>
+
+  <div id="star-nav" class="star-nav" data-visible="false" data-open="false">
+    <button type="button" id="star-tab" class="star-trigger" aria-expanded="false" aria-controls="star-menu" aria-label="Open paper navigation">
+      <span class="star-trigger-mark" aria-hidden="true"></span>
+    </button>
+    <nav id="star-menu" class="star-menu" aria-label="Paper navigation">
+      <div class="star-menu-head">
+        <span>LST-R-006</span>
+        <a href="#top" class="star-menu-top" data-star-link>Top &uarr;</a>
+      </div>
+      <div class="star-menu-list">
+        <a href="../" class="star-menu-link" data-star-link><span>Research Index</span><span class="star-menu-idx">&larr;</span></a>
+        <a href="#sec-1" class="star-menu-link" data-star-link><span>Motivation &amp; Model</span><span class="star-menu-idx">01</span></a>
+        <a href="#sec-2" class="star-menu-link" data-star-link><span>DAG Complexity Cliff</span><span class="star-menu-idx">02</span></a>
+        <a href="#sec-3" class="star-menu-link" data-star-link><span>Tempo &amp; Smith Prefix</span><span class="star-menu-idx">03</span></a>
+        <a href="#sec-4" class="star-menu-link" data-star-link><span>Misspecified POMDP</span><span class="star-menu-idx">04</span></a>
+        <a href="#sec-5" class="star-menu-link" data-star-link><span>Depth Ceilings</span><span class="star-menu-idx">05</span></a>
+        <a href="#sec-6" class="star-menu-link" data-star-link><span>5-Regime Partition</span><span class="star-menu-idx">06</span></a>
+        <a href="#sec-7" class="star-menu-link" data-star-link><span>Scope Boundaries</span><span class="star-menu-idx">07</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="frame-section paper-head">
+      <div class="wrap">
+        <a href="../" class="paper-back">&larr; Research index</a>
+        <h1 class="paper-title">The Complexity-Unlock Boundary: Threshold-Saturated Capability DAGs, Continuous-Time Tempo Acceleration, and Active Probing Under Misspecified Mental Models</h1>
+        <p class="paper-print-author">Damien Rosecraft &middot; Lastelle AI &middot; https://lastelle.ai/research/complexity-unlock-tempo-optimization/</p>
+        <div class="paper-meta-bar">
+          <div><p class="paper-meta-k">Document ID</p><p class="paper-meta-v mono">LST-R-006</p></div>
+          <div><p class="paper-meta-k">Category</p><p class="paper-meta-v">Decision Theory, Combinatorial Control &amp; Formal Verification</p></div>
+          <div><p class="paper-meta-k">Published</p><p class="paper-meta-v mono">2026-12-21</p></div>
+          <div><p class="paper-meta-k">Scope</p><p class="paper-meta-v">Lean 4.16.0 &amp; Z3 QF_NRA &middot; Public</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frame-section paper-body-section">
+      <div class="wrap">
+        <div class="grid-12">
+          <aside class="span-4 col-left paper-rail">
+            <div class="paper-rail-inner">
+              <p class="tag">Contents</p>
+              <ol class="toc-list">
+                <li><a href="#sec-1">1. Motivation, Boundary &amp; Model</a></li>
+                <li><a href="#sec-2">2. Capability-DAG Complexity Cliff</a></li>
+                <li><a href="#sec-3">3. Continuous-Time Tempo Acceleration</a></li>
+                <li><a href="#sec-4">4. Misspecified POMDP &amp; Probing</a></li>
+                <li><a href="#sec-5">5. Sequential Depth Ceilings</a></li>
+                <li><a href="#sec-6">6. 5-Regime Phase Partition</a></li>
+                <li><a href="#sec-7">7. Explicit Scope Boundaries</a></li>
+                <li><a href="#sec-8">8. Formal Verification Artifacts</a></li>
+                <li><a href="#sec-refs">References</a></li>
+              </ol>
+              <a href="LST-R-006.pdf" class="paper-pdf-link" download>Download PDF &darr;</a>
+            </div>
+          </aside>
+
+          <article class="span-8 col-right paper-prose">
+            <div class="paper-abstract-box">
+              <span class="tag">Abstract</span>
+              <p>
+                An autonomous agent entering physical and economic reality with low initial capital (<em>B</em><sub>0</sub>) and low direct influence cannot brute-force high access thresholds &tau;(<em>x</em>) directly. To expand effective <strong>power</strong> &mdash; defined formally as budgeted reachability and continuous-time action-rate capacity (the measure of world contexts and state transitions achievable per unit time, complementing information-theoretic empowerment [10]) &mdash; the agent must solve structural complexity to unlock higher-leverage moves and compress execution time per move. Crucially, execution unfolds in continuous time rather than alternating board-game turns, and both the agent&rsquo;s feasible move set and its execution tempo are governed directly by the fidelity of its internal mental model <em>M&#x0302;</em> against reality <em>M</em>. This paper establishes a unified, four-pillar mathematical theory of single-agent complexity-unlock and tempo optimization under two-sided mental-model misspecification, with every core theorem, equivalence, and counterexample machine-checked in standalone <strong>Lean 4.16.0</strong> (20 audited theorems, standard kernel axioms only, zero admitted goals) and native <strong>Z3 4.13.3 <code>QF_NRA</code></strong> (11 universal nonlinear real-arithmetic proofs plus a positive Corridor-V feasibility witness): (1) an exact <strong>3-tier complexity trichotomy</strong> on capability DAGs turning polynomial modular cone peeling [2, 3] into weak NP-hardness (Subset Sum) on depth-2 out-trees and <strong>strong NP-hardness</strong> (unit-cost <em>k</em>-Clique, |<em>W</em>| = 1) on depth-2 DAGs with in-degree 2; (2) the exact <strong>Smith-Prefix Optimality Theorem</strong> for continuous-time uniform tempo multipliers (<em>t<sub>j</sub></em>&prime; = &eta;<em>t<sub>j</sub></em>) proved via ambient-shortfall convex elimination in <em>O</em>(<em>n</em> log <em>n</em>), paired with an exact <strong>Non-Unimodality Counterexample</strong> trapping 1-step myopic descent at <em>m</em> = 0 when global optimum is <em>m</em> = 2 and the makespan-vs-shortfall separation (6.89&times; / 5.53&times;); (3) an exact <strong>Two-Sided Misspecified Capability-Graph POMDP</strong> characterization establishing false-negative cut-set traps, the Myopic Decoy Paradox, false-positive prefix-commitment ruin, and a closed-form <strong>Noisy Diagnostic Probing Corridor</strong> with universal minimax peak Value of Information (1 &minus; &alpha; &minus; &beta;)<em>GL</em> / (<em>G</em> + <em>L</em>); and (4) exact <strong>Sequential Complexity-Depth Ceilings</strong> under multiplicative stage distortion (<em>L</em> &lt; ln(&rho;<sub><em>L</em></sub>/&rho;<sub>1</sub>)/&varepsilon; &minus; 1), upfront vs. sequential-abort <code>AND</code>-chain link failure, and finite-horizon MDP simulation error. Four atomic feasibility predicates (<em>U</em><sub>1</sub>&ndash;<em>U</em><sub>4</sub>) induce an exact 5-regime Capability-Unlock Phase Partition.
+              </p>
+            </div>
+
+            <h2 id="sec-1">1. Heuristic Motivation, Formal Boundary, &amp; Single-Agent Model</h2>
+
+            <h3>1.1 Heuristic Motivation &amp; Explicit Formal Scope Boundary</h3>
+            <p>
+              This research originates from an operational modeling heuristic hypothesizing that constrained agency across physical, technical, social, and economic domains exhibits an aspect of a <em>power simulation</em>, where the acting agent may be either a human decision-maker or an AI system entering with low initial capital (<em>B</em><sub>0</sub>) and low direct influence. Under this heuristic, &ldquo;power&rdquo; is not reduced to the narrow, myopic band of brute force, physical might, or coercion &mdash; though force is one limited slice of the spectrum &mdash; nor to static wealth. Rather, power is viewed as <strong>multifaceted, fluid leverage</strong>: a structural property of anything that exercises agency or influence across scales, spanning physical systems shaping their surrounding dynamics, social capital and speech generating persuasive leverage, and cognitive fidelity enabling an agent with a sharper mental model to perceive deeper move sequences and options invisible to a coarser model. Rather than brute-forcing high access thresholds directly, a constrained agent builds leverage by solving structural complexity &mdash; unlocking prerequisite moves that expand its feasible action space and compress execution time per move.
+            </p>
+            <p>
+              <strong>Explicit Formal Boundary (Heuristic vs. Proof):</strong> This <em>power-simulation</em> lens is stated strictly as the conceptual heuristic motivation that led to investigating these dynamics &mdash; never as a claim of ontological certainty about the ultimate nature of physical reality. Every theorem, equivalence, and counterexample in Sections 2&ndash;6 stands strictly on its own mathematical premises within a formal single-agent combinatorial control, scheduling, and decision-theoretic model, machine-checked in standalone Lean 4.16.0 and native Z3 <code>QF_NRA</code>.
+            </p>
+
+            <h3>1.2 Formal Single-Agent Model</h3>
+            <p>
+              Consider a single agent (human or AI) operating against fixed physical, technical, social, and economic constraints &mdash; a pure single-agent control and combinatorial decision problem rather than a two-player zero-sum game. Let (<em>W</em>, <em>F</em>, &mu;) be a weighted space of world contexts with importance weight <em>w</em>(<em>x</em>) &gt; 0 and access threshold &tau;(<em>x</em>) &ge; 0. A capability state is a finite subset <em>I</em> &sube; <em>M</em> of unlocked capabilities/moves organized by an acyclic prerequisite structure (capability DAG) <em>D</em> = (<em>M</em>, &prec;), where executing move <em>j</em> &isin; <em>M</em> requires Anc(<em>j</em>) &sube; <em>I</em>, consumes irreversible capital <em>c<sub>j</sub></em> &gt; 0 from endowment <em>B</em><sub>0</sub> &gt; 0, and occupies continuous execution duration <em>t<sub>j</sub></em> &gt; 0.
+            </p>
+            <p>
+              Each unlocked state <em>I</em> induces an effective capability profile &lambda;<sub><em>I</em></sub>(<em>x</em>) &ge; 0 (even in the simplest additive case, &lambda;<sub><em>I</em></sub>(<em>x</em>) = &sum;<sub><em>i</em>&isin;<em>I</em></sub> &delta;<sub><em>i</em></sub>(<em>x</em>) with &delta;<sub><em>i</em></sub>(<em>x</em>) &ge; 0), defining the remaining <strong>world-access shortfall</strong>:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math">&Phi;(<var>I</var>) := &int;<sub><var>W</var></sub> <var>w</var>(<var>x</var>) [&tau;(<var>x</var>) &minus; &lambda;<sub><var>I</var></sub>(<var>x</var>)]<sub>+</sub>&thinsp;<em>d</em>&mu;(<var>x</var>), &nbsp;&nbsp;&nbsp; <var>g</var>(<var>I</var>) := &Phi;(&empty;) &minus; &Phi;(<var>I</var>)</span>
+              <span class="eq-num">(1)</span>
+            </div>
+            <p>
+              Full target reachability corresponds to driving &Phi;(<em>I</em>) &rarr; 0 within budget <em>B</em><sub>0</sub>, while minimizing cumulative exposure &int;<sub>0</sub><sup><em>T</em><sub>tot</sub></sup> &Phi;(<em>t</em>)&thinsp;<em>dt</em> over continuous time. Under an internal mental model <em>M&#x0302;</em> approximating reality <em>M</em>, the causal chain governing effective reachability is:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math">Mental-Model Fidelity (<var>M&#x0302;</var> &approx; <var>M</var>) &rarr; Complexity Depth Solved &rarr; Action-Space &amp; Tempo Expansion (<var>A<sub>t</sub></var>, <var>r<sub>t</sub></var>) &rarr; Accessible World (&Phi; &rarr; 0)</span>
+            </div>
+            <p>
+              Classical literature addresses isolated pieces of this chain across scheduling theory [1, 2, 4, 8], combinatorial optimization and submodular covering [3, 5, 6, 7, 9], information-theoretic empowerment [10], model-based reinforcement learning [11, 12], and misspecified Bayesian decision theory [13]. The goal of <code>LST-R-006</code> is to replace static subset tautologies, additive approximations, and makespan heuristics with <strong>four exact, machine-checked pillars</strong> isolating the true structural boundaries of single-agent complexity unlocking.
+            </p>
+
+            <h2 id="sec-2">2. Pillar 1: Exact Modular-vs-Threshold Complexity Cliff on Capability DAGs</h2>
+            <p>
+              Even when individual capabilities contribute additively to &lambda;<sub><em>I</em></sub>(<em>x</em>) = &sum;<sub><em>i</em>&isin;<em>I</em></sub> &delta;<sub><em>i</em></sub>(<em>x</em>), threshold clamping [&tau;(<em>x</em>) &minus; &lambda;<sub><em>I</em></sub>(<em>x</em>)]<sub>+</sub> breaks modularity immediately. For any single context <em>x</em> with &tau; &ge; 0, coverage levels <em>a</em> &le; <em>b</em>, and increment <em>d</em> &ge; 0, marginal shortfall reduction obeys diminishing returns:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math">min(&tau;, <var>b</var> + <var>d</var>) &minus; min(&tau;, <var>b</var>) &le; min(&tau;, <var>a</var> + <var>d</var>) &minus; min(&tau;, <var>a</var>)</span>
+              <span class="eq-num">(2)</span>
+            </div>
+            <p>
+              with <strong>strict</strong> drop whenever <em>a</em> &lt; &tau; &le; <em>b</em> and <em>d</em> &gt; 0 (<code>threshold_submodular_exact</code> in <code>LSTR006.lean</code>; Z3 <code>QF_NRA</code> Query 27). Under prerequisite DAGs <em>D</em> = (<em>M</em>, &prec;), selecting the highest-density next unlock step max<sub><em>K</em></sub> (<em>g</em>(<em>I</em> &cup; <em>K</em>) &minus; <em>g</em>(<em>I</em>)) / <em>c</em>(<em>K</em>) faces a sharp <strong>Cone-Greedy Trilemma</strong>: (1) literally inclusion-minimal feasible sets collapse to myopic singletons in <em>A</em>(<em>I</em>), failing with unbounded ratio &infin; on a 2-node chain with a zero-drop prerequisite; (2) principal single-target cones <em>K<sub>v</sub></em> := (Anc(<em>v</em>) &cup; {<em>v</em>}) &setminus; <em>I</em> fail by factor &Omega;(|<em>M</em>|) on shared root prerequisites (<code>cone_greedy_principal_gap</code> in <code>LSTR006.lean</code>); and (3) general multi-target order ideals hit an exact sharp complexity cliff under threshold saturation.
+            </p>
+
+            <div class="theorem-box">
+              <span class="tag">Theorem 1 &middot; Exact 3-Tier Modular-vs-Threshold Complexity Cliff</span>
+              <p>
+                Consider maximizing order-ideal unlock density max<sub>&empty;&ne;<em>I</em>&isin;<em>O</em>(<em>D</em>)</sub> <em>g</em>(<em>I</em>)/<em>c</em>(<em>I</em>) over non-empty downward-closed subsets <em>I</em> of a capability DAG <em>D</em> = (<em>M</em>, &prec;) with positive costs <em>c<sub>i</sub></em> &gt; 0 and non-negative contributions &delta;<sub><em>i</em></sub> &ge; 0.
+              </p>
+              <ol>
+                <li>
+                  <strong>Tier 1 &mdash; Modular / Unsaturated Regime (Arbitrary DAG &isin; P):</strong> When threshold saturation is inactive (<em>g</em>(<em>I</em>) = &sum;<sub><em>i</em>&isin;<em>I</em></sub> &delta;<sub><em>i</em></sub>), testing max<sub><em>I</em>&isin;<em>O</em>(<em>D</em>)</sub> (&sum;&delta;<sub><em>i</em></sub>)/(&sum;<em>c<sub>i</sub></em>) &ge; &lambda; reduces identically to maximum-weight closure max<sub><em>I</em>&isin;<em>O</em>(<em>D</em>)</sub> &sum;<sub><em>i</em>&isin;<em>I</em></sub>(&delta;<sub><em>i</em></sub> &minus; &lambda;<em>c<sub>i</sub></em>) &ge; 0, solvable in strongly polynomial time via minimum <em>s</em>&ndash;<em>t</em> cut [2, 3, 7] and in <em>O</em>(|<em>M</em>| log |<em>M</em>|) on series-parallel and out-forest DAGs [4].
+                </li>
+                <li>
+                  <strong>Tier 2 &mdash; Threshold-Saturated Out-Forest (in-degree &le; 1, |<em>W</em>| = 1: Weakly NP-Hard, Exact Pseudopolynomial DP):</strong> On a depth-2 star (1 root of cost <em>M</em> &gt; 0, &delta;<sub>root</sub> = 0, and <em>n</em> leaves with <em>c<sub>j</sub></em> = &delta;<sub><em>j</em></sub> = <em>a<sub>j</sub></em> &gt; 0, threshold &tau; = <em>B</em> &gt; 0), for any leaf subset sum <em>S</em> = &sum;<sub><em>j</em>&isin;<em>S</em>&prime;</sub> <em>a<sub>j</sub></em> &ge; 0:
+                  <div class="eq-block">
+                    <span class="eq-math">min(<var>B</var>, <var>S</var>) / (<var>M</var> + <var>S</var>) &ge; <var>B</var> / (<var>M</var> + <var>B</var>) &nbsp;&hArr;&nbsp; <var>S</var> = <var>B</var></span>
+                    <span class="eq-num">(3)</span>
+                  </div>
+                  establishing weak NP-hardness via exact Subset Sum [14]. Every out-forest admits an exact DFS tree-knapsack dynamic program [6] running in <em>O</em>(|<em>M</em>|&tau;) time &mdash; strictly polynomial <em>O</em>(|<em>M</em>|<sup>2</sup>) for unit/binary gains &delta;<sub><em>i</em></sub> &isin; {0, 1}.
+                </li>
+                <li>
+                  <strong>Tier 3 &mdash; Threshold-Saturated Depth-2 DAG (in-degree &le; 2, |<em>W</em>| = 1, Unit Costs <em>c<sub>i</sub></em> = 1, Binary Gains &delta;<sub><em>i</em></sub> &isin; {0, 1}: Strongly NP-Hard):</strong> Given any undirected simple graph <em>G</em> = (<em>V</em>, <em>E</em>) and integer <em>k</em> &ge; 2, build the depth-2 DAG <em>D<sub>G</sub></em> = (<em>V</em> &cup; <em>E</em>, &prec;) with root layer <em>V</em> (<em>c<sub>v</sub></em> = 1, &delta;<sub><em>v</em></sub> = 0), leaf layer <em>E</em> (<em>c<sub>e</sub></em> = 1, &delta;<sub><em>e</em></sub> = 1, prerequisites {<em>u</em>, <em>w</em>} &prec; <em>e</em>), and single-context cap <em>K</em> := <em>k</em>(<em>k</em> &minus; 1)/2. For every non-empty order ideal <em>I</em> &isin; <em>O</em>(<em>D<sub>G</sub></em>) with <em>s</em> = |<em>I</em> &cap; <em>V</em>| &ge; 1, <em>e</em> = |<em>I</em> &cap; <em>E</em>| &le; <em>s</em>(<em>s</em> &minus; 1)/2, and <em>r</em> := min(<em>K</em>, <em>e</em>):
+                  <div class="eq-block">
+                    <span class="eq-math"><var>r</var> / (<var>s</var> + <var>e</var>) &ge; (<var>k</var> &minus; 1) / (<var>k</var> + 1) &nbsp;&hArr;&nbsp; (<var>s</var> = <var>k</var> &and; <var>e</var> = <var>K</var>) &nbsp;&hArr;&nbsp; <var>I</var> &cap; <var>V</var> is a <var>k</var>-clique in <var>G</var></span>
+                    <span class="eq-num">(4)</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <p>
+              <em>Machine-checked proof:</em> <code>threshold_submodular_exact</code>, <code>cone_greedy_principal_gap</code>, <code>depth2_star_subset_sum_iff</code>, and <code>depth2_dag_kclique_iff</code> in <code>LSTR006.lean</code>; universal real-arithmetic equivalences in Z3 <code>QF_NRA</code> Queries 27&ndash;29. Without threshold saturation (&tau; = &infin;), the identical graph reduces to polynomial-time Densest Subgraph [3, 7]; adding one scalar cap &tau; = <em>K</em> flips single-step unlock discovery to strongly NP-hard <em>k</em>-Clique [14]:
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Candidate Order Ideal in <em>D<sub>G</sub></em> (<em>k</em> = 5, <em>K</em> = 10, Target 4/6 = 0.666667)</th>
+                    <th>Saturated Gain <em>r</em></th>
+                    <th>Unit Cost <em>s</em> + <em>e</em></th>
+                    <th>Achieved Density</th>
+                    <th>Meets (<em>k</em>&minus;1)/(<em>k</em>+1)?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Triangle (<em>s</em> = 3, <em>e</em> = 3)</td><td>3</td><td>6</td><td>0.500000</td><td>No <em>(under-sized)</em></td></tr>
+                  <tr><td><em>K</em><sub>4</sub> (<em>s</em> = 4, <em>e</em> = 6)</td><td>6</td><td>10</td><td>0.600000</td><td>No <em>(under-sized)</em></td></tr>
+                  <tr><td>Almost-<em>K</em><sub>5</sub> (<em>s</em> = 5, <em>e</em> = 9)</td><td>9</td><td>14</td><td>0.642857</td><td>No <em>(1 missing edge)</em></td></tr>
+                  <tr><td><strong>Exact 5-Clique (<em>s</em> = 5, <em>e</em> = 10)</strong></td><td><strong>10</strong></td><td><strong>15</strong></td><td><strong>0.666667</strong></td><td><strong>Yes (unique optimum)</strong></td></tr>
+                  <tr><td>Saturated + 1 extra root (<em>s</em> = 6, <em>e</em> = 10)</td><td>10</td><td>16</td><td>0.625000</td><td>No <em>(cap penalty)</em></td></tr>
+                  <tr><td>Oversaturated <em>K</em><sub>6</sub> (<em>s</em> = 6, <em>e</em> = 15)</td><td>10</td><td>21</td><td>0.476190</td><td>No <em>(wasted edges)</em></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="sec-3">3. Pillar 2: Continuous-Time Tempo Acceleration (&ldquo;Adding More Moves Per Turn&rdquo;)</h2>
+            <p>
+              In continuous time, ranking moves by the multiplicative product &Delta;&Phi;<sub><em>i</em></sub>/(<em>c<sub>i</sub>t<sub>i</sub></em>) is dimensionally invalid and arbitrarily suboptimal; joint capital and time constraints instead induce an additive Lagrangian cost &alpha;<em>c<sub>i</sub></em> + &beta;<em>t<sub>i</sub></em>. To isolate pure continuous-time <strong>tempo acceleration</strong>, consider <em>n</em> additive moves <em>j</em> &isin; {1, &hellip;, <em>n</em>} with durations <em>t<sub>j</sub></em> &gt; 0, drops &Delta;<sub><em>j</em></sub> &gt; 0, and initial shortfall &Phi;<sub>0</sub> = &Phi;<sub>res</sub> + &sum;<sub><em>j</em>=1</sub><sup><em>n</em></sup> &Delta;<sub><em>j</em></sub> (&Phi;<sub>res</sub> &ge; 0), together with a <strong>uniform tempo-multiplying move</strong> <em>u</em> (duration <em>t<sub>u</sub></em> &gt; 0, &Delta;<sub><em>u</em></sub> = 0) scaling every subsequent move&rsquo;s duration by &eta; &isin; (0, 1) (<em>t<sub>j</sub></em>&prime; = &eta;<em>t<sub>j</sub></em>). For permutation &pi; &isin; <em>S<sub>n</sub></em> and insertion index <em>m</em> &isin; {0, &hellip;, <em>n</em>}, cumulative shortfall area &int;<sub>0</sub><sup><em>T</em><sub>tot</sub></sup> &Phi;(<em>t</em>)&thinsp;<em>dt</em> is:
+            </p>
+            <div class="eq-block">
+              <span class="eq-math"><var>A</var>(&pi;, <var>m</var>) = &sum;<sub><var>k</var>=1</sub><sup><var>m</var></sup> <var>t</var><sub>&pi;(<var>k</var>)</sub>&Phi;<sub><var>k</var>&minus;1</sub>(&pi;) + <var>t<sub>u</sub></var>&Phi;<sub><var>m</var></sub>(&pi;) + &eta;&sum;<sub><var>k</var>=<var>m</var>+1</sub><sup><var>n</var></sup> <var>t</var><sub>&pi;(<var>k</var>)</sub>&Phi;<sub><var>k</var>&minus;1</sub>(&pi;)</span>
+              <span class="eq-num">(5)</span>
+            </div>
+            <p>
+              When &Phi;<sub>res</sub> = 0, Equation (5) coincides with total weighted completion time &sum;<sub><em>j</em></sub> &Delta;<sub><em>j</em></sub><em>C<sub>j</sub></em> with a rate-modifying activity [8]. While Lee &amp; Leon (2001) proved binary NP-hardness under <em>job-dependent</em> modifying rates &alpha;<sub><em>j</em></sub> [8], under a <strong>uniform</strong> tempo multiplier &eta; &isin; (0, 1) and arbitrary &Phi;<sub>res</sub> &ge; 0, ambient-shortfall convex elimination collapses all <em>n</em>!(<em>n</em>+1) schedules to an exact <em>O</em>(<em>n</em> log <em>n</em>) Smith-prefix scan &mdash; yet reveals a strict <strong>non-unimodality trap</strong> defeating myopic descent.
+            </p>
+
+            <div class="theorem-box">
+              <span class="tag">Theorem 2 &middot; Smith-Prefix Optimality, Convex Elimination, &amp; Non-Unimodality</span>
+              <p>Let <em>t<sub>j</sub></em> &gt; 0, &Delta;<sub><em>j</em></sub> &gt; 0 (<em>j</em> = 1, &hellip;, <em>n</em>), <em>t<sub>u</sub></em> &gt; 0, &eta; &isin; (0, 1), and &Phi;<sub>res</sub> &ge; 0.</p>
+              <ol>
+                <li>
+                  <strong>Exact Ambient-Shortfall Convex Elimination Across <em>u</em>:</strong> For any two moves <em>a</em>, <em>b</em> straddling <em>u</em> at ambient shortfall <em>S</em>:
+                  <div class="eq-block">
+                    <span class="eq-math"><var>t<sub>b</sub></var>(<var>A</var>(<var>a</var>,<var>u</var>,<var>b</var>) &minus; <var>A</var>(<var>u</var>,<var>b</var>,<var>a</var>)) + <var>t<sub>a</sub></var>(<var>A</var>(<var>a</var>,<var>u</var>,<var>b</var>) &minus; <var>A</var>(<var>b</var>,<var>a</var>,<var>u</var>)) = (<var>t<sub>u</sub></var> + &eta;(<var>t<sub>a</sub></var> + <var>t<sub>b</sub></var>))(<var>t<sub>a</sub></var>&Delta;<sub><var>b</var></sub> &minus; <var>t<sub>b</sub></var>&Delta;<sub><var>a</var></sub>) + (1 &minus; &eta;)<var>t<sub>a</sub></var><sup>2</sup>&Delta;<sub><var>b</var></sub></span>
+                    <span class="eq-num">(6)</span>
+                  </div>
+                  Whenever &Delta;<sub><em>a</em></sub>/<em>t<sub>a</sub></em> &le; &Delta;<sub><em>b</em></sub>/<em>t<sub>b</sub></em> (an inversion <strong>or even a tie</strong>), the right-hand side is strictly positive, forcing min(<em>A</em>(<em>u</em>,<em>b</em>,<em>a</em>), <em>A</em>(<em>b</em>,<em>a</em>,<em>u</em>)) &lt; <em>A</em>(<em>a</em>,<em>u</em>,<em>b</em>) strictly.
+                </li>
+                <li>
+                  <strong>Global Smith-Prefix Optimality in <em>O</em>(<em>n</em> log <em>n</em>):</strong> Combining Smith&rsquo;s rule [1] inside both prefix and suffix with Equation (6), <strong>every</strong> globally optimal schedule executes a <strong>strict Smith prefix</strong> {1, &hellip;, <em>m</em>} sorted by non-increasing &Delta;<sub><em>j</em></sub>/<em>t<sub>j</sub></em> (never splitting ties), then <em>u</em>, then {<em>m</em>+1, &hellip;, <em>n</em>}, evaluated in <em>O</em>(<em>n</em> log <em>n</em>) via:
+                  <div class="eq-block">
+                    <span class="eq-math"><var>A</var>(<var>m</var>) &minus; <var>A</var>(<var>m</var> &minus; 1) = (1 &minus; &eta;)<var>t<sub>m</sub></var>&Phi;<sub><var>m</var>&minus;1</sub> &minus; <var>t<sub>u</sub></var>&Delta;<sub><var>m</var></sub> = <var>t<sub>m</sub></var>&thinsp;[(1 &minus; &eta;)&Phi;<sub><var>m</var>&minus;1</sub> &minus; <var>t<sub>u</sub></var>(&Delta;<sub><var>m</var></sub>/<var>t<sub>m</sub></var>)]</span>
+                    <span class="eq-num">(7)</span>
+                  </div>
+                </li>
+                <li>
+                  <strong>Non-Unimodality &amp; Local-Minimum Trap:</strong> Because both (1 &minus; &eta;)&Phi;<sub><em>m</em>&minus;1</sub> and <em>t<sub>u</sub></em>(&Delta;<sub><em>m</em></sub>/<em>t<sub>m</sub></em>) decrease with <em>m</em>, <em>A</em>(<em>m</em>) is <strong>not unimodal</strong>. On <em>t</em> = (10, 10, 200), &Delta; = (50, 49, 1), &eta; = 1/2, <em>t<sub>u</sub></em> = 9:
+                  <div class="eq-block">
+                    <span class="eq-math"><var>A</var>(0) = 1750 &lt; <var>A</var>(1) = 1800, &nbsp;&nbsp;&nbsp; <var>A</var>(2) = 1609 &lt; <var>A</var>(0) = 1750, &nbsp;&nbsp;&nbsp; <var>A</var>(2) = 1609 &lt; <var>A</var>(3) = 1700</span>
+                    <span class="eq-num">(8)</span>
+                  </div>
+                  trapping 1-step myopic lookahead at <em>m</em> = 0 while global optimality executes both triage moves before tooling (<em>m</em> = 2).
+                </li>
+                <li>
+                  <strong>Makespan-vs-Shortfall Separation &amp; Submodular Breakdown:</strong> Tooling-first makespan dominance <em>t<sub>u</sub></em> &lt; (1 &minus; &eta;)&sum;<sub><em>k</em></sub> <em>t<sub>k</sub></em> is strictly weaker than shortfall-area dominance <em>t<sub>u</sub></em> &lt; (1 &minus; &eta;)&sum;<sub><em>k</em></sub> <em>t<sub>k</sub></em>(&Phi;<sub><em>k</em>&minus;1</sub>/&Phi;<sub>0</sub>). On (<em>t</em><sub>1</sub> = 1, &Delta;<sub>1</sub> = 99; <em>t</em><sub>2</sub> = 99, &Delta;<sub>2</sub> = 1; &eta; = 0.5, <em>t<sub>u</sub></em> = 10), tooling-first cuts makespan (60.0 vs. 100.0) yet incurs <strong>5.53&times; worse</strong> shortfall area than no-tooling (1099.5 vs. 199.0) and <strong>6.89&times; worse</strong> than triage-first (159.5). Under submodular &Phi;(<em>I</em>), adaptive Smith breaks even without tooling (3-move / 4-context witness: 6.6 vs. optimal 6.0, reducing to APX-hard Min-Sum Set Cover [9]).
+                </li>
+              </ol>
+            </div>
+            <p>
+              <em>Machine-checked proof:</em> <code>smith_exchange_exact</code>, <code>smith_prefix_boundary_identity</code>, <code>smith_prefix_strict_dominance</code>, <code>tempo_prefix_step_difference</code>, <code>tempo_non_unimodality_witness</code>, and <code>makespan_vs_shortfall_and_submodular_smith_witness</code> in <code>LSTR006.lean</code>; universal real-arithmetic proofs in Z3 <code>QF_NRA</code> Queries 30&ndash;31.
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Cutpoint <em>m</em> (Non-Unimodality Instance)</th>
+                    <th>Schedule Order</th>
+                    <th>Shortfall Area <em>A</em>(<em>m</em>)</th>
+                    <th>&Delta;<em>A</em> vs. <em>m</em> = 0</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><em>m</em> = 0</td><td>(<em>u</em>, 1, 2, 3)</td><td>1750.0</td><td>0.0</td><td><strong>Strict local minimum (myopic trap)</strong></td></tr>
+                  <tr><td><em>m</em> = 1</td><td>(1, <em>u</em>, 2, 3)</td><td>1800.0</td><td>+50.0</td><td>Local peak</td></tr>
+                  <tr><td><strong><em>m</em> = 2</strong></td><td><strong>(1, 2, <em>u</em>, 3)</strong></td><td><strong>1609.0</strong></td><td><strong>&minus;141.0</strong></td><td><strong>Strict global minimum (triage-before-tooling)</strong></td></tr>
+                  <tr><td><em>m</em> = 3</td><td>(1, 2, 3, <em>u</em>)</td><td>1700.0</td><td>&minus;50.0</td><td>No-tooling baseline</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Schedule Policy (<em>t</em> = (1, 99), &Delta; = (99, 1), &eta; = 0.5, <em>t<sub>u</sub></em> = 10)</th>
+                    <th>Makespan <em>T</em><sub>tot</sub></th>
+                    <th>Shortfall Area <em>A</em></th>
+                    <th>Ratio vs. Opt</th>
+                    <th>Ratio vs. No Tooling</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Tooling-first (<em>u</em>, 1, 2)</td><td>60.00</td><td>1099.50</td><td><strong>6.8934&times;</strong></td><td><strong>5.5251&times;</strong></td></tr>
+                  <tr><td><strong>Triage-first (1, <em>u</em>, 2)</strong></td><td>60.50</td><td><strong>159.50</strong></td><td><strong>1.0000&times;</strong></td><td><strong>0.8015&times;</strong></td></tr>
+                  <tr><td>No tooling (1, 2)</td><td>100.00</td><td>199.00</td><td>1.2476&times;</td><td>1.0000&times;</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="sec-4">4. Pillar 3: Two-Sided Misspecified Capability-Graph POMDP &amp; Diagnostic Probing</h2>
+            <p>
+              Realistic mental-model error is <strong>two-sided</strong>, not a one-sided subset restriction. Represent reality as a capability graph <em>G</em> = (<em>V</em>, <em>E</em>, <em>c</em>) with start state <em>s</em>, target set <em>T</em> = {<em>v</em> &isin; <em>V</em> : &Phi;(<em>v</em>) = 0}, and capital endowment <em>B</em><sub>0</sub> &gt; 0. Under internal model <em>G&#x0302;</em> = (<em>V</em>, <em>E&#x0302;</em>, <em>c</em>), partition edge error into <strong>false negatives</strong> (omissions) <em>E</em><sub>FN</sub> := <em>E</em> &setminus; <em>E&#x0302;</em> and <strong>false positives</strong> (hallucinated shortcuts) <em>E</em><sub>FP</sub> := <em>E&#x0302;</em> &setminus; <em>E</em>. Let <em>P</em><sub>&le;<em>B</em><sub>0</sub></sub>(<em>G</em>) denote all physical (<em>s</em>, <em>T</em>)-paths of total cost &le; <em>B</em><sub>0</sub>, and <em>C</em><sub>win</sub>(<em>G</em>; <em>v</em>) the minimum true residual cost from <em>v</em> to <em>T</em>.
+            </p>
+
+            <div class="theorem-box">
+              <span class="tag">Theorem 3 &middot; Self-Limiting Cut-Sets, Sunk-Cost Ruin, &amp; Noisy Diagnostic Probing</span>
+              <ol>
+                <li>
+                  <strong>Passive Self-Limiting Traps (<em>iff</em> Cut-Set Condition):</strong> Assuming <em>E</em><sub>FP</sub> = &empty; and <em>P</em><sub>&le;<em>B</em><sub>0</sub></sub>(<em>G</em>) &ne; &empty;, the agent is capital-trapped (<em>C</em><sub>win</sub>(<em>G&#x0302;</em>) &gt; <em>B</em><sub>0</sub>, forcing <em>T</em><sub>win</sub>(<em>B</em><sub>0</sub>) = &infin;) <strong>if and only if</strong> <em>E</em><sub>FN</sub> hits every path in <em>P</em><sub>&le;<em>B</em><sub>0</sub></sub>(<em>G</em>):
+                  <div class="eq-block">
+                    <span class="eq-math">(&not;&exist;<var>P</var> &isin; <var>P</var><sub>&le;<var>B</var><sub>0</sub></sub>(<var>G</var>), <var>P</var> &cap; <var>E</var><sub>FN</sub> = &empty;) &nbsp;&hArr;&nbsp; (&forall;<var>P</var> &isin; <var>P</var><sub>&le;<var>B</var><sub>0</sub></sub>(<var>G</var>), <var>P</var> &cap; <var>E</var><sub>FN</sub> &ne; &empty;)</span>
+                    <span class="eq-num">(9)</span>
+                  </div>
+                  <em>Myopic Decoy Paradox:</em> Under a myopic density-greedy planner with <em>B</em><sub>0</sub> = 10, a true decoy (<em>c</em> = 6, &Delta;&Phi; = 7) outranks two winning moves (<em>c</em> = 5, &Delta;&Phi; = 5) in density (7/6 &gt; 1), trapping full visibility at &Phi; = 3 &gt; 0 while omitting the decoy wins (&Phi; = 0).
+                </li>
+                <li>
+                  <strong>Active Sunk-Cost Ruin (<em>iff</em> Prefix-Commitment Condition):</strong> Even with <strong>zero omissions</strong> (<em>E</em><sub>FN</sub> = &empty;) and initial solvability (<em>C</em><sub>win</sub>(<em>G</em>; <em>s</em>) &le; <em>B</em><sub>0</sub>), committing to a perceived shortcut containing a false-positive edge <em>e</em>* &isin; <em>E</em><sub>FP</sub> at prefix + failure cost <em>c</em><sub>pre</sub> + <em>c</em><sub>fail</sub>, landing at state <em>v</em>, triggers irreversible sunk-cost ruin <strong>if and only if</strong>:
+                  <div class="eq-block">
+                    <span class="eq-math"><var>c</var><sub>pre</sub> + <var>c</var><sub>fail</sub> &gt; <var>B</var><sub>0</sub> &minus; <var>C</var><sub>win</sub>(<var>G</var>; <var>v</var>)</span>
+                    <span class="eq-num">(10)</span>
+                  </div>
+                </li>
+                <li>
+                  <strong>Noisy Diagnostic Probing Corridor &amp; Ruin-Avoidance Option Value:</strong> For candidate edge <em>e</em> with prior <em>q</em> &isin; (0, 1), commitment cost <em>c</em><sub>commit</sub> &gt; 0, upside <em>G</em> := <em>R</em> &minus; <em>c</em><sub>commit</sub> &minus; <em>V</em><sub>safe</sub> &gt; 0, and downside <em>L</em> := <em>c</em><sub>commit</sub> + (<em>V</em><sub>safe</sub> &minus; <em>V</em><sub>fail</sub>) &gt; 0, a diagnostic probe of cost &delta;<sub><em>p</em></sub> &gt; 0 (&delta;<sub><em>p</em></sub> + <em>c</em><sub>commit</sub> &le; <em>B</em><sub>0</sub>) with error rates &alpha;, &beta; &isin; [0, 1) (&alpha; + &beta; &lt; 1) strictly dominates the safe option iff &delta;<sub><em>p</em></sub> &lt; <em>m</em><sub>safe</sub>(<em>q</em>) := <em>q</em>(1 &minus; &alpha;)<em>G</em> &minus; (1 &minus; <em>q</em>)&beta;<em>L</em>, and strictly dominates blind commitment iff &delta;<sub><em>p</em></sub> &lt; <em>m</em><sub>blind</sub>(<em>q</em>) := (1 &minus; <em>q</em>)(1 &minus; &beta;)<em>L</em> &minus; <em>q</em>&alpha;<em>G</em>. A non-empty strict probing corridor exists <strong>if and only if</strong>:
+                  <div class="eq-block">
+                    <span class="eq-math">&beta; / (1 &minus; &alpha;) &lt; (<var>qG</var>) / ((1 &minus; <var>q</var>)<var>L</var>) &lt; (1 &minus; &beta;) / &alpha;</span>
+                    <span class="eq-num">(11)</span>
+                  </div>
+                  Whenever blind commitment risks ruin (<em>V</em><sub>fail</sub> &lt; <em>V</em><sub>safe</sub>), the probing threshold expands by exact ruin-avoidance option value (1 &minus; <em>q</em>)(1 &minus; &beta;)(<em>V</em><sub>safe</sub> &minus; <em>V</em><sub>fail</sub>) &gt; 0.
+                </li>
+                <li>
+                  <strong>Universal Minimax Peak Value of Information:</strong> Across all <em>q</em> &isin; (0, 1) and all informative probes (&alpha; + &beta; &lt; 1), VoI(<em>q</em>; &alpha;, &beta;) := min(<em>m</em><sub>safe</sub>(<em>q</em>), <em>m</em><sub>blind</sub>(<em>q</em>)) satisfies:
+                  <div class="eq-block">
+                    <span class="eq-math">VoI(<var>q</var>; &alpha;, &beta;) &le; (1 &minus; &alpha; &minus; &beta;)&thinsp;<var>GL</var> / (<var>G</var> + <var>L</var>)</span>
+                    <span class="eq-num">(12)</span>
+                  </div>
+                  attained with exact equality at the indifference prior <em>q</em>* = <em>L</em>/(<em>G</em> + <em>L</em>) independently of (&alpha;, &beta;).
+                </li>
+              </ol>
+            </div>
+            <p>
+              <em>Machine-checked proof:</em> <code>fn_cutset_trap_iff</code>, <code>myopic_decoy_paradox_witness</code>, <code>fp_sunk_cost_ruin_iff</code>, and <code>noisy_probe_dominance_and_peak_voi</code> in <code>LSTR006.lean</code>; universal real-arithmetic proofs in Z3 <code>QF_NRA</code> Queries 32, 33, and 37. In Esponda &amp; Pouzo&rsquo;s Berk-Nash framework [13], passive policies generate zero observations on omitted edges <em>E</em><sub>FN</sub>, sustaining self-confirming traps indefinitely; Equations (11)&ndash;(12) establish the exact budgeted criterion for breaking Berk-Nash stagnation safely via low-cost diagnostic probes.
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Probe Error Profile (&alpha;, &beta;) (<em>G</em> = 80, <em>L</em> = 70, <em>q</em>* = 0.4667)</th>
+                    <th>Informative Margin 1&minus;&alpha;&minus;&beta;</th>
+                    <th>Prior Probing Corridor (<em>q</em><sub>lo</sub>, <em>q</em><sub>hi</sub>)</th>
+                    <th>Exact Peak VoI &delta;<sub><em>p</em>,max</sub>(<em>q</em>*)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>&alpha; = 0.00, &beta; = 0.00 <em>(exact test)</em></td><td>1.00</td><td>(0.0000, 1.0000)</td><td><strong>37.3333</strong></td></tr>
+                  <tr><td>&alpha; = 0.05, &beta; = 0.05</td><td>0.90</td><td>(0.0440, 0.9433)</td><td><strong>33.6000</strong></td></tr>
+                  <tr><td>&alpha; = 0.10, &beta; = 0.10</td><td>0.80</td><td>(0.0886, 0.8873)</td><td><strong>29.8667</strong></td></tr>
+                  <tr><td>&alpha; = 0.20, &beta; = 0.20</td><td>0.60</td><td>(0.1795, 0.7778)</td><td><strong>22.4000</strong></td></tr>
+                  <tr><td>&alpha; = 0.35, &beta; = 0.35</td><td>0.30</td><td>(0.3203, 0.6190)</td><td><strong>11.2000</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="sec-5">5. Pillar 4: Sequential Complexity-Depth Ceilings Under Mental-Model Error</h2>
+            <p>
+              In static density ratios &rho;(<em>K</em>) = &Delta;&Phi;(<em>K</em>)/&sum;<sub><em>j</em>&isin;<em>K</em></sub> <em>c<sub>j</sub></em>, uniform positive cost scaling <em>c&#x0302;<sub>j</sub></em> = &lambda;<em>c<sub>j</sub></em> cancels identically across all depths <em>L</em>, and uniform additive cost bias shifts cost by |<em>K</em>|&delta; &mdash; scaling with plan cardinality |<em>K</em>| rather than DAG depth <em>L</em> (<em>L</em><sub>max</sub> = &infin;). True algebraic depth ceilings emerge strictly from <strong>sequential composition</strong> of model error across dependent stages.
+            </p>
+
+            <div class="theorem-box">
+              <span class="tag">Theorem 4 &middot; Sequential Complexity-Depth Ceilings Under Model Error</span>
+              <ol>
+                <li>
+                  <strong>Scale &amp; Equal-Cardinality Invariance of Static Ratios:</strong> For all &lambda; &gt; 0, <em>c</em><sub>1</sub>, <em>c</em><sub>2</sub> &gt; 0, <em>d</em><sub>1</sub>/(&lambda;<em>c</em><sub>1</sub>) &lt; <em>d</em><sub>2</sub>/(&lambda;<em>c</em><sub>2</sub>) &hArr; <em>d</em><sub>1</sub>/<em>c</em><sub>1</sub> &lt; <em>d</em><sub>2</sub>/<em>c</em><sub>2</sub> across all depths <em>L</em>, and <em>c</em><sub>1</sub> + <em>k</em>&delta; &lt; <em>c</em><sub>2</sub> + <em>k</em>&delta; &hArr; <em>c</em><sub>1</sub> &lt; <em>c</em><sub>2</sub> for equal-cardinality plans.
+                </li>
+                <li>
+                  <strong>Multiplicative Stage-Composition Ceiling:</strong> For a depth-<em>L</em> sequential unlock with true return &rho;<sub><em>L</em></sub> = &prod;<sub><em>k</em>=1</sub><sup><em>L</em></sup> &gamma;<sub><em>k</em></sub> vs. shallow baseline &rho;<sub>1</sub> &lt; &rho;<sub><em>L</em></sub> under worst-case per-stage distortion <em>r</em><sup>&minus;1</sup> &le; &gamma;&#x0302;<sub><em>k</em></sub>/&gamma;<sub><em>k</em></sub> &le; <em>r</em> (<em>r</em> := <em>e</em><sup>&varepsilon;</sup> &gt; 1), the deep unlock is guaranteed to outrank the shallow baseline (&rho;&#x0302;<sub><em>L</em></sub> &gt; &rho;&#x0302;<sub>1</sub>) across all admissible distortions <strong>if and only if</strong>:
+                  <div class="eq-block">
+                    <span class="eq-math">&rho;<sub><var>L</var></sub> / &rho;<sub>1</sub> &gt; <var>r</var><sup><var>L</var>+1</sup> &nbsp;&hArr;&nbsp; <var>L</var> &lt; <var>L</var><sub>max</sub><sup>mult</sup> := ln(&rho;<sub><var>L</var></sub>/&rho;<sub>1</sub>)/&varepsilon; &minus; 1</span>
+                    <span class="eq-num">(13)</span>
+                  </div>
+                </li>
+                <li>
+                  <strong>Upfront vs. Sequential-Abort <code>AND</code>-Chain Ceiling:</strong> On a depth-<em>L</em> prerequisite <code>AND</code>-chain with per-stage cost <em>c</em> &gt; 0, completion reward <em>V</em> &gt; 0, and link survival probability 1 &minus; &varepsilon; &isin; (0, 1): upfront commitment requires (1 &minus; &varepsilon;)<sup><em>L</em></sup> &gt; <em>Lc</em>/<em>V</em>, whereas <strong>sequential-abort execution</strong> incurs exact expected stages &sum;<sub><em>k</em>=0</sub><sup><em>L</em>&minus;1</sup>(1 &minus; &varepsilon;)<sup><em>k</em></sup> = (1 &minus; (1 &minus; &varepsilon;)<sup><em>L</em></sup>)/&varepsilon;, yielding:
+                  <div class="eq-block">
+                    <span class="eq-math"><var>U</var><sub>abort</sub>(<var>L</var>) &gt; 0 &nbsp;&hArr;&nbsp; (1 &minus; &varepsilon;)<sup><var>L</var></sup> &gt; <var>c</var> / (<var>c</var> + &varepsilon;<var>V</var>) &nbsp;&hArr;&nbsp; <var>L</var> &lt; <var>L</var><sub>max</sub><sup>abort</sup> := ln(1 + &varepsilon;<var>V</var>/<var>c</var>) / (&minus;ln(1 &minus; &varepsilon;))</span>
+                    <span class="eq-num">(14)</span>
+                  </div>
+                  For every <em>L</em> &ge; 2 and &varepsilon; &isin; (0, 1), &sum;<sub><em>k</em>=0</sub><sup><em>L</em>&minus;1</sup>(1 &minus; &varepsilon;)<sup><em>k</em></sup> &lt; <em>L</em> strictly, hence <em>U</em><sub>abort</sub>(<em>L</em>) &gt; <em>U</em><sub>upfront</sub>(<em>L</em>) universally.
+                </li>
+                <li>
+                  <strong>Multi-Step MDP Transition-Kernel &amp; Planning-Horizon Ceiling [11, 12]:</strong> Under transition-kernel error sup<sub><em>s</em>,<em>a</em></sub> &#x2016;<em>P</em>(&middot;|<em>s</em>,<em>a</em>) &minus; <em>P&#x0302;</em>(&middot;|<em>s</em>,<em>a</em>)&#x2016;<sub>1</sub> &le; &varepsilon;<sub><em>P</em></sub> and rewards in [0, <em>R</em><sub>max</sub>], the finite-horizon Simulation Lemma recurrence <em>e</em><sub>0</sub> = 0, <em>e</em><sub><em>h</em>+1</sub> = <em>e<sub>h</sub></em> + <em>h</em>&varepsilon;<sub><em>P</em></sub><em>R</em><sub>max</sub> obeys the exact triangular identity:
+                  <div class="eq-block">
+                    <span class="eq-math"><var>e<sub>H</sub></var> = (<var>H</var>(<var>H</var> &minus; 1) / 2)&thinsp;&varepsilon;<sub><var>P</var></sub><var>R</var><sub>max</sub></span>
+                    <span class="eq-num">(15)</span>
+                  </div>
+                  imposing the quadratic horizon ceiling <em>H</em>(<em>H</em> &minus; 1)&varepsilon;<sub><em>P</em></sub><em>R</em><sub>max</sub> &lt; &Delta;<em>V<sub>H</sub></em> (and infinite-horizon discounted bound |<em>V</em><sub>&gamma;</sub><sup>&pi;,<em>M&#x0302;</em></sup> &minus; <em>V</em><sub>&gamma;</sub><sup>&pi;,<em>M</em></sup>| &le; &gamma;&varepsilon;<sub><em>P</em></sub><em>R</em><sub>max</sub>/(1 &minus; &gamma;)<sup>2</sup>).
+                </li>
+              </ol>
+            </div>
+            <p>
+              <em>Machine-checked proof:</em> <code>static_ratio_scale_and_card_invariance</code>, <code>multiplicative_depth_ceiling_iff</code>, <code>and_chain_abort_geometric_exact</code>, <code>and_chain_abort_strictly_dominates_upfront</code>, and <code>mdp_finite_horizon_triangular_exact</code> in <code>LSTR006.lean</code>; universal real-arithmetic proofs in Z3 <code>QF_NRA</code> Queries 34&ndash;36.
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Per-Stage Error &varepsilon; (&rho;<sub><em>L</em></sub>/&rho;<sub>1</sub> = 10, <em>V</em>/<em>c</em> = 100, &Delta;<em>V<sub>H</sub></em>/<em>R</em><sub>max</sub> = 10)</th>
+                    <th>Multiplicative <em>L</em><sub>max</sub><sup>mult</sup></th>
+                    <th>Upfront <code>AND</code>-Chain</th>
+                    <th>Sequential-Abort <code>AND</code>-Chain</th>
+                    <th>MDP Horizon <em>H</em><sub>max</sub></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>&varepsilon; = 0.02</td><td>114.13</td><td>42</td><td><strong>54</strong> <em>(+29%)</em></td><td>22</td></tr>
+                  <tr><td>&varepsilon; = 0.05</td><td>45.05</td><td>26</td><td><strong>34</strong> <em>(+31%)</em></td><td>14</td></tr>
+                  <tr><td>&varepsilon; = 0.10</td><td>22.03</td><td>16</td><td><strong>22</strong> <em>(+38%)</em></td><td>10</td></tr>
+                  <tr><td>&varepsilon; = 0.20</td><td>10.51</td><td>10</td><td><strong>13</strong> <em>(+30%)</em></td><td>7</td></tr>
+                  <tr><td>&varepsilon; = 0.30</td><td>6.68</td><td>7</td><td><strong>9</strong> <em>(+29%)</em></td><td>6</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="sec-6">6. The 5-Regime Capability-Unlock Phase Partition</h2>
+            <p>
+              Collecting Theorems 1&ndash;4 yields four atomic feasibility predicates: <strong><em>U</em><sub>1</sub></strong> (budget reachability without an FN cut-set trap), <strong><em>U</em><sub>2</sub></strong> (non-myopic continuous-time Smith-prefix tempo alignment), <strong><em>U</em><sub>3</sub></strong> (FP ruin immunity or active diagnostic probing corridor), and <strong><em>U</em><sub>4</sub></strong> (sequential model-error depth survival). Together they induce a provably mutually exclusive and collectively exhaustive <strong>5-regime phase partition</strong> (<code>five_regime_unlock_partition_exact</code> in <code>LSTR006.lean</code>; strict non-vacuity of Regime V certified by Z3 <code>QF_NRA</code> Query 39):
+            </p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Regime</th>
+                    <th>Exact Predicate</th>
+                    <th>Governing Structural Bottleneck</th>
+                    <th>Required Control Intervention</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>I. FN Cut-Set Capital-Trapped</strong></td><td>&not;<em>U</em><sub>1</sub></td><td>Omissions <em>E</em><sub>FN</sub> sever every sub-<em>B</em><sub>0</sub> winning path, or threshold-saturated DAG hides viable unlock cones.</td><td>Broaden structural representation; leverage out-forest decompositions; eliminate blind spots on sub-<em>B</em><sub>0</sub> cuts.</td></tr>
+                  <tr><td><strong>II. Tempo-Misordered / Myopic-Trapped</strong></td><td><em>U</em><sub>1</sub> &and; &not;<em>U</em><sub>2</sub></td><td>Agent builds tooling prematurely (<em>m</em> = 0 trap) or optimizes makespan instead of shortfall area (5.5&times;&ndash;6.9&times; penalty).</td><td>Execute exact <em>O</em>(<em>n</em> log <em>n</em>) global Smith-prefix scan; triage high-ratio drops before uniform tempo infrastructure.</td></tr>
+                  <tr><td><strong>III. FP Ruin-Exposed / Unprobed</strong></td><td><em>U</em><sub>1</sub> &and; <em>U</em><sub>2</sub> &and; &not;<em>U</em><sub>3</sub></td><td>Blind commitment to hallucinated shortcuts risks draining <em>B</em><sub>0</sub> below residual <em>C</em><sub>win</sub>(<em>G</em>; <em>v</em>) while skipping positive-VoI probes.</td><td>Enforce diagnostic probing whenever &delta;<sub><em>p</em></sub> &lt; min(<em>m</em><sub>safe</sub>, <em>m</em><sub>blind</sub>) and cap irreversible prefix exposure.</td></tr>
+                  <tr><td><strong>IV. Depth-Error-Collapsed</strong></td><td><em>U</em><sub>1</sub> &and; <em>U</em><sub>2</sub> &and; <em>U</em><sub>3</sub> &and; &not;<em>U</em><sub>4</sub></td><td>Target unlock depth <em>L</em> exceeds sequential composition, <code>AND</code>-chain survival, or MDP planning-horizon error ceilings.</td><td>Convert upfront commitments to sequential-abort stages, compress model error &varepsilon;/&varepsilon;<sub><em>P</em></sub>, or shorten depth <em>L</em>.</td></tr>
+                  <tr><td><strong>V. Certified Complexity-Unlock Corridor</strong></td><td><em>U</em><sub>1</sub> &and; <em>U</em><sub>2</sub> &and; <em>U</em><sub>3</sub> &and; <em>U</em><sub>4</sub></td><td>All four invariants hold simultaneously.</td><td>Execute triage-ordered unlocks, probe uncertain high-leverage edges, and compound tempo gains toward &Phi; &rarr; 0.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="sec-7">7. Explicit Scope Boundary (Outside Closed-Form Proof)</h2>
+            <ol>
+              <li><strong>Job-Dependent Multi-Tool Rate Modification:</strong> Theorem 2 assumes a single uniform tempo multiplier &eta; &isin; (0, 1). Heterogeneous job-dependent factors &eta;<sub><em>j</em></sub> [8] or interacting tooling layers break Smith-prefix optimality and become binary NP-hard.</li>
+              <li><strong>Multi-Context Submodular DAGs (|<em>W</em>| &gt; 1):</strong> Theorem 1&rsquo;s Tier-2 pseudopolynomial DP assumes a single scalar threshold (|<em>W</em>| = 1) on an out-forest; many simultaneously saturating overlapping contexts inherit both <em>k</em>-Clique and submodular set-cover hardness.</li>
+              <li><strong>Non-Stationary Drift &amp; Endogenous Environment Shift:</strong> Pillars 1&ndash;4 treat access thresholds &tau;(<em>x</em>) and physical edges <em>E</em> as stationary over the planning horizon; fast environmental drift can shift verified edges into <em>E</em><sub>FP</sub> mid-execution, requiring continual re-probing.</li>
+              <li><strong>Multi-Agent Strategic Coupling:</strong> <code>LST-R-006</code> intentionally models pure single-agent optimization against fixed structural constraints; adaptive multi-agent strategic coupling introduces game-theoretic equilibria outside this single-agent control framework.</li>
+            </ol>
+
+            <h2 id="sec-8">8. Machine-Checked Verification Artifact Summary</h2>
+            <p>
+              All formal artifacts reside in Lastelle AI&rsquo;s deterministic verification harness (standalone native Lean 4.16.0 with zero <code>elan</code> / zero JVM, and native Z3 4.13.3 <code>QF_NRA</code>):
+            </p>
+            <ul>
+              <li><strong>Lean 4.16.0 (<code>LastelleResearch/LSTR006.lean</code>):</strong> 20 kernel-checked, <code>#print axioms</code>-audited theorems depending strictly on standard Lean kernel axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), zero <code>sorry</code>, zero <code>admit</code>, zero custom axioms.</li>
+              <li><strong>Z3 4.13.3 <code>QF_NRA</code> (<code>smt2/universal_theorems.smt2</code>):</strong> 11 universal nonlinear real-arithmetic proofs (Queries 27&ndash;37, all <code>unsat</code>) plus Query 39 (<code>sat</code>) certifying strict non-vacuity of Regime V (Certified Complexity-Unlock Corridor).</li>
+            </ul>
+
+            <h2 id="sec-refs">References</h2>
+            <ol class="ref-list">
+              <li>Smith, W. E. (1956). Various optimizers for single-stage production. <em>Naval Research Logistics Quarterly</em>, 3(1&ndash;2), 59&ndash;66. DOI: <code>10.1002/nav.3800030106</code>.</li>
+              <li>Sidney, J. B. (1975). Decomposition algorithms for single-machine sequencing with precedence relations and deferral costs. <em>Operations Research</em>, 23(2), 283&ndash;298. DOI: <code>10.1287/opre.23.2.283</code>.</li>
+              <li>Picard, J.-C. (1976). Maximal closure of a graph and applications to combinatorial problems. <em>Management Science</em>, 22(11), 1268&ndash;1272. DOI: <code>10.1287/mnsc.22.11.1268</code>.</li>
+              <li>Lawler, E. L. (1978). Sequencing jobs to minimize total weighted completion time subject to precedence constraints. <em>Annals of Discrete Mathematics</em>, 2, 75&ndash;90. DOI: <code>10.1016/S0167-5060(08)70323-6</code>.</li>
+              <li>Wolsey, L. A. (1982). An analysis of the greedy algorithm for the submodular set covering problem. <em>Combinatorica</em>, 2(4), 385&ndash;393. DOI: <code>10.1007/BF02579435</code>.</li>
+              <li>Johnson, D. S., &amp; Niemi, K. A. (1983). On knapsacks, partitions, and a new dynamic programming technique for trees. <em>Mathematics of Operations Research</em>, 8(1), 1&ndash;14. DOI: <code>10.1287/moor.8.1.1</code>.</li>
+              <li>Goldberg, A. V. (1984). Finding a maximum density subgraph. Technical Report UCB/CSD-84-171, Computer Science Division, University of California, Berkeley.</li>
+              <li>Lee, C.-Y., &amp; Leon, V. J. (2001). Machine scheduling with a rate-modifying activity. <em>European Journal of Operational Research</em>, 128(1), 119&ndash;128. DOI: <code>10.1016/S0377-2217(99)00066-1</code>.</li>
+              <li>Feige, U., Lov&aacute;sz, L., &amp; Tetali, P. (2004). Approximating min sum set cover. <em>Algorithmica</em>, 40(4), 219&ndash;234. DOI: <code>10.1007/s00453-004-1110-5</code>.</li>
+              <li>Klyubin, A. S., Polani, D., &amp; Nehaniv, C. L. (2005). Empowerment: A universal agent-centric measure of control. <em>Proceedings of the 2005 IEEE Congress on Evolutionary Computation (CEC 2005)</em>, Vol. 1, 128&ndash;135. DOI: <code>10.1109/CEC.2005.1554676</code>.</li>
+              <li>Kearns, M., &amp; Singh, S. (2002). Near-optimal reinforcement learning in polynomial time. <em>Machine Learning</em>, 49(2), 209&ndash;232. DOI: <code>10.1023/A:1017984413808</code>.</li>
+              <li>Jiang, N., Kulesza, A., Singh, S., &amp; Lewis, R. (2015). The dependence of effective planning horizon on model accuracy. <em>Proceedings of the 14th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2015)</em>, 1181&ndash;1189.</li>
+              <li>Esponda, I., &amp; Pouzo, D. (2016). Berk-Nash equilibrium: A framework for modeling agents with misspecified models. <em>Econometrica</em>, 84(3), 1093&ndash;1130. DOI: <code>10.3982/ECTA12609</code>.</li>
+              <li>Karp, R. M. (1972). Reducibility among combinatorial problems. In R. E. Miller &amp; J. W. Thatcher (Eds.), <em>Complexity of Computer Computations</em> (pp. 85&ndash;103). Plenum Press, New York. DOI: <code>10.1007/978-1-4684-2001-2_9</code>.</li>
+            </ol>
+
+            <details class="cite-disclosure">
+              <summary>Cite (BibTeX)</summary>
+              <pre class="code-block">@techreport{rosecraft2026_lstr006,
+  title       = {The Complexity-Unlock Boundary: Threshold-Saturated Capability DAGs, Continuous-Time Tempo Acceleration, and Active Probing Under Misspecified Mental Models},
+  author      = {Rosecraft, Damien},
+  institution = {Lastelle AI},
+  number      = {LST-R-006},
+  year        = {2026},
+  month       = dec,
+  url         = {https://lastelle.ai/research/complexity-unlock-tempo-optimization/}
+}</pre>
+            </details>
+
+            <nav class="paper-pager" aria-label="Adjacent papers">
+              <a href="../physical-parity-boundary/">&larr; Prev: LST-R-005</a>
+              <a href="../multibody-contact-conditioning/">Next: LST-N-001 &rarr;</a>
+            </nav>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="foot-brand"><span>&copy; <span id="y">2026</span> Lastelle AI Corporation</span></div>
+      <div class="foot-motto">CAELVM &middot; SVSPICE &middot; STELLIS &middot; DVCIBVS</div>
+      <details class="foot-privacy"><summary>Privacy</summary><p>Zero Data Retention.</p></details>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+</body>
+</html>
