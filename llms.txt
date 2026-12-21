@@ -13,11 +13,12 @@ Key facts:
 - Inquiries: Direct via the site contact form at https://lastelle.ai/#contact (replies typically within one to two business days)
 - Website: https://lastelle.ai/
 
-## Active Programs
+## Active Programs & Works
 
-- [Applied AI & Industrial Software](https://lastelle.ai/#works): Verified computation and real-time systems built to operate without guesswork, engineered for provable behavior and native continuous performance across commercial, institutional, and field workloads.
-- [AI-Embedded Hardware](https://lastelle.ai/#works): Dedicated computing integrated into luxury industrial design, engineered to heirloom standards with hardware-level data protection and a unified software and voice foundation.
-- [Autonomous & Orbital Systems](https://lastelle.ai/#works): Robotics and aerospace vehicles built on proven deterministic control and onboard intelligence, advancing from terrestrial deployments toward sustained orbital presence.
+- [Works & Product Demonstrations](https://lastelle.ai/works/): Dedicated product demonstration hub for qualified hardware and software releases across Lastelle AI's active programs.
+- [Applied AI & Industrial Software](https://lastelle.ai/works/#software): Verified computation and real-time systems built to operate without guesswork, engineered for provable behavior and native continuous performance across commercial, institutional, and field workloads.
+- [AI-Embedded Hardware](https://lastelle.ai/works/#hardware): Dedicated computing integrated into luxury industrial design, engineered to heirloom standards with hardware-level data protection and a unified software and voice foundation.
+- [Autonomous & Orbital Systems](https://lastelle.ai/works/#autonomous): Robotics and aerospace vehicles built on proven deterministic control and onboard intelligence, advancing from terrestrial deployments toward sustained orbital presence.
 
 ## Research
 

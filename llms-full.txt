@@ -35,6 +35,10 @@ Robotics and aerospace vehicles engineered for operation at scale.
 - Foundation: Built on the same deterministic control and onboard intelligence proven across earlier programs.
 - Horizon: Advancing from terrestrial deployments toward sustained orbital presence.
 
+## Works & Product Demonstrations
+
+Dedicated product demonstration route at https://lastelle.ai/works/ (staging for live qualified hardware and software releases across Applied AI & Industrial Software, AI-Embedded Hardware, and Autonomous & Orbital Systems).
+
 ## Research
 
 Open technical publications available at https://lastelle.ai/research/ (v1.0.0 immutable releases, Zenodo DOIs, SHA3-512 + NIST FIPS 204 ML-DSA-87 signed; verification guide at https://lastelle.ai/research/verify/; archived proof suite v2026.12.1 at https://doi.org/10.5281/zenodo.25486293):
