@@ -40,7 +40,7 @@ Robotics and aerospace vehicles engineered for operation at scale.
 Open technical publications available at https://lastelle.ai/research/ (separate route from the landing page):
 
 - **LST-R-001** — *Against the Naive p^n Fallacy: Absorbing-State Bounds, Verifier Soundness, and Failure Correlation in Multi-Step Agentic Systems* (https://lastelle.ai/research/compound-reliability/)
-- **LST-R-002** — *REV-STD-001: Blind Cross-Model Verification and Experiment-Settled Defect Adjudication* (https://lastelle.ai/research/blind-cross-model-verification/)
+- **LST-R-002** — *Blind Cross-Model Verification and Experiment-Settled Defect Adjudication* (https://lastelle.ai/research/blind-cross-model-verification/)
 - **LST-R-003** — *Vendor-Neutral Multi-Model Coordination Over Acyclic Work Graphs* (https://lastelle.ai/research/acyclic-multi-model-coordination/)
 - **LST-R-004** — *The Partial-Formalization Phase Boundary: Exact Compute-Allocation Thresholds Between Incomplete Formal Specifications and Correlated Judge Panels* (https://lastelle.ai/research/partial-formalization-phase-boundary/)
 - **LST-R-005** — *The Physical Parity Boundary: Causal Delay, Metrological Nullspaces, and Sampled-Data Passivity Limits of World-Model Control* (https://lastelle.ai/research/physical-parity-boundary/)
