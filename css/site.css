@@ -79,6 +79,10 @@ html.is-entering body > :not(#void-curtain) {
 .void-curtain.is-done {
   display: none;
 }
+html:not(.is-entering) #void-curtain:not(.is-releasing):not(.is-reduced-fade),
+html:not(.is-entering) .void-curtain:not(.is-releasing):not(.is-reduced-fade) {
+  display: none !important;
+}
 .void-canvas {
   position: absolute;
   top: 0;
@@ -476,8 +480,11 @@ h1, h2, h3, p { margin: 0; }
 
 .grid-12 {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
+}
+.grid-12 > * {
+  min-width: 0;
 }
 @media (min-width: 1024px) {
   .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; }
@@ -779,7 +786,7 @@ h1, h2, h3, p { margin: 0; }
   margin: 0 16px;
   padding: 24px 0 28px;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
 @media (min-width: 900px) {
@@ -936,7 +943,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .social-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin-top: 0;
 }
@@ -1252,11 +1259,14 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
 }
 .pub-row {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px 28px;
   padding: 26px 16px;
   border-bottom: 1px solid var(--rule);
   transition: background-color 180ms var(--ease);
+}
+.pub-row > * {
+  min-width: 0;
 }
 @media (min-width: 960px) {
   .pub-row {
@@ -1460,6 +1470,9 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+.paper-meta-bar > div {
+  min-width: 0;
+}
 .paper-meta-k {
   font-size: 11px;
   font-weight: 500;
@@ -1472,6 +1485,10 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   font-size: 14px;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+.paper-meta-v a {
+  overflow-wrap: anywhere;
 }
 
 .paper-body-section {
@@ -1479,6 +1496,7 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   padding-bottom: 72px;
 }
 .paper-rail {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -1508,10 +1526,13 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
 }
 
 .paper-prose {
-  max-width: 72ch;
+  min-width: 0;
+  width: 100%;
+  max-width: min(72ch, 100%);
   font-size: 16px;
   line-height: 1.72;
   color: var(--ink-2);
+  overflow-wrap: break-word;
 }
 .paper-prose h2 {
   margin-top: 44px;
@@ -1561,6 +1582,7 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   background: var(--bg-recess);
   border: 1px solid var(--rule);
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .paper-abstract-box {
@@ -1596,7 +1618,9 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .eq-math {
   font-family: "Times New Roman", "STIX Two Text", Georgia, serif;
@@ -1617,7 +1641,9 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
 
 .data-table-wrap {
   margin: 22px 0;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-top: 1px solid var(--rule-strong);
   border-bottom: 1px solid var(--rule-strong);
 }
@@ -1658,7 +1684,9 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   font-size: 13px;
   line-height: 1.58;
   color: var(--ink);
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   white-space: pre-wrap;
   overflow-wrap: break-word;
 }
@@ -1668,6 +1696,10 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   font-size: 14px;
   line-height: 1.62;
   color: var(--ink-2);
+  overflow-wrap: break-word;
+}
+.ref-list a {
+  overflow-wrap: anywhere;
 }
 .ref-list li + li {
   margin-top: 8px;
@@ -1716,6 +1748,7 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   font-size: 11px;
   letter-spacing: 0.04em;
   color: var(--ink-3);
+  overflow-wrap: break-word;
 }
 .paper-prov-links a {
   color: var(--ink-2);
