@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-entering">
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'" />
@@ -18,11 +18,14 @@
   <meta name="citation_fulltext_html_url" content="https://lastelle.ai/research/partial-formalization-phase-boundary/" />
   <meta name="citation_pdf_url" content="https://lastelle.ai/research/partial-formalization-phase-boundary/LST-R-004.pdf" />
   <meta name="citation_language" content="en" />
-  <meta name="theme-color" content="#F2F2F0" />
+  <meta name="theme-color" content="#000000" />
   <link rel="icon" href="../../assets/brand/favicon.svg?v=3" type="image/svg+xml" />
   <link rel="icon" href="../../assets/brand/favicon-48.png?v=3" sizes="48x48" type="image/png" />
   <link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../assets/brand/lastelle-logo-standalone-white.png" as="image" type="image/png" fetchpriority="high" />
   <link rel="stylesheet" href="../../css/site.css" />
+  <noscript><link rel="stylesheet" href="../../css/noscript.css" /></noscript>
+  <script src="../../js/intro-guard.js"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -90,6 +93,23 @@
   </script>
 </head>
 <body>
+
+  <!-- Arrival Void & Magnetospheric Horizontal Reveal (exact official standalone white logo) -->
+  <div id="void-curtain" class="void-curtain" aria-hidden="true">
+    <canvas id="void-canvas" class="void-canvas"></canvas>
+    <div class="void-logo-stage">
+      <img
+        id="void-logo-img"
+        src="../../assets/brand/lastelle-logo-standalone-white.png"
+        alt=""
+        width="2048"
+        height="4467"
+        decoding="sync"
+        fetchpriority="high"
+        class="void-logo-img"
+      />
+    </div>
+  </div>
 
   <header class="topbar" id="masthead">
     <div class="wrap topbar-inner">
@@ -519,6 +539,7 @@ History        : v1.0.0 (2026-12-21) — Initial PQC-authenticated immutable rel
     </div>
   </footer>
 
+  <script src="../../js/intro.js" defer></script>
   <script src="../../js/site.js" defer></script>
 </body>
 </html>

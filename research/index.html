@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-entering">
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self' mailto:; base-uri 'none'; object-src 'none'" />
@@ -10,7 +10,7 @@
   <meta name="author" content="Damien Rosecraft" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://lastelle.ai/research/" />
-  <meta name="theme-color" content="#F2F2F0" />
+  <meta name="theme-color" content="#000000" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Lastelle AI" />
   <meta property="og:url" content="https://lastelle.ai/research/" />
@@ -27,7 +27,10 @@
   <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png?v=3" />
   <link rel="manifest" href="../site.webmanifest" />
   <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/brand/lastelle-logo-standalone-white.png" as="image" type="image/png" fetchpriority="high" />
   <link rel="stylesheet" href="../css/site.css" />
+  <noscript><link rel="stylesheet" href="../css/noscript.css" /></noscript>
+  <script src="../js/intro-guard.js"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,6 +47,23 @@
   </script>
 </head>
 <body>
+
+  <!-- Arrival Void & Magnetospheric Horizontal Reveal (exact official standalone white logo) -->
+  <div id="void-curtain" class="void-curtain" aria-hidden="true">
+    <canvas id="void-canvas" class="void-canvas"></canvas>
+    <div class="void-logo-stage">
+      <img
+        id="void-logo-img"
+        src="../assets/brand/lastelle-logo-standalone-white.png"
+        alt=""
+        width="2048"
+        height="4467"
+        decoding="sync"
+        fetchpriority="high"
+        class="void-logo-img"
+      />
+    </div>
+  </div>
 
   <header class="topbar" id="masthead">
     <div class="wrap topbar-inner">
@@ -368,6 +388,7 @@
     </div>
   </footer>
 
+  <script src="../js/intro.js" defer></script>
   <script src="../js/site.js" defer></script>
 </body>
 </html>

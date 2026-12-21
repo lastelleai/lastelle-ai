@@ -2,12 +2,6 @@
   var yearEl = document.getElementById('y');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  try {
-    if (window.sessionStorage && window.location.pathname !== '/' && window.location.pathname !== '/index.html') {
-      window.sessionStorage.setItem('lastelle_intro_seen', '1');
-    }
-  } catch (e) {}
-
   // Top-left wordmark is the sole intentional trigger to replay the arrival preloader
   var wordmarkLink = document.getElementById('masthead-brand');
   if (wordmarkLink) {
