@@ -1428,6 +1428,39 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   max-width: 66ch;
   line-height: 1.62;
 }
+.dossier-v a,
+.demos-placeholder a,
+.paper-meta-v a,
+.paper-prose p:not(.paper-prov-links) a,
+.paper-prose li a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 160ms var(--ease), text-decoration-color 160ms var(--ease);
+}
+.dossier-v a:hover,
+.dossier-v a:focus-visible,
+.demos-placeholder a:hover,
+.demos-placeholder a:focus-visible,
+.paper-meta-v a:hover,
+.paper-meta-v a:focus-visible,
+.paper-prose p:not(.paper-prov-links) a:hover,
+.paper-prose p:not(.paper-prov-links) a:focus-visible,
+.paper-prose li a:hover,
+.paper-prose li a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+.paper-prose a code {
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.paper-prose a:hover code,
+.paper-prose a:focus-visible code {
+  color: var(--accent);
+  border-color: var(--accent);
+}
 
 /* ---------- Individual Paper Layout ---------- */
 .paper-head {
@@ -1754,8 +1787,10 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   color: var(--ink-2);
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: color 160ms var(--ease);
 }
-.paper-prov-links a:hover {
+.paper-prov-links a:hover,
+.paper-prov-links a:focus-visible {
   color: var(--accent);
 }
 
