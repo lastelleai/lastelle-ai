@@ -121,7 +121,7 @@
                 <li><a href="#sec-5">5. Versioning, Errata &amp; Retractions</a></li>
               </ol>
               <div class="paper-rail-actions">
-                <a href="../catalog.json" class="paper-pdf-link">Signed Catalog JSON &rarr;</a>
+                <button type="button" class="paper-pdf-link" data-download-url="../catalog.json" data-download-name="catalog.json">Signed Catalog JSON &darr;</button>
                 <a href="../keys/lastelle-research-2026-mldsa87.pub.pem" class="paper-pdf-link" download>ML-DSA-87 Public Key &darr;</a>
                 <a href="../tools/verify_release.py" class="paper-pdf-link" download>verify_release.py &darr;</a>
                 <a href="https://doi.org/10.5281/zenodo.25486293" class="paper-pdf-link paper-proof-link" target="_blank" rel="noopener noreferrer">Zenodo Proof Suite &nearr;</a>
@@ -167,7 +167,7 @@ DNS TXT Record    : _pqc-research.lastelle.ai
 DNS TXT Value     : v=lastelle-pqc1; alg=ML-DSA-87; key_id=lastelle-research-2026-mldsa87; raw_sha3_512=c2dcb0f4ccf1c65991a7abe62db98b0f92429eb19cd8f944aa6baa5e667b098321e449eb832e2c189538397276874654d4289eb512315c08077de73352e54b68</pre>
             <!-- PQC_KEY_BLOCK_END -->
             <p>
-              The signing private key is stored offline as a passphrase-encrypted PKCS#8 PEM outside the website repository and Cloudflare Pages deployment pipeline. Key status, validity dates, and any future rotation or revocation notices are published in <a href="../keys/keyring.json"><code>keys/keyring.json</code></a>.
+              The signing private key is stored offline as a passphrase-encrypted PKCS#8 PEM outside the website repository and Cloudflare Pages deployment pipeline. Key status, validity dates, and any future rotation or revocation notices are published in <code>keys/keyring.json</code>.
             </p>
 
             <h2 id="sec-3">3. Independent Verification Commands</h2>

@@ -1783,14 +1783,26 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   color: var(--ink-3);
   overflow-wrap: break-word;
 }
-.paper-prov-links a {
+.paper-prov-links a,
+.paper-prov-btn {
   color: var(--ink-2);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 160ms var(--ease);
 }
+.paper-prov-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
 .paper-prov-links a:hover,
-.paper-prov-links a:focus-visible {
+.paper-prov-links a:focus-visible,
+.paper-prov-btn:hover,
+.paper-prov-btn:focus-visible {
   color: var(--accent);
 }
 
@@ -1835,6 +1847,7 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   text-transform: uppercase;
   color: var(--ink);
   background: transparent;
+  cursor: pointer;
   transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
 }
 .paper-rail-actions .paper-pdf-link {

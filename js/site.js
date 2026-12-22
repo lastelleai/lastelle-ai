@@ -192,6 +192,35 @@
     a.addEventListener('focus', function () { warmRoute(h); }, { passive: true });
   });
 
+  // Forced binary Blob download for machine-readable artifacts (never navigates tab to raw JSON)
+  document.querySelectorAll('[data-download-url]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = btn.getAttribute('data-download-url');
+      var filename = btn.getAttribute('data-download-name') || 'artifact.json';
+      if (!url || typeof window.fetch !== 'function') return;
+      btn.disabled = true;
+      window.fetch(url, { credentials: 'same-origin' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.arrayBuffer();
+        })
+        .then(function (buf) {
+          var blob = new Blob([buf], { type: 'application/octet-stream' });
+          var objUrl = URL.createObjectURL(blob);
+          var dl = document.createElement('a');
+          dl.href = objUrl;
+          dl.download = filename;
+          dl.style.display = 'none';
+          document.body.appendChild(dl);
+          dl.click();
+          document.body.removeChild(dl);
+          window.setTimeout(function () { URL.revokeObjectURL(objUrl); }, 2000);
+        })
+        .catch(function () {})
+        .finally(function () { btn.disabled = false; });
+    });
+  });
+
   // Contact form
   var form = document.getElementById('contact-form');
   if (!form) return;
