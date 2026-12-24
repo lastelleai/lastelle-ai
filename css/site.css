@@ -1025,10 +1025,10 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 284px;
 }
 .contact-intro {
   flex: 0 0 auto;
+  max-width: 284px;
 }
 .contact-lead {
   color: var(--ink-2);
@@ -1039,9 +1039,13 @@ details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--accent
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   padding: 36px 0 8px;
 }
 @media (min-width: 1024px) {
+  .contact-stack {
+    max-width: 284px;
+  }
   .contact-emblem-wrap {
     width: 252px;
     padding: 16px 0 12px;
